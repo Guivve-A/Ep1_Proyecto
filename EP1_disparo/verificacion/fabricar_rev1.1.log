@@ -1,0 +1,3 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+disparo ['disparo_3D.step', 'disparo_BOM.csv', 'disparo_BOM_accesorios.csv', 'disparo_capa_inferior.pdf', 'disparo_capa_superior.pdf', 'disparo_ensamble_superior.pdf', 'disparo_esquematico.pdf', 'disparo_estadisticas.txt', 'disparo_fabricacion_gerber_drill.zip', 'disparo_netlist_IPC-D-356.ipc', 'disparo_posiciones_CPL.csv', 'disparo_render_bottom.png', 'disparo_render_iso.png', 'disparo_render_top.png', 'gerber']
+EXIT=0

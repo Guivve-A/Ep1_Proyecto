@@ -1,0 +1,19 @@
+inicio
+ordenes: 4182
+placa: C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc
+clase RAIL: 4 redes
+clase POWER: 4 redes
+clase ISO: 13 redes
+linea 500
+linea 1000
+linea 1500
+linea 2000
+linea 2500
+linea 3000
+linea 3500
+linea 4000
+ordenes leidas; componentes=108
+vertiendo 3 poligonos
+reporte: 536 lineas
+guardando
+fin

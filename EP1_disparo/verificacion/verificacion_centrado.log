@@ -1,0 +1,18 @@
+== DRC 18:27:50
+violations: 0 {}
+unconnected_items: 0 {}
+schematic_parity: 0 {}
+drc_json: 2026-10-30_20:17:10
+== aislamiento 18:47:52
+{'F.Cu': 7.868, 'B.Cu': 9.0} {'U5': 6.02, 'U6': 6.02, 'U8': 6.02, 'U7': 6.02} {'H2': 3.36, 'H1': 3.39, 'H3': 3.42, 'H4': 3.37} cumple True
+== fabricar 18:48:05
+Traceback (most recent call last):
+  File "C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\kicad\scripts\fabricar.py", line 151, in <module>
+    cobre_png(prj)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\kicad\scripts\fabricar.py", line 133, in cobre_png
+    doc = fitz.open(pdf)
+  File "C:\Users\guill\AppData\Local\Programs\Python\Python313\Lib\site-packages\pymupdf\__init__.py", line 3001, in __init__
+    raise FileNotFoundError(f"no such file: '{filename}'")
+pymupdf.FileNotFoundError: no such file: 'C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\kicad\salidas\disparo\_cobre.pdf'
+ERROR pcb export pdf  

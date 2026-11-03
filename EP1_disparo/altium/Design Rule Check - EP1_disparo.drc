@@ -1,0 +1,226 @@
+Protel Design System Design Rule Check
+PCB File : C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc
+Date     : 31/10/2026
+Time     : 19:53:09
+
+Processing Rule : Clearance Constraint (Gap=11.811mil) (InPolygon),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=9.842mil) (InNetClass('POWER')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=7.874mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=295.276mil) (InNetClass('ISO')),((Not InNetClass('ISO')) And (Not (InComponent('U5') Or InComponent('U6') Or InComponent('U7') Or InComponent('U8'))))
+   Violation between Clearance Constraint: (198.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D12-1(4000mil,2417.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (198.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D13-1(4000mil,1857.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (198.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D14-1(4000mil,1307.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (198.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D15-1(4000mil,757.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (191.225mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D16-1(4000mil,2157.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (260.82mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D16-1(4000mil,2157.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (190.916mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D17-1(4000mil,1607.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (261.618mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D17-1(4000mil,1607.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (190.613mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D18-1(4000mil,1057.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (262.416mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D18-1(4000mil,1057.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (190.318mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D19-1(4000mil,507.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (88.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U5-3(3890mil,2317.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (88.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U5-4(3890mil,2417.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (88.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U6-3(3890mil,1757.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (88.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U6-4(3890mil,1857.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (88.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U7-3(3890mil,1207.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (88.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U7-4(3890mil,1307.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (88.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U8-3(3890mil,657.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (88.819mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U8-4(3890mil,757.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (110.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,1207.008mil)(3910mil,1227.008mil) on Top Layer 
+   Violation between Clearance Constraint: (110.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,1307.008mil)(4000mil,1307.008mil) on Top Layer 
+   Violation between Clearance Constraint: (110.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,1757.008mil)(3910mil,1777.008mil) on Top Layer 
+   Violation between Clearance Constraint: (110.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,1857.008mil)(4000mil,1857.008mil) on Top Layer 
+   Violation between Clearance Constraint: (110.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,2287.008mil)(3890mil,2317.008mil) on Top Layer 
+   Violation between Clearance Constraint: (110.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,2287.008mil)(3990mil,2187.008mil) on Top Layer 
+   Violation between Clearance Constraint: (110.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,2417.008mil)(4000mil,2417.008mil) on Top Layer 
+   Violation between Clearance Constraint: (110.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,657.008mil)(3910mil,677.008mil) on Top Layer 
+   Violation between Clearance Constraint: (110.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,757.008mil)(4000mil,757.008mil) on Top Layer 
+   Violation between Clearance Constraint: (130.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3910mil,1227.008mil)(4020mil,1227.008mil) on Top Layer 
+   Violation between Clearance Constraint: (130.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3910mil,1777.008mil)(4020mil,1777.008mil) on Top Layer 
+   Violation between Clearance Constraint: (130.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3910mil,677.008mil)(4020mil,677.008mil) on Top Layer 
+   Violation between Clearance Constraint: (219.59mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3990mil,2167.008mil)(3990mil,2187.008mil) on Top Layer 
+   Violation between Clearance Constraint: (225.555mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3990mil,2167.008mil)(4000mil,2157.008mil) on Top Layer 
+   Violation between Clearance Constraint: (237.552mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1007.008mil)(4000mil,1057.008mil) on Top Layer 
+   Violation between Clearance Constraint: (283.282mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1007.008mil)(4000mil,1057.008mil) on Top Layer 
+   Violation between Clearance Constraint: (258.56mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1007.008mil)(4060mil,947.008mil) on Top Layer 
+   Violation between Clearance Constraint: (283.282mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1007.008mil)(4060mil,947.008mil) on Top Layer 
+   Violation between Clearance Constraint: (220.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1057.008mil)(4000mil,1227.008mil) on Top Layer 
+   Violation between Clearance Constraint: (237.964mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1557.008mil)(4000mil,1607.008mil) on Top Layer 
+   Violation between Clearance Constraint: (282.581mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1557.008mil)(4000mil,1607.008mil) on Top Layer 
+   Violation between Clearance Constraint: (259.138mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1557.008mil)(4060mil,1497.008mil) on Top Layer 
+   Violation between Clearance Constraint: (282.581mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1557.008mil)(4060mil,1497.008mil) on Top Layer 
+   Violation between Clearance Constraint: (220.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1607.008mil)(4000mil,1777.008mil) on Top Layer 
+   Violation between Clearance Constraint: (238.38mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,2157.008mil)(4080mil,2077.008mil) on Top Layer 
+   Violation between Clearance Constraint: (220.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,507.008mil)(4000mil,677.008mil) on Top Layer 
+   Violation between Clearance Constraint: (240.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4020mil,1227.008mil)(4060mil,1267.008mil) on Top Layer 
+   Violation between Clearance Constraint: (240.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4020mil,1777.008mil)(4080mil,1837.008mil) on Top Layer 
+   Violation between Clearance Constraint: (240.472mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4020mil,677.008mil)(4060mil,717.008mil) on Top Layer 
+   Violation between Clearance Constraint: (280.473mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4060mil,1267.008mil)(4060mil,1497.008mil) on Top Layer 
+   Violation between Clearance Constraint: (280.473mil < 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4060mil,717.008mil)(4060mil,947.008mil) on Top Layer 
+   Violation between Clearance Constraint: (161.645mil < 295.276mil) Between Hole of Pad H4-(5350mil,157.008mil) on Multi-Layer And Pad TP9-1(5240mil,397.008mil) on Multi-Layer 
+   Violation between Clearance Constraint: (191.173mil < 295.276mil) Between Hole of Pad H4-(5350mil,157.008mil) on Multi-Layer And Track (5240mil,397.008mil)(5250mil,407.008mil) on Top Layer 
+   Violation between Clearance Constraint: (196.424mil < 295.276mil) Between Hole of Pad H4-(5350mil,157.008mil) on Multi-Layer And Track (5250mil,407.008mil)(5250mil,867.008mil) on Top Layer 
+   Violation between Clearance Constraint: (284.002mil < 295.276mil) Between Pad U5-3(3890mil,2317.008mil) on Multi-Layer And Track (3120mil,2347.008mil)(3570mil,2347.008mil) on Top Layer 
+   Violation between Clearance Constraint: (278.826mil < 295.276mil) Between Pad U5-3(3890mil,2317.008mil) on Multi-Layer And Track (3560mil,2417.008mil)(3590mil,2417.008mil) on Top Layer 
+   Violation between Clearance Constraint: (283.223mil < 295.276mil) Between Pad U5-3(3890mil,2317.008mil) on Multi-Layer And Track (3570mil,2337.008mil)(3570mil,2347.008mil) on Top Layer 
+   Violation between Clearance Constraint: (262.599mil < 295.276mil) Between Pad U5-3(3890mil,2317.008mil) on Multi-Layer And Track (3570mil,2337.008mil)(3590mil,2317.008mil) on Top Layer 
+   Violation between Clearance Constraint: (290.165mil < 295.276mil) Between Pad U5-4(3890mil,2417.008mil) on Multi-Layer And Track (3120mil,2347.008mil)(3570mil,2347.008mil) on Top Layer 
+   Violation between Clearance Constraint: (292.599mil < 295.276mil) Between Pad U5-4(3890mil,2417.008mil) on Multi-Layer And Track (3480mil,2497.008mil)(3560mil,2417.008mil) on Top Layer 
+   Violation between Clearance Constraint: (262.599mil < 295.276mil) Between Pad U5-4(3890mil,2417.008mil) on Multi-Layer And Track (3560mil,2417.008mil)(3590mil,2417.008mil) on Top Layer 
+   Violation between Clearance Constraint: (290.165mil < 295.276mil) Between Pad U5-4(3890mil,2417.008mil) on Multi-Layer And Track (3570mil,2337.008mil)(3570mil,2347.008mil) on Top Layer 
+   Violation between Clearance Constraint: (278.826mil < 295.276mil) Between Pad U5-4(3890mil,2417.008mil) on Multi-Layer And Track (3570mil,2337.008mil)(3590mil,2317.008mil) on Top Layer 
+   Violation between Clearance Constraint: (292.75mil < 295.276mil) Between Pad U6-3(3890mil,1757.008mil) on Multi-Layer And Track (3290mil,2037.008mil)(3560mil,1767.008mil) on Top Layer 
+   Violation between Clearance Constraint: (272.76mil < 295.276mil) Between Pad U6-3(3890mil,1757.008mil) on Multi-Layer And Track (3560mil,1767.008mil)(3580mil,1767.008mil) on Top Layer 
+   Violation between Clearance Constraint: (278.826mil < 295.276mil) Between Pad U6-3(3890mil,1757.008mil) on Multi-Layer And Track (3570mil,1857.008mil)(3590mil,1857.008mil) on Top Layer 
+   Violation between Clearance Constraint: (262.599mil < 295.276mil) Between Pad U6-3(3890mil,1757.008mil) on Multi-Layer And Track (3580mil,1767.008mil)(3590mil,1757.008mil) on Top Layer 
+   Violation between Clearance Constraint: (282.599mil < 295.276mil) Between Pad U6-4(3890mil,1857.008mil) on Multi-Layer And Track (3480mil,1947.008mil)(3570mil,1857.008mil) on Top Layer 
+   Violation between Clearance Constraint: (285.399mil < 295.276mil) Between Pad U6-4(3890mil,1857.008mil) on Multi-Layer And Track (3560mil,1767.008mil)(3580mil,1767.008mil) on Top Layer 
+   Violation between Clearance Constraint: (262.599mil < 295.276mil) Between Pad U6-4(3890mil,1857.008mil) on Multi-Layer And Track (3570mil,1857.008mil)(3590mil,1857.008mil) on Top Layer 
+   Violation between Clearance Constraint: (278.826mil < 295.276mil) Between Pad U6-4(3890mil,1857.008mil) on Multi-Layer And Track (3580mil,1767.008mil)(3590mil,1757.008mil) on Top Layer 
+   Violation between Clearance Constraint: (293.204mil < 295.276mil) Between Pad U7-3(3890mil,1207.008mil) on Multi-Layer And Track (3040mil,1747.008mil)(3560mil,1227.008mil) on Top Layer 
+   Violation between Clearance Constraint: (283.223mil < 295.276mil) Between Pad U7-3(3890mil,1207.008mil) on Multi-Layer And Track (3560mil,1227.008mil)(3570mil,1227.008mil) on Top Layer 
+   Violation between Clearance Constraint: (262.599mil < 295.276mil) Between Pad U7-3(3890mil,1207.008mil) on Multi-Layer And Track (3570mil,1227.008mil)(3590mil,1207.008mil) on Top Layer 
+   Violation between Clearance Constraint: (278.826mil < 295.276mil) Between Pad U7-3(3890mil,1207.008mil) on Multi-Layer And Track (3570mil,1307.008mil)(3590mil,1307.008mil) on Top Layer 
+   Violation between Clearance Constraint: (282.599mil < 295.276mil) Between Pad U7-4(3890mil,1307.008mil) on Multi-Layer And Track (3480mil,1397.008mil)(3570mil,1307.008mil) on Top Layer 
+   Violation between Clearance Constraint: (292.447mil < 295.276mil) Between Pad U7-4(3890mil,1307.008mil) on Multi-Layer And Track (3560mil,1227.008mil)(3570mil,1227.008mil) on Top Layer 
+   Violation between Clearance Constraint: (278.826mil < 295.276mil) Between Pad U7-4(3890mil,1307.008mil) on Multi-Layer And Track (3570mil,1227.008mil)(3590mil,1207.008mil) on Top Layer 
+   Violation between Clearance Constraint: (262.599mil < 295.276mil) Between Pad U7-4(3890mil,1307.008mil) on Multi-Layer And Track (3570mil,1307.008mil)(3590mil,1307.008mil) on Top Layer 
+   Violation between Clearance Constraint: (293.204mil < 295.276mil) Between Pad U8-3(3890mil,657.008mil) on Multi-Layer And Track (3120mil,1117.008mil)(3560mil,677.008mil) on Top Layer 
+   Violation between Clearance Constraint: (283.223mil < 295.276mil) Between Pad U8-3(3890mil,657.008mil) on Multi-Layer And Track (3560mil,677.008mil)(3570mil,677.008mil) on Top Layer 
+   Violation between Clearance Constraint: (262.599mil < 295.276mil) Between Pad U8-3(3890mil,657.008mil) on Multi-Layer And Track (3570mil,677.008mil)(3590mil,657.008mil) on Top Layer 
+   Violation between Clearance Constraint: (278.826mil < 295.276mil) Between Pad U8-3(3890mil,657.008mil) on Multi-Layer And Track (3570mil,757.008mil)(3590mil,757.008mil) on Top Layer 
+   Violation between Clearance Constraint: (282.599mil < 295.276mil) Between Pad U8-4(3890mil,757.008mil) on Multi-Layer And Track (3480mil,847.008mil)(3570mil,757.008mil) on Top Layer 
+   Violation between Clearance Constraint: (292.447mil < 295.276mil) Between Pad U8-4(3890mil,757.008mil) on Multi-Layer And Track (3560mil,677.008mil)(3570mil,677.008mil) on Top Layer 
+   Violation between Clearance Constraint: (278.826mil < 295.276mil) Between Pad U8-4(3890mil,757.008mil) on Multi-Layer And Track (3570mil,677.008mil)(3590mil,657.008mil) on Top Layer 
+   Violation between Clearance Constraint: (262.599mil < 295.276mil) Between Pad U8-4(3890mil,757.008mil) on Multi-Layer And Track (3570mil,757.008mil)(3590mil,757.008mil) on Top Layer 
+   Violation between Clearance Constraint: (294.413mil < 295.276mil) Between Track (3560mil,1767.008mil)(3580mil,1767.008mil) on Top Layer And Track (3890mil,1757.008mil)(3910mil,1777.008mil) on Top Layer 
+   Violation between Clearance Constraint: (284.252mil < 295.276mil) Between Track (3560mil,2417.008mil)(3590mil,2417.008mil) on Top Layer And Track (3890mil,2417.008mil)(4000mil,2417.008mil) on Top Layer 
+   Violation between Clearance Constraint: (284.252mil < 295.276mil) Between Track (3570mil,1227.008mil)(3590mil,1207.008mil) on Top Layer And Track (3890mil,1207.008mil)(3910mil,1227.008mil) on Top Layer 
+   Violation between Clearance Constraint: (284.252mil < 295.276mil) Between Track (3570mil,1307.008mil)(3590mil,1307.008mil) on Top Layer And Track (3890mil,1307.008mil)(4000mil,1307.008mil) on Top Layer 
+   Violation between Clearance Constraint: (284.252mil < 295.276mil) Between Track (3570mil,1857.008mil)(3590mil,1857.008mil) on Top Layer And Track (3890mil,1857.008mil)(4000mil,1857.008mil) on Top Layer 
+   Violation between Clearance Constraint: (284.252mil < 295.276mil) Between Track (3570mil,2337.008mil)(3590mil,2317.008mil) on Top Layer And Track (3890mil,2287.008mil)(3890mil,2317.008mil) on Top Layer 
+   Violation between Clearance Constraint: (285.748mil < 295.276mil) Between Track (3570mil,2337.008mil)(3590mil,2317.008mil) on Top Layer And Track (3890mil,2287.008mil)(3990mil,2187.008mil) on Top Layer 
+   Violation between Clearance Constraint: (284.252mil < 295.276mil) Between Track (3570mil,677.008mil)(3590mil,657.008mil) on Top Layer And Track (3890mil,657.008mil)(3910mil,677.008mil) on Top Layer 
+   Violation between Clearance Constraint: (284.252mil < 295.276mil) Between Track (3570mil,757.008mil)(3590mil,757.008mil) on Top Layer And Track (3890mil,757.008mil)(4000mil,757.008mil) on Top Layer 
+   Violation between Clearance Constraint: (284.252mil < 295.276mil) Between Track (3580mil,1767.008mil)(3590mil,1757.008mil) on Top Layer And Track (3890mil,1757.008mil)(3910mil,1777.008mil) on Top Layer 
+Rule Violations :96
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=9.842mil) (Max=39.37mil) (Preferred=11.811mil) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=11.811mil) (Max=129.921mil) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=19.685mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=3.937mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=5.906mil) (IsPad),(All)
+   Violation between Silk To Solder Mask Clearance Constraint: (5.494mil < 5.906mil) Between Arc (1500mil,2697.008mil) on Top Overlay And Pad TP1-1(1500mil,2697.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.494mil < 5.906mil) Between Arc (1570mil,1677.008mil) on Top Overlay And Pad TP4-1(1570mil,1677.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.494mil < 5.906mil) Between Arc (1730mil,2697.008mil) on Top Overlay And Pad TP3-1(1730mil,2697.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.494mil < 5.906mil) Between Arc (2010mil,1807.008mil) on Top Overlay And Pad TP5-1(2010mil,1807.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.725mil < 5.906mil) Between Arc (2060mil,2287.008mil) on Top Overlay And Pad LED2-1(2010mil,2287.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.725mil < 5.906mil) Between Arc (2060mil,2287.008mil) on Top Overlay And Pad LED2-1(2010mil,2287.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.67mil < 5.906mil) Between Arc (2060mil,2287.008mil) on Top Overlay And Pad LED2-2(2110mil,2287.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.67mil < 5.906mil) Between Arc (2060mil,2287.008mil) on Top Overlay And Pad LED2-2(2110mil,2287.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.494mil < 5.906mil) Between Arc (2170mil,1807.008mil) on Top Overlay And Pad TP6-1(2170mil,1807.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.494mil < 5.906mil) Between Arc (2320mil,1807.008mil) on Top Overlay And Pad TP7-1(2320mil,1807.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.494mil < 5.906mil) Between Arc (2480mil,1767.008mil) on Top Overlay And Pad TP8-1(2480mil,1767.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.494mil < 5.906mil) Between Arc (2520mil,2797.008mil) on Top Overlay And Pad TP2-1(2520mil,2797.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.725mil < 5.906mil) Between Arc (3000mil,157.008mil) on Top Overlay And Pad LED3-1(2950mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.725mil < 5.906mil) Between Arc (3000mil,157.008mil) on Top Overlay And Pad LED3-1(2950mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.67mil < 5.906mil) Between Arc (3000mil,157.008mil) on Top Overlay And Pad LED3-2(3050mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.67mil < 5.906mil) Between Arc (3000mil,157.008mil) on Top Overlay And Pad LED3-2(3050mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.725mil < 5.906mil) Between Arc (3200mil,2677.008mil) on Top Overlay And Pad LED1-1(3150mil,2677.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.725mil < 5.906mil) Between Arc (3200mil,2677.008mil) on Top Overlay And Pad LED1-1(3150mil,2677.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.67mil < 5.906mil) Between Arc (3200mil,2677.008mil) on Top Overlay And Pad LED1-2(3250mil,2677.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.67mil < 5.906mil) Between Arc (3200mil,2677.008mil) on Top Overlay And Pad LED1-2(3250mil,2677.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.725mil < 5.906mil) Between Arc (3240mil,157.008mil) on Top Overlay And Pad LED4-1(3190mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.725mil < 5.906mil) Between Arc (3240mil,157.008mil) on Top Overlay And Pad LED4-1(3190mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.67mil < 5.906mil) Between Arc (3240mil,157.008mil) on Top Overlay And Pad LED4-2(3290mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.67mil < 5.906mil) Between Arc (3240mil,157.008mil) on Top Overlay And Pad LED4-2(3290mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5.494mil < 5.906mil) Between Arc (5240mil,397.008mil) on Top Overlay And Pad TP9-1(5240mil,397.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (1.384mil < 5.906mil) Between Pad D2-1(1300mil,3567.008mil) on Multi-Layer And Text "K" (1313.119mil,3654.009mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.384mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.724mil < 5.906mil) Between Pad LED1-1(3150mil,2677.008mil) on Multi-Layer And Track (3138.583mil,2628.347mil)(3138.583mil,2634.488mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.724mil < 5.906mil) Between Pad LED1-1(3150mil,2677.008mil) on Multi-Layer And Track (3138.583mil,2719.528mil)(3138.583mil,2725.669mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.724mil < 5.906mil) Between Pad LED2-1(2010mil,2287.008mil) on Multi-Layer And Track (1998.583mil,2238.347mil)(1998.583mil,2244.488mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.724mil < 5.906mil) Between Pad LED2-1(2010mil,2287.008mil) on Multi-Layer And Track (1998.583mil,2329.528mil)(1998.583mil,2335.669mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.724mil < 5.906mil) Between Pad LED3-1(2950mil,157.008mil) on Multi-Layer And Track (2938.583mil,108.347mil)(2938.583mil,114.488mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.724mil < 5.906mil) Between Pad LED3-1(2950mil,157.008mil) on Multi-Layer And Track (2938.583mil,199.528mil)(2938.583mil,205.669mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.724mil < 5.906mil) Between Pad LED4-1(3190mil,157.008mil) on Multi-Layer And Track (3178.583mil,108.347mil)(3178.583mil,114.488mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.724mil < 5.906mil) Between Pad LED4-1(3190mil,157.008mil) on Multi-Layer And Track (3178.583mil,199.528mil)(3178.583mil,205.669mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.207mil < 5.906mil) Between Pad R23-1(1970mil,2437.008mil) on Multi-Layer And Text "LED2" (1790.994mil,2389.573mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.207mil]
+Rule Violations :35
+
+Processing Rule : Silk to Silk (Clearance=5.906mil) (All),(All)
+   Violation between Silk To Silk Clearance Constraint: (Collision < 5.906mil) Between Text "J5" (1005.627mil,327.211mil) on Top Overlay And Text "OLED" (872.462mil,328.746mil) on Top Overlay Silk Text to Silk Clearance [0mil]
+Rule Violations :1
+
+Processing Rule : Net Antennae (Tolerance=0mil) (All)
+   Violation between Net Antennae: Track (1000mil,1417.008mil)(1020mil,1397.008mil) on Top Layer 
+   Violation between Net Antennae: Track (1000mil,1417.008mil)(1020mil,1397.008mil) on Top Layer 
+   Violation between Net Antennae: Track (1000mil,817.008mil)(1010mil,787.008mil) on Bottom Layer 
+   Violation between Net Antennae: Track (1020mil,1397.008mil)(1090mil,1327.008mil) on Bottom Layer 
+   Violation between Net Antennae: Track (1100mil,1417.008mil)(1120mil,1397.008mil) on Top Layer 
+   Violation between Net Antennae: Track (1100mil,1417.008mil)(1120mil,1397.008mil) on Top Layer 
+   Violation between Net Antennae: Track (1120mil,1397.008mil)(1190mil,1327.008mil) on Bottom Layer 
+   Violation between Net Antennae: Track (1200mil,1417.008mil)(1220mil,1447.008mil) on Bottom Layer 
+   Violation between Net Antennae: Track (1200mil,817.008mil)(1220mil,787.008mil) on Bottom Layer 
+   Violation between Net Antennae: Track (1280mil,1447.008mil)(1300mil,1417.008mil) on Bottom Layer 
+   Violation between Net Antennae: Track (1300mil,817.008mil)(1310mil,787.008mil) on Bottom Layer 
+   Violation between Net Antennae: Track (240mil,3267.008mil)(290mil,3287.008mil) on Bottom Layer 
+   Violation between Net Antennae: Track (300mil,1417.008mil)(350mil,1367.008mil) on Top Layer 
+   Violation between Net Antennae: Track (400mil,1417.008mil)(420mil,1417.008mil) on Top Layer 
+   Violation between Net Antennae: Track (4720mil,1977.008mil)(5000mil,1697.008mil) on Top Layer 
+   Violation between Net Antennae: Track (4720mil,877.008mil)(5080mil,1237.008mil) on Top Layer 
+   Violation between Net Antennae: Track (4880mil,327.008mil)(4880mil,617.008mil) on Top Layer 
+   Violation between Net Antennae: Track (4890mil,1437.008mil)(5250mil,1437.008mil) on Top Layer 
+   Violation between Net Antennae: Track (500mil,1417.008mil)(760mil,1157.008mil) on Top Layer 
+   Violation between Net Antennae: Track (500mil,817.008mil)(520mil,817.008mil) on Top Layer 
+   Violation between Net Antennae: Track (5240mil,1237.008mil)(5270mil,1267.008mil) on Top Layer 
+   Violation between Net Antennae: Track (5240mil,1697.008mil)(5270mil,1667.008mil) on Top Layer 
+   Violation between Net Antennae: Track (5250mil,1437.008mil)(5280mil,1467.008mil) on Top Layer 
+   Violation between Net Antennae: Track (5280mil,1017.008mil)(5280mil,1067.008mil) on Top Layer 
+   Violation between Net Antennae: Track (600mil,1417.008mil)(620mil,1417.008mil) on Top Layer 
+   Violation between Net Antennae: Track (600mil,817.008mil)(660mil,757.008mil) on Top Layer 
+   Violation between Net Antennae: Track (700mil,1417.008mil)(720mil,1417.008mil) on Top Layer 
+   Violation between Net Antennae: Track (700mil,817.008mil)(960mil,1077.008mil) on Top Layer 
+   Violation between Net Antennae: Track (800mil,1417.008mil)(830mil,1437.008mil) on Bottom Layer 
+   Violation between Net Antennae: Track (800mil,817.008mil)(1020mil,1037.008mil) on Top Layer 
+   Violation between Net Antennae: Track (900mil,1417.008mil)(930mil,1397.008mil) on Bottom Layer 
+   Violation between Net Antennae: Track (900mil,3527.008mil)(900mil,3567.008mil) on Top Layer 
+   Violation between Net Antennae: Track (900mil,3677.008mil)(900mil,3717.008mil) on Top Layer 
+   Violation between Net Antennae: Track (900mil,817.008mil)(920mil,787.008mil) on Bottom Layer 
+Rule Violations :34
+
+Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
+Rule Violations :0
+
+
+Violations Detected : 166
+Waived Violations : 0
+Time Elapsed        : 00:00:08

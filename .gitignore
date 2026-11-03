@@ -1,0 +1,34 @@
+# Paquetes armados a mano: el ZIP de fabricacion valido es EP1_disparo/kicad/salidas/disparo/
+*.rar
+EP1_disparo/EP1_PROYECTO/
+
+# Bitacora local del asistente de diseno
+/Memory.md
+
+# Respaldos automaticos y archivos locales de las herramientas
+**/History/
+**/__pycache__/
+*.lck
+*.kicad_prl
+fp-info-cache
+**/*-backups/
+Project Backups/
+*.workspace
+*.pdsprj.zip.*
+
+# Versiones descartadas de la placa en Altium (la vigente es EP1_disparo/altium/EP1_disparo.PcbDoc)
+EP1_disparo/altium/v1_descartada/
+EP1_disparo/altium/v2_descartada/
+
+# Intermedios de LaTeX y vistas previas
+*.aux
+*.out
+*.toc
+*.synctex.gz
+EP1_disparo/docs/build/*.log
+EP1_disparo/docs/build/_p*.png
+EP1_disparo/proteus/build/*.log
+EP1_disparo/kicad/disparo/_prev_*.png
+EP1_disparo/kicad/salidas/tmp/
+**/__Previews/
+EP1_disparo/altium/pruebas/*.PcbDoc

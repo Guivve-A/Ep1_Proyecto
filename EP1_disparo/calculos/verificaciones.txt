@@ -1,0 +1,28 @@
+OK     7805: entrada minima >= 7,0 V (condicion de la tabla 10 de ST): 13.63 V
+OK     Condensador del bus de 50 V > Vbus maximo (con 20 % de margen): 24.1 V
+OK     TVS de bus no conduce en operacion normal (Vbus_max < VR): 24.1 < 25.6 V
+OK     Con el primario a 220 V el TVS conduce (bus sin fijar > VBR max): Vbus(220 V) = 35.9 V > 31.5 V
+OK     Con el primario a 220 V el bus fijado queda bajo los 35 V maximos del 7805: 33.5 V < 35 V
+OK     PTC: corriente eficaz del secundario < 75 % de IHOLD (20 C): 220 mA eficaces (la reduccion de IHOLD con la temperatura hay que leerla en el catalogo RXEF)
+OK     Condensador del bus: rizado eficaz < rizado admisible: 0.20 A < 1.06 A
+OK     7805: Tj < 125 C con disipador de 21 K/W en el peor caso: Tj = 95 C (P = 1.86 W)
+OK     Crowbar no dispara con la VO maxima del 7805 (margen >= 0,2 V): dispara entre 5.46 y 5.94 V; VO max 5.25 V
+OK     Crowbar actua por debajo de 6,0 V aun sin la caida de D7 (ATmega328P): 5.94 V <= 6.0 V
+OK     Corriente de compuerta del SCR >= IGT max con el umbral minimo: 11.8 mA > 0.2 mA
+OK     Q2 satura (IB > IC / hFE min): IB 0.40 mA > 0.13 mA
+OK     TL431 conduce mas que Imin al disparar: 3.3 mA > 0.6 mA
+OK     LM393: entrada dentro del modo comun con 120 V (VCC 4,75 V, 0 a 70 C): 1.59 V < 2.75 V
+OK     Con el primario a 220 V el firmware corta los pulsos (bus fijado por el TVS > 27 V): bus >= 28.5 V > 27 V
+OK     Entrada A2 con el bus en VC del TVS (41.4 V): corriente inyectada < 1 mA: 0.24 mA
+OK     Error de fase del detector < 2 grados: 1.17 + 0.20 grados
+OK     Entrada del LM393 > -0,3 V (terminal AC a -0,9 V por el puente): -0.056 V
+OK     Periodo de 60 Hz cabe en el contador de 16 bits: 33333 ticks
+OK     El pulso termina antes del siguiente cruce con alfa maximo: alfa + pw = 174.3 grados
+OK     El PC817 conmuta en mucho menos que el pulso de 200 us: 5 x 18 us < 200 us
+OK     Nivel bajo en la entrada G con pull-up de 15 V < VIL (4.0 V): VOL = 1.62 V
+OK     El optoacoplador satura con pull-up de 15 V (IC min > 2 x IG): IC >= 5.0 mA (CTR 100 % tras 5 anos), IG = 1.50 mA
+OK     Nivel bajo en la entrada G con pull-up de 5 V < VIL (1.5 V): VOL = 1.16 V
+OK     El optoacoplador satura con pull-up de 5 V (IC min > 2 x IG): IC >= 5.0 mA (CTR 100 % tras 5 anos), IG = 0.50 mA
+OK     TVS de salida no conduce con el pull-up de 15 V del Mawdsley's: 15 V < VRWM 18.8 V
+OK     Falla (salida a 270 VAC): la resistencia fusible abre (P > 20 W de la curva): 0.75 A pico, 132 W eficaces
+OK     Modelo del puente vs Practica 2 (alfa 18: 234,5 V medidos): 234.5 V calculados

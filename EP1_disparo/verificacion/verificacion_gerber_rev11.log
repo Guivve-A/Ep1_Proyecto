@@ -1,0 +1,32 @@
+== gerber 19:14:57
+ },
+ "veredicto": "OK (autoprueba superada)"
+}
+== antenas 19:18:43
+  extremos: {'pad/via': 1027, 'pista': 511, 'relleno': 0, 'fuera': 0}
+  extremos: {'pad/via': 210, 'pista': 186, 'relleno': 0, 'fuera': 0}
+total: 0 | sin contacto (cuerda 0): 0 | cuerda minima: nan mm
+== comparaciones 19:18:55
+rev1.0_vs_rev1.1
+   disparo-B_Cu.gbl {'mismo_origen': True, 'pixeles_viejo': 4753682, 'agregados': 70, 'quitados': 19}
+   disparo-B_Mask.gbs igual
+   disparo-B_Silkscreen.gbo igual
+   disparo-Edge_Cuts.gm1 igual
+   disparo-F_Cu.gtl {'mismo_origen': True, 'pixeles_viejo': 2963073, 'agregados': 46, 'quitados': 27}
+   disparo-F_Mask.gts igual
+   disparo-F_Silkscreen.gto {'mismo_origen': True, 'pixeles_viejo': 517788, 'agregados': 10945, 'quitados': 108}
+   disparo-NPTH.drl agujeros 4 -> 4, cambios 0
+   disparo-PTH.drl agujeros 422 -> 422, cambios 10
+   disparo-job.gbrjob None
+rev1.1_antes_vs_despues_centrado
+   disparo-B_Cu.gbl {'mismo_origen': True, 'pixeles_viejo': 4753683, 'agregados': 69, 'quitados': 19}
+   disparo-B_Mask.gbs igual
+   disparo-B_Silkscreen.gbo igual
+   disparo-Edge_Cuts.gm1 igual
+   disparo-F_Cu.gtl {'mismo_origen': True, 'pixeles_viejo': 2963073, 'agregados': 46, 'quitados': 27}
+   disparo-F_Mask.gts igual
+   disparo-F_Silkscreen.gto igual
+   disparo-NPTH.drl agujeros 4 -> 4, cambios 0
+   disparo-PTH.drl agujeros 422 -> 422, cambios 0
+   disparo-job.gbrjob None
+== fin 19:34:54

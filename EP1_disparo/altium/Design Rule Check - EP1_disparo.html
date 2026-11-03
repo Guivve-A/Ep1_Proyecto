@@ -1,0 +1,854 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">31/10/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">19:53:09</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:08</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc" class="file"><acronym title="C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc">C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">166</td></tr>
+</table>
+</td>
+</table><a name="IDWNSTWHHGZF1CEEEGDKRDP535LR20JLZRCBXJOBRFHDK2EOV0DAH"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCO4J03RWBC3PFLSEWVH3BZJ4TNRJIWKAB1S5FSOQ3XQO5KWTNP5O">Clearance Constraint (Gap=11.811mil) (InPolygon),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAJYCKTLX2Q4XHG2NKXBNW5GAYGDX1BTY1XZ0FAMM5ICOVXTI4ARC">Clearance Constraint (Gap=9.842mil) (InNetClass('POWER')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSPYWGFS2FRRQP4MAW41KJUOFEHLQUAJQ1AREG1KF4XGNYGVO0PME">Clearance Constraint (Gap=7.874mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCEBRYHG53MLNM1FBNP5OCHGMTJTSLHI2HYUN3RDSBN4W0HJDPDVM">Clearance Constraint (Gap=295.276mil) (InNetClass('ISO')),((Not InNetClass('ISO')) And (Not (InComponent('U5') Or InComponent('U6') Or InComponent('U7') Or InComponent('U8'))))</a></td>
+<td class="column2">96</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBHHLNDOWGMVAHOYW4PRC24ZK303GBZAI4D154K55I2110BDYZKE">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1J5M5DJHJZ1ZONDWLMSOCMRA0BI1ESJPB4RFRCEG43CGYQKWD3WN">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLOIRFRLF1TQRBDKBAXNW0D4VJO3WQVGWRSGJHVEVYSABFFRQT5XB">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVS455TOBAAMPGGWOZVSWYZOYUHCOBSHSEMR0K1JCG405YHHMEJRB">Width Constraint (Min=9.842mil) (Max=39.37mil) (Preferred=11.811mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDP2YYZYMEQ4NDKS3RG34HHEYEWNVQDGPNAZBV1HOZALQICO55DVTD">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDARTQ5PT0WONLHYLGD0TZUKTRND5VV32ERM2XUUC5X1UG2EAWMYZB">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDRF03Q1E2NCLAPHGLMJEFXFVRVP21UVMD0MIP5GKMW4VPRXFXVXFF">Hole Size Constraint (Min=11.811mil) (Max=129.921mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID15M3GTFQCU21M35IXV2NQXW5YNDGANV5LH4DXFMHLWYFVLIBWE2J">Hole To Hole Clearance (Gap=19.685mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTV5PSNFBPAD1HFVOUBFFRVU5LFEXLWPVWJLQ3TPMI2IK4QN12IPH">Minimum Solder Mask Sliver (Gap=3.937mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBLBXHLELRNC1P0BRJIJWE0H1DBKORDB2FHBSPDGYEWHE3TS2JCGB">Silk To Solder Mask (Clearance=5.906mil) (IsPad),(All)</a></td>
+<td class="column2">35</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLW0OEGOIGHWZBPNVWYDVMIHUDMLKK0FCVXDJ54CQIENZ3K33ZFR">Silk to Silk (Clearance=5.906mil) (All),(All)</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMBS3LRQOT55LGPRK5LDW3LNZDJAAERQ5FHIA2AFGMAA2OH5X500O">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">34</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJOETUGMQCZRGKD0U4BZ4SYWXUNIJCR2W2AF3ZMIXQKXHMEXBTZFL">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">166</td>
+</tr>
+</table><br><a name="IDCEBRYHG53MLNM1FBNP5OCHGMTJTSLHI2HYUN3RDSBN4W0HJDPDVM"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Clearance Constraint (Gap=295.276mil) (InNetClass('ISO')),((Not InNetClass('ISO')) And (Not (InComponent('U5') Or InComponent('U6') Or InComponent('U7') Or InComponent('U8'))))</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.832mil|Location2.X=5017.357mil|Location1.Y=3290.477mil|Location2.Y=3587.003mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.832mil|Location2.X=5017.357mil|Location1.Y=3290.477mil|Location2.Y=3587.003mil|Absolute=True">Clearance Constraint: (198.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D12-1(4000mil,2417.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.832mil|Location2.X=5017.357mil|Location1.Y=2730.477mil|Location2.Y=3027.003mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.832mil|Location2.X=5017.357mil|Location1.Y=2730.477mil|Location2.Y=3027.003mil|Absolute=True">Clearance Constraint: (198.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D13-1(4000mil,1857.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.832mil|Location2.X=5017.357mil|Location1.Y=2180.477mil|Location2.Y=2477.003mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.832mil|Location2.X=5017.357mil|Location1.Y=2180.477mil|Location2.Y=2477.003mil|Absolute=True">Clearance Constraint: (198.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D14-1(4000mil,1307.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.832mil|Location2.X=5017.357mil|Location1.Y=1630.477mil|Location2.Y=1927.003mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.832mil|Location2.X=5017.357mil|Location1.Y=1630.477mil|Location2.Y=1927.003mil|Absolute=True">Clearance Constraint: (198.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D15-1(4000mil,757.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4712.631mil|Location2.X=5009.157mil|Location1.Y=3073.951mil|Location2.Y=3370.477mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4712.631mil|Location2.X=5009.157mil|Location1.Y=3073.951mil|Location2.Y=3370.477mil|Absolute=True">Clearance Constraint: (191.225mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D16-1(4000mil,2157.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4710.802mil|Location2.X=5007.327mil|Location1.Y=2876.779mil|Location2.Y=3173.305mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4710.802mil|Location2.X=5007.327mil|Location1.Y=2876.779mil|Location2.Y=3173.305mil|Absolute=True">Clearance Constraint: (260.82mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D16-1(4000mil,2157.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4712.623mil|Location2.X=5009.149mil|Location1.Y=2523.333mil|Location2.Y=2819.859mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4712.623mil|Location2.X=5009.149mil|Location1.Y=2523.333mil|Location2.Y=2819.859mil|Absolute=True">Clearance Constraint: (190.916mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D17-1(4000mil,1607.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4710.657mil|Location2.X=5007.183mil|Location1.Y=2326.346mil|Location2.Y=2622.872mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4710.657mil|Location2.X=5007.183mil|Location1.Y=2326.346mil|Location2.Y=2622.872mil|Absolute=True">Clearance Constraint: (261.618mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D17-1(4000mil,1607.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4712.616mil|Location2.X=5009.142mil|Location1.Y=1972.716mil|Location2.Y=2269.241mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4712.616mil|Location2.X=5009.142mil|Location1.Y=1972.716mil|Location2.Y=2269.241mil|Absolute=True">Clearance Constraint: (190.613mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D18-1(4000mil,1057.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4710.363mil|Location2.X=5006.889mil|Location1.Y=1776.077mil|Location2.Y=2072.602mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4710.363mil|Location2.X=5006.889mil|Location1.Y=1776.077mil|Location2.Y=2072.602mil|Absolute=True">Clearance Constraint: (262.416mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D18-1(4000mil,1057.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4712.609mil|Location2.X=5009.135mil|Location1.Y=1422.098mil|Location2.Y=1718.623mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4712.609mil|Location2.X=5009.135mil|Location1.Y=1422.098mil|Location2.Y=1718.623mil|Absolute=True">Clearance Constraint: (190.318mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad D19-1(4000mil,507.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=3168.745mil|Location2.Y=3465.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=3168.745mil|Location2.Y=3465.271mil|Absolute=True">Clearance Constraint: (88.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U5-3(3890mil,2317.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=3268.745mil|Location2.Y=3565.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=3268.745mil|Location2.Y=3565.271mil|Absolute=True">Clearance Constraint: (88.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U5-4(3890mil,2417.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=2608.745mil|Location2.Y=2905.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=2608.745mil|Location2.Y=2905.271mil|Absolute=True">Clearance Constraint: (88.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U6-3(3890mil,1757.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=2708.745mil|Location2.Y=3005.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=2708.745mil|Location2.Y=3005.271mil|Absolute=True">Clearance Constraint: (88.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U6-4(3890mil,1857.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=2058.745mil|Location2.Y=2355.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=2058.745mil|Location2.Y=2355.271mil|Absolute=True">Clearance Constraint: (88.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U7-3(3890mil,1207.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=2158.745mil|Location2.Y=2455.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=2158.745mil|Location2.Y=2455.271mil|Absolute=True">Clearance Constraint: (88.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U7-4(3890mil,1307.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=1508.745mil|Location2.Y=1805.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=1508.745mil|Location2.Y=1805.271mil|Absolute=True">Clearance Constraint: (88.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U8-3(3890mil,657.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=1608.745mil|Location2.Y=1905.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4665.832mil|Location2.X=4962.357mil|Location1.Y=1608.745mil|Location2.Y=1905.271mil|Absolute=True">Clearance Constraint: (88.819mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad U8-4(3890mil,757.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=2058.745mil|Location2.Y=2355.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=2058.745mil|Location2.Y=2355.271mil|Absolute=True">Clearance Constraint: (110.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,1207.008mil)(3910mil,1227.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=2158.745mil|Location2.Y=2455.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=2158.745mil|Location2.Y=2455.271mil|Absolute=True">Clearance Constraint: (110.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,1307.008mil)(4000mil,1307.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=2608.745mil|Location2.Y=2905.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=2608.745mil|Location2.Y=2905.271mil|Absolute=True">Clearance Constraint: (110.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,1757.008mil)(3910mil,1777.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=2708.745mil|Location2.Y=3005.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=2708.745mil|Location2.Y=3005.271mil|Absolute=True">Clearance Constraint: (110.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,1857.008mil)(4000mil,1857.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=3138.745mil|Location2.Y=3435.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=3138.745mil|Location2.Y=3435.271mil|Absolute=True">Clearance Constraint: (110.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,2287.008mil)(3890mil,2317.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=3138.745mil|Location2.Y=3435.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=3138.745mil|Location2.Y=3435.271mil|Absolute=True">Clearance Constraint: (110.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,2287.008mil)(3990mil,2187.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=3268.745mil|Location2.Y=3565.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=3268.745mil|Location2.Y=3565.271mil|Absolute=True">Clearance Constraint: (110.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,2417.008mil)(4000mil,2417.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=1508.745mil|Location2.Y=1805.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=1508.745mil|Location2.Y=1805.271mil|Absolute=True">Clearance Constraint: (110.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,657.008mil)(3910mil,677.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=1608.745mil|Location2.Y=1905.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4676.658mil|Location2.X=4973.184mil|Location1.Y=1608.745mil|Location2.Y=1905.271mil|Absolute=True">Clearance Constraint: (110.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3890mil,757.008mil)(4000mil,757.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4686.658mil|Location2.X=4983.184mil|Location1.Y=2078.745mil|Location2.Y=2375.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4686.658mil|Location2.X=4983.184mil|Location1.Y=2078.745mil|Location2.Y=2375.271mil|Absolute=True">Clearance Constraint: (130.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3910mil,1227.008mil)(4020mil,1227.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4686.658mil|Location2.X=4983.184mil|Location1.Y=2628.745mil|Location2.Y=2925.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4686.658mil|Location2.X=4983.184mil|Location1.Y=2628.745mil|Location2.Y=2925.271mil|Absolute=True">Clearance Constraint: (130.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3910mil,1777.008mil)(4020mil,1777.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4686.658mil|Location2.X=4983.184mil|Location1.Y=1528.745mil|Location2.Y=1825.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4686.658mil|Location2.X=4983.184mil|Location1.Y=1528.745mil|Location2.Y=1825.271mil|Absolute=True">Clearance Constraint: (130.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3910mil,677.008mil)(4020mil,677.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4726.329mil|Location2.X=5022.855mil|Location1.Y=3070.276mil|Location2.Y=3366.802mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4726.329mil|Location2.X=5022.855mil|Location1.Y=3070.276mil|Location2.Y=3366.802mil|Absolute=True">Clearance Constraint: (219.59mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3990mil,2167.008mil)(3990mil,2187.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4726.046mil|Location2.X=5022.572mil|Location1.Y=3059.382mil|Location2.Y=3355.907mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4726.046mil|Location2.X=5022.572mil|Location1.Y=3059.382mil|Location2.Y=3355.907mil|Absolute=True">Clearance Constraint: (225.555mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (3990mil,2167.008mil)(4000mil,2157.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.073mil|Location2.X=5027.598mil|Location1.Y=1953.273mil|Location2.Y=2249.799mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.073mil|Location2.X=5027.598mil|Location1.Y=1953.273mil|Location2.Y=2249.799mil|Absolute=True">Clearance Constraint: (237.552mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1007.008mil)(4000mil,1057.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4729.953mil|Location2.X=5026.479mil|Location1.Y=1768.657mil|Location2.Y=2065.182mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4729.953mil|Location2.X=5026.479mil|Location1.Y=1768.657mil|Location2.Y=2065.182mil|Absolute=True">Clearance Constraint: (283.282mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1007.008mil)(4000mil,1057.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4730.306mil|Location2.X=5026.832mil|Location1.Y=1926.639mil|Location2.Y=2223.164mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4730.306mil|Location2.X=5026.832mil|Location1.Y=1926.639mil|Location2.Y=2223.164mil|Absolute=True">Clearance Constraint: (258.56mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1007.008mil)(4060mil,947.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4729.953mil|Location2.X=5026.479mil|Location1.Y=1768.657mil|Location2.Y=2065.182mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4729.953mil|Location2.X=5026.479mil|Location1.Y=1768.657mil|Location2.Y=2065.182mil|Absolute=True">Clearance Constraint: (283.282mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1007.008mil)(4060mil,947.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.658mil|Location2.X=5028.184mil|Location1.Y=2004.493mil|Location2.Y=2301.019mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.658mil|Location2.X=5028.184mil|Location1.Y=2004.493mil|Location2.Y=2301.019mil|Absolute=True">Clearance Constraint: (220.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1057.008mil)(4000mil,1227.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.08mil|Location2.X=5027.606mil|Location1.Y=2503.885mil|Location2.Y=2800.41mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.08mil|Location2.X=5027.606mil|Location1.Y=2503.885mil|Location2.Y=2800.41mil|Absolute=True">Clearance Constraint: (237.964mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1557.008mil)(4000mil,1607.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4729.944mil|Location2.X=5026.469mil|Location1.Y=2319.26mil|Location2.Y=2615.786mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4729.944mil|Location2.X=5026.469mil|Location1.Y=2319.26mil|Location2.Y=2615.786mil|Absolute=True">Clearance Constraint: (282.581mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1557.008mil)(4000mil,1607.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4730.316mil|Location2.X=5026.841mil|Location1.Y=2477.246mil|Location2.Y=2773.771mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4730.316mil|Location2.X=5026.841mil|Location1.Y=2477.246mil|Location2.Y=2773.771mil|Absolute=True">Clearance Constraint: (259.138mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1557.008mil)(4060mil,1497.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4729.944mil|Location2.X=5026.469mil|Location1.Y=2319.26mil|Location2.Y=2615.786mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4729.944mil|Location2.X=5026.469mil|Location1.Y=2319.26mil|Location2.Y=2615.786mil|Absolute=True">Clearance Constraint: (282.581mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1557.008mil)(4060mil,1497.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.658mil|Location2.X=5028.184mil|Location1.Y=2555.674mil|Location2.Y=2852.2mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.658mil|Location2.X=5028.184mil|Location1.Y=2555.674mil|Location2.Y=2852.2mil|Absolute=True">Clearance Constraint: (220.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,1607.008mil)(4000mil,1777.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.088mil|Location2.X=5027.614mil|Location1.Y=3054.496mil|Location2.Y=3351.021mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.088mil|Location2.X=5027.614mil|Location1.Y=3054.496mil|Location2.Y=3351.021mil|Absolute=True">Clearance Constraint: (238.38mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,2157.008mil)(4080mil,2077.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.658mil|Location2.X=5028.184mil|Location1.Y=1453.312mil|Location2.Y=1749.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4731.658mil|Location2.X=5028.184mil|Location1.Y=1453.312mil|Location2.Y=1749.838mil|Absolute=True">Clearance Constraint: (220.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4000mil,507.008mil)(4000mil,677.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4741.658mil|Location2.X=5038.184mil|Location1.Y=2078.745mil|Location2.Y=2375.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4741.658mil|Location2.X=5038.184mil|Location1.Y=2078.745mil|Location2.Y=2375.271mil|Absolute=True">Clearance Constraint: (240.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4020mil,1227.008mil)(4060mil,1267.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4741.658mil|Location2.X=5038.184mil|Location1.Y=2628.745mil|Location2.Y=2925.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4741.658mil|Location2.X=5038.184mil|Location1.Y=2628.745mil|Location2.Y=2925.271mil|Absolute=True">Clearance Constraint: (240.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4020mil,1777.008mil)(4080mil,1837.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4741.658mil|Location2.X=5038.184mil|Location1.Y=1528.745mil|Location2.Y=1825.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4741.658mil|Location2.X=5038.184mil|Location1.Y=1528.745mil|Location2.Y=1825.271mil|Absolute=True">Clearance Constraint: (240.472mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4020mil,677.008mil)(4060mil,717.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4761.658mil|Location2.X=5058.184mil|Location1.Y=2218.666mil|Location2.Y=2515.192mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4761.658mil|Location2.X=5058.184mil|Location1.Y=2218.666mil|Location2.Y=2515.192mil|Absolute=True">Clearance Constraint: (280.473mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4060mil,1267.008mil)(4060mil,1497.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4761.658mil|Location2.X=5058.184mil|Location1.Y=1667.485mil|Location2.Y=1964.011mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4761.658mil|Location2.X=5058.184mil|Location1.Y=1667.485mil|Location2.Y=1964.011mil|Absolute=True">Clearance Constraint: (280.473mil &lt; 295.276mil) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (4060mil,717.008mil)(4060mil,947.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6141.816mil|Location2.X=6438.342mil|Location1.Y=1139.482mil|Location2.Y=1436.008mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6141.816mil|Location2.X=6438.342mil|Location1.Y=1139.482mil|Location2.Y=1436.008mil|Absolute=True">Clearance Constraint: (161.645mil &lt; 295.276mil) Between Hole of Pad H4-(5350mil,157.008mil) on Multi-Layer And Pad TP9-1(5240mil,397.008mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6135.665mil|Location2.X=6432.19mil|Location1.Y=1152.903mil|Location2.Y=1449.429mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6135.665mil|Location2.X=6432.19mil|Location1.Y=1152.903mil|Location2.Y=1449.429mil|Absolute=True">Clearance Constraint: (191.173mil &lt; 295.276mil) Between Hole of Pad H4-(5350mil,157.008mil) on Multi-Layer And Track (5240mil,397.008mil)(5250mil,407.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6141.868mil|Location2.X=6438.393mil|Location1.Y=1158.419mil|Location2.Y=1454.945mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6141.868mil|Location2.X=6438.393mil|Location1.Y=1158.419mil|Location2.Y=1454.945mil|Absolute=True">Clearance Constraint: (196.424mil &lt; 295.276mil) Between Hole of Pad H4-(5350mil,157.008mil) on Multi-Layer And Track (5250mil,407.008mil)(5250mil,867.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.998mil|Location2.X=4865.523mil|Location1.Y=3184.939mil|Location2.Y=3481.465mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.998mil|Location2.X=4865.523mil|Location1.Y=3184.939mil|Location2.Y=3481.465mil|Absolute=True">Clearance Constraint: (284.002mil &lt; 295.276mil) Between Pad U5-3(3890mil,2317.008mil) on Multi-Layer And Track (3120mil,2347.008mil)(3570mil,2347.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=3222.791mil|Location2.Y=3519.317mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=3222.791mil|Location2.Y=3519.317mil|Absolute=True">Clearance Constraint: (278.826mil &lt; 295.276mil) Between Pad U5-3(3890mil,2317.008mil) on Multi-Layer And Track (3560mil,2417.008mil)(3590mil,2417.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.967mil|Location2.X=4865.492mil|Location1.Y=3179.543mil|Location2.Y=3476.069mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.967mil|Location2.X=4865.492mil|Location1.Y=3179.543mil|Location2.Y=3476.069mil|Absolute=True">Clearance Constraint: (283.223mil &lt; 295.276mil) Between Pad U5-3(3890mil,2317.008mil) on Multi-Layer And Track (3570mil,2337.008mil)(3570mil,2347.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=3168.745mil|Location2.Y=3465.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=3168.745mil|Location2.Y=3465.271mil|Absolute=True">Clearance Constraint: (262.599mil &lt; 295.276mil) Between Pad U5-3(3890mil,2317.008mil) on Multi-Layer And Track (3570mil,2337.008mil)(3590mil,2317.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4569.238mil|Location2.X=4865.763mil|Location1.Y=3231.011mil|Location2.Y=3527.536mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4569.238mil|Location2.X=4865.763mil|Location1.Y=3231.011mil|Location2.Y=3527.536mil|Absolute=True">Clearance Constraint: (290.165mil &lt; 295.276mil) Between Pad U5-4(3890mil,2417.008mil) on Multi-Layer And Track (3120mil,2347.008mil)(3570mil,2347.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4563.942mil|Location2.X=4860.467mil|Location1.Y=3268.745mil|Location2.Y=3565.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4563.942mil|Location2.X=4860.467mil|Location1.Y=3268.745mil|Location2.Y=3565.271mil|Absolute=True">Clearance Constraint: (292.599mil &lt; 295.276mil) Between Pad U5-4(3890mil,2417.008mil) on Multi-Layer And Track (3480mil,2497.008mil)(3560mil,2417.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=3268.745mil|Location2.Y=3565.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=3268.745mil|Location2.Y=3565.271mil|Absolute=True">Clearance Constraint: (262.599mil &lt; 295.276mil) Between Pad U5-4(3890mil,2417.008mil) on Multi-Layer And Track (3560mil,2417.008mil)(3590mil,2417.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4569.238mil|Location2.X=4865.763mil|Location1.Y=3231.011mil|Location2.Y=3527.536mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4569.238mil|Location2.X=4865.763mil|Location1.Y=3231.011mil|Location2.Y=3527.536mil|Absolute=True">Clearance Constraint: (290.165mil &lt; 295.276mil) Between Pad U5-4(3890mil,2417.008mil) on Multi-Layer And Track (3570mil,2337.008mil)(3570mil,2347.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=3214.699mil|Location2.Y=3511.224mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=3214.699mil|Location2.Y=3511.224mil|Absolute=True">Clearance Constraint: (278.826mil &lt; 295.276mil) Between Pad U5-4(3890mil,2417.008mil) on Multi-Layer And Track (3570mil,2337.008mil)(3590mil,2317.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4563.948mil|Location2.X=4860.473mil|Location1.Y=2614.133mil|Location2.Y=2910.658mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4563.948mil|Location2.X=4860.473mil|Location1.Y=2614.133mil|Location2.Y=2910.658mil|Absolute=True">Clearance Constraint: (292.75mil &lt; 295.276mil) Between Pad U6-3(3890mil,1757.008mil) on Multi-Layer And Track (3290mil,2037.008mil)(3560mil,1767.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4573.949mil|Location2.X=4870.474mil|Location1.Y=2614.158mil|Location2.Y=2910.683mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4573.949mil|Location2.X=4870.474mil|Location1.Y=2614.158mil|Location2.Y=2910.683mil|Absolute=True">Clearance Constraint: (272.76mil &lt; 295.276mil) Between Pad U6-3(3890mil,1757.008mil) on Multi-Layer And Track (3560mil,1767.008mil)(3580mil,1767.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=2662.791mil|Location2.Y=2959.317mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=2662.791mil|Location2.Y=2959.317mil|Absolute=True">Clearance Constraint: (278.826mil &lt; 295.276mil) Between Pad U6-3(3890mil,1757.008mil) on Multi-Layer And Track (3570mil,1857.008mil)(3590mil,1857.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=2608.745mil|Location2.Y=2905.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=2608.745mil|Location2.Y=2905.271mil|Absolute=True">Clearance Constraint: (262.599mil &lt; 295.276mil) Between Pad U6-3(3890mil,1757.008mil) on Multi-Layer And Track (3580mil,1767.008mil)(3590mil,1757.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.942mil|Location2.X=4865.467mil|Location1.Y=2708.745mil|Location2.Y=3005.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.942mil|Location2.X=4865.467mil|Location1.Y=2708.745mil|Location2.Y=3005.271mil|Absolute=True">Clearance Constraint: (282.599mil &lt; 295.276mil) Between Pad U6-4(3890mil,1857.008mil) on Multi-Layer And Track (3480mil,1947.008mil)(3570mil,1857.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4574.449mil|Location2.X=4870.975mil|Location1.Y=2660.178mil|Location2.Y=2956.703mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4574.449mil|Location2.X=4870.975mil|Location1.Y=2660.178mil|Location2.Y=2956.703mil|Absolute=True">Clearance Constraint: (285.399mil &lt; 295.276mil) Between Pad U6-4(3890mil,1857.008mil) on Multi-Layer And Track (3560mil,1767.008mil)(3580mil,1767.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=2708.745mil|Location2.Y=3005.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=2708.745mil|Location2.Y=3005.271mil|Absolute=True">Clearance Constraint: (262.599mil &lt; 295.276mil) Between Pad U6-4(3890mil,1857.008mil) on Multi-Layer And Track (3570mil,1857.008mil)(3590mil,1857.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=2654.699mil|Location2.Y=2951.224mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=2654.699mil|Location2.Y=2951.224mil|Absolute=True">Clearance Constraint: (278.826mil &lt; 295.276mil) Between Pad U6-4(3890mil,1857.008mil) on Multi-Layer And Track (3580mil,1767.008mil)(3590mil,1757.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4563.965mil|Location2.X=4860.491mil|Location1.Y=2069.519mil|Location2.Y=2366.045mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4563.965mil|Location2.X=4860.491mil|Location1.Y=2069.519mil|Location2.Y=2366.045mil|Absolute=True">Clearance Constraint: (293.204mil &lt; 295.276mil) Between Pad U7-3(3890mil,1207.008mil) on Multi-Layer And Track (3040mil,1747.008mil)(3560mil,1227.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.967mil|Location2.X=4865.492mil|Location1.Y=2069.543mil|Location2.Y=2366.069mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.967mil|Location2.X=4865.492mil|Location1.Y=2069.543mil|Location2.Y=2366.069mil|Absolute=True">Clearance Constraint: (283.223mil &lt; 295.276mil) Between Pad U7-3(3890mil,1207.008mil) on Multi-Layer And Track (3560mil,1227.008mil)(3570mil,1227.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=2058.745mil|Location2.Y=2355.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=2058.745mil|Location2.Y=2355.271mil|Absolute=True">Clearance Constraint: (262.599mil &lt; 295.276mil) Between Pad U7-3(3890mil,1207.008mil) on Multi-Layer And Track (3570mil,1227.008mil)(3590mil,1207.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=2112.791mil|Location2.Y=2409.317mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=2112.791mil|Location2.Y=2409.317mil|Absolute=True">Clearance Constraint: (278.826mil &lt; 295.276mil) Between Pad U7-3(3890mil,1207.008mil) on Multi-Layer And Track (3570mil,1307.008mil)(3590mil,1307.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.942mil|Location2.X=4865.467mil|Location1.Y=2158.745mil|Location2.Y=2455.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.942mil|Location2.X=4865.467mil|Location1.Y=2158.745mil|Location2.Y=2455.271mil|Absolute=True">Clearance Constraint: (282.599mil &lt; 295.276mil) Between Pad U7-4(3890mil,1307.008mil) on Multi-Layer And Track (3480mil,1397.008mil)(3570mil,1307.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4569.324mil|Location2.X=4865.85mil|Location1.Y=2115.642mil|Location2.Y=2412.167mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4569.324mil|Location2.X=4865.85mil|Location1.Y=2115.642mil|Location2.Y=2412.167mil|Absolute=True">Clearance Constraint: (292.447mil &lt; 295.276mil) Between Pad U7-4(3890mil,1307.008mil) on Multi-Layer And Track (3560mil,1227.008mil)(3570mil,1227.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=2104.699mil|Location2.Y=2401.224mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=2104.699mil|Location2.Y=2401.224mil|Absolute=True">Clearance Constraint: (278.826mil &lt; 295.276mil) Between Pad U7-4(3890mil,1307.008mil) on Multi-Layer And Track (3570mil,1227.008mil)(3590mil,1207.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=2158.745mil|Location2.Y=2455.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=2158.745mil|Location2.Y=2455.271mil|Absolute=True">Clearance Constraint: (262.599mil &lt; 295.276mil) Between Pad U7-4(3890mil,1307.008mil) on Multi-Layer And Track (3570mil,1307.008mil)(3590mil,1307.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4563.965mil|Location2.X=4860.491mil|Location1.Y=1519.519mil|Location2.Y=1816.045mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4563.965mil|Location2.X=4860.491mil|Location1.Y=1519.519mil|Location2.Y=1816.045mil|Absolute=True">Clearance Constraint: (293.204mil &lt; 295.276mil) Between Pad U8-3(3890mil,657.008mil) on Multi-Layer And Track (3120mil,1117.008mil)(3560mil,677.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.967mil|Location2.X=4865.492mil|Location1.Y=1519.543mil|Location2.Y=1816.069mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.967mil|Location2.X=4865.492mil|Location1.Y=1519.543mil|Location2.Y=1816.069mil|Absolute=True">Clearance Constraint: (283.223mil &lt; 295.276mil) Between Pad U8-3(3890mil,657.008mil) on Multi-Layer And Track (3560mil,677.008mil)(3570mil,677.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=1508.745mil|Location2.Y=1805.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=1508.745mil|Location2.Y=1805.271mil|Absolute=True">Clearance Constraint: (262.599mil &lt; 295.276mil) Between Pad U8-3(3890mil,657.008mil) on Multi-Layer And Track (3570mil,677.008mil)(3590mil,657.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=1562.791mil|Location2.Y=1859.317mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=1562.791mil|Location2.Y=1859.317mil|Absolute=True">Clearance Constraint: (278.826mil &lt; 295.276mil) Between Pad U8-3(3890mil,657.008mil) on Multi-Layer And Track (3570mil,757.008mil)(3590mil,757.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.942mil|Location2.X=4865.467mil|Location1.Y=1608.745mil|Location2.Y=1905.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.942mil|Location2.X=4865.467mil|Location1.Y=1608.745mil|Location2.Y=1905.271mil|Absolute=True">Clearance Constraint: (282.599mil &lt; 295.276mil) Between Pad U8-4(3890mil,757.008mil) on Multi-Layer And Track (3480mil,847.008mil)(3570mil,757.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4569.324mil|Location2.X=4865.85mil|Location1.Y=1565.642mil|Location2.Y=1862.167mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4569.324mil|Location2.X=4865.85mil|Location1.Y=1565.642mil|Location2.Y=1862.167mil|Absolute=True">Clearance Constraint: (292.447mil &lt; 295.276mil) Between Pad U8-4(3890mil,757.008mil) on Multi-Layer And Track (3560mil,677.008mil)(3570mil,677.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=1554.699mil|Location2.Y=1851.225mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4579.599mil|Location2.X=4876.124mil|Location1.Y=1554.699mil|Location2.Y=1851.225mil|Absolute=True">Clearance Constraint: (278.826mil &lt; 295.276mil) Between Pad U8-4(3890mil,757.008mil) on Multi-Layer And Track (3570mil,677.008mil)(3590mil,657.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=1608.745mil|Location2.Y=1905.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4578.942mil|Location2.X=4875.467mil|Location1.Y=1608.745mil|Location2.Y=1905.271mil|Absolute=True">Clearance Constraint: (262.599mil &lt; 295.276mil) Between Pad U8-4(3890mil,757.008mil) on Multi-Layer And Track (3570mil,757.008mil)(3590mil,757.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4584.77mil|Location2.X=4881.295mil|Location1.Y=2613.809mil|Location2.Y=2910.334mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4584.77mil|Location2.X=4881.295mil|Location1.Y=2613.809mil|Location2.Y=2910.334mil|Absolute=True">Clearance Constraint: (294.413mil &lt; 295.276mil) Between Track (3560mil,1767.008mil)(3580mil,1767.008mil) on Top Layer And Track (3890mil,1757.008mil)(3910mil,1777.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=3268.745mil|Location2.Y=3565.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=3268.745mil|Location2.Y=3565.271mil|Absolute=True">Clearance Constraint: (284.252mil &lt; 295.276mil) Between Track (3560mil,2417.008mil)(3590mil,2417.008mil) on Top Layer And Track (3890mil,2417.008mil)(4000mil,2417.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=2058.745mil|Location2.Y=2355.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=2058.745mil|Location2.Y=2355.271mil|Absolute=True">Clearance Constraint: (284.252mil &lt; 295.276mil) Between Track (3570mil,1227.008mil)(3590mil,1207.008mil) on Top Layer And Track (3890mil,1207.008mil)(3910mil,1227.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=2158.745mil|Location2.Y=2455.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=2158.745mil|Location2.Y=2455.271mil|Absolute=True">Clearance Constraint: (284.252mil &lt; 295.276mil) Between Track (3570mil,1307.008mil)(3590mil,1307.008mil) on Top Layer And Track (3890mil,1307.008mil)(4000mil,1307.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=2708.745mil|Location2.Y=3005.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=2708.745mil|Location2.Y=3005.271mil|Absolute=True">Clearance Constraint: (284.252mil &lt; 295.276mil) Between Track (3570mil,1857.008mil)(3590mil,1857.008mil) on Top Layer And Track (3890mil,1857.008mil)(4000mil,1857.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=3168.745mil|Location2.Y=3465.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=3168.745mil|Location2.Y=3465.271mil|Absolute=True">Clearance Constraint: (284.252mil &lt; 295.276mil) Between Track (3570mil,2337.008mil)(3590mil,2317.008mil) on Top Layer And Track (3890mil,2287.008mil)(3890mil,2317.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.778mil|Location2.X=4886.304mil|Location1.Y=3153.941mil|Location2.Y=3450.467mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.778mil|Location2.X=4886.304mil|Location1.Y=3153.941mil|Location2.Y=3450.467mil|Absolute=True">Clearance Constraint: (285.748mil &lt; 295.276mil) Between Track (3570mil,2337.008mil)(3590mil,2317.008mil) on Top Layer And Track (3890mil,2287.008mil)(3990mil,2187.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=1508.745mil|Location2.Y=1805.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=1508.745mil|Location2.Y=1805.271mil|Absolute=True">Clearance Constraint: (284.252mil &lt; 295.276mil) Between Track (3570mil,677.008mil)(3590mil,657.008mil) on Top Layer And Track (3890mil,657.008mil)(3910mil,677.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=1608.745mil|Location2.Y=1905.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=1608.745mil|Location2.Y=1905.271mil|Absolute=True">Clearance Constraint: (284.252mil &lt; 295.276mil) Between Track (3570mil,757.008mil)(3590mil,757.008mil) on Top Layer And Track (3890mil,757.008mil)(4000mil,757.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=2608.745mil|Location2.Y=2905.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.769mil|Location2.X=4886.294mil|Location1.Y=2608.745mil|Location2.Y=2905.271mil|Absolute=True">Clearance Constraint: (284.252mil &lt; 295.276mil) Between Track (3580mil,1767.008mil)(3590mil,1757.008mil) on Top Layer And Track (3890mil,1757.008mil)(3910mil,1777.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDBLBXHLELRNC1P0BRJIJWE0H1DBKORDB2FHBSPDGYEWHE3TS2JCGB"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=5.906mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2455.512mil|Location2.X=2462.667mil|Location1.Y=3683.347mil|Location2.Y=3690.502mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2455.512mil|Location2.X=2462.667mil|Location1.Y=3683.347mil|Location2.Y=3690.502mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.494mil &lt; 5.906mil) Between Arc (1500mil,2697.008mil) on Top Overlay And Pad TP1-1(1500mil,2697.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2525.512mil|Location2.X=2532.667mil|Location1.Y=2663.347mil|Location2.Y=2670.502mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2525.512mil|Location2.X=2532.667mil|Location1.Y=2663.347mil|Location2.Y=2670.502mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.494mil &lt; 5.906mil) Between Arc (1570mil,1677.008mil) on Top Overlay And Pad TP4-1(1570mil,1677.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2685.512mil|Location2.X=2692.667mil|Location1.Y=3683.347mil|Location2.Y=3690.502mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2685.512mil|Location2.X=2692.667mil|Location1.Y=3683.347mil|Location2.Y=3690.502mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.494mil &lt; 5.906mil) Between Arc (1730mil,2697.008mil) on Top Overlay And Pad TP3-1(1730mil,2697.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2965.512mil|Location2.X=2972.667mil|Location1.Y=2793.347mil|Location2.Y=2800.502mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2965.512mil|Location2.X=2972.667mil|Location1.Y=2793.347mil|Location2.Y=2800.502mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.494mil &lt; 5.906mil) Between Arc (2010mil,1807.008mil) on Top Overlay And Pad TP5-1(2010mil,1807.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3015.44mil|Location2.X=3022.595mil|Location1.Y=3245.635mil|Location2.Y=3252.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3015.44mil|Location2.X=3022.595mil|Location1.Y=3245.635mil|Location2.Y=3252.79mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.725mil &lt; 5.906mil) Between Arc (2060mil,2287.008mil) on Top Overlay And Pad LED2-1(2010mil,2287.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3015.44mil|Location2.X=3022.595mil|Location1.Y=3321.226mil|Location2.Y=3328.381mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3015.44mil|Location2.X=3022.595mil|Location1.Y=3321.226mil|Location2.Y=3328.381mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.725mil &lt; 5.906mil) Between Arc (2060mil,2287.008mil) on Top Overlay And Pad LED2-1(2010mil,2287.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3098.495mil|Location2.X=3105.651mil|Location1.Y=3245.992mil|Location2.Y=3253.147mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3098.495mil|Location2.X=3105.651mil|Location1.Y=3245.992mil|Location2.Y=3253.147mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.67mil &lt; 5.906mil) Between Arc (2060mil,2287.008mil) on Top Overlay And Pad LED2-2(2110mil,2287.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3098.495mil|Location2.X=3105.651mil|Location1.Y=3320.869mil|Location2.Y=3328.024mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3098.495mil|Location2.X=3105.651mil|Location1.Y=3320.869mil|Location2.Y=3328.024mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.67mil &lt; 5.906mil) Between Arc (2060mil,2287.008mil) on Top Overlay And Pad LED2-2(2110mil,2287.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3125.512mil|Location2.X=3132.667mil|Location1.Y=2793.347mil|Location2.Y=2800.502mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3125.512mil|Location2.X=3132.667mil|Location1.Y=2793.347mil|Location2.Y=2800.502mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.494mil &lt; 5.906mil) Between Arc (2170mil,1807.008mil) on Top Overlay And Pad TP6-1(2170mil,1807.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3275.512mil|Location2.X=3282.667mil|Location1.Y=2793.347mil|Location2.Y=2800.502mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3275.512mil|Location2.X=3282.667mil|Location1.Y=2793.347mil|Location2.Y=2800.502mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.494mil &lt; 5.906mil) Between Arc (2320mil,1807.008mil) on Top Overlay And Pad TP7-1(2320mil,1807.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3435.512mil|Location2.X=3442.667mil|Location1.Y=2753.347mil|Location2.Y=2760.502mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3435.512mil|Location2.X=3442.667mil|Location1.Y=2753.347mil|Location2.Y=2760.502mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.494mil &lt; 5.906mil) Between Arc (2480mil,1767.008mil) on Top Overlay And Pad TP8-1(2480mil,1767.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3475.512mil|Location2.X=3482.667mil|Location1.Y=3783.347mil|Location2.Y=3790.502mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3475.512mil|Location2.X=3482.667mil|Location1.Y=3783.347mil|Location2.Y=3790.502mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.494mil &lt; 5.906mil) Between Arc (2520mil,2797.008mil) on Top Overlay And Pad TP2-1(2520mil,2797.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3955.44mil|Location2.X=3962.595mil|Location1.Y=1191.226mil|Location2.Y=1198.381mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3955.44mil|Location2.X=3962.595mil|Location1.Y=1191.226mil|Location2.Y=1198.381mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.725mil &lt; 5.906mil) Between Arc (3000mil,157.008mil) on Top Overlay And Pad LED3-1(2950mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3955.44mil|Location2.X=3962.595mil|Location1.Y=1115.635mil|Location2.Y=1122.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3955.44mil|Location2.X=3962.595mil|Location1.Y=1115.635mil|Location2.Y=1122.79mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.725mil &lt; 5.906mil) Between Arc (3000mil,157.008mil) on Top Overlay And Pad LED3-1(2950mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4038.495mil|Location2.X=4045.651mil|Location1.Y=1190.869mil|Location2.Y=1198.024mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4038.495mil|Location2.X=4045.651mil|Location1.Y=1190.869mil|Location2.Y=1198.024mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.67mil &lt; 5.906mil) Between Arc (3000mil,157.008mil) on Top Overlay And Pad LED3-2(3050mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4038.495mil|Location2.X=4045.651mil|Location1.Y=1115.992mil|Location2.Y=1123.147mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4038.495mil|Location2.X=4045.651mil|Location1.Y=1115.992mil|Location2.Y=1123.147mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.67mil &lt; 5.906mil) Between Arc (3000mil,157.008mil) on Top Overlay And Pad LED3-2(3050mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4155.44mil|Location2.X=4162.595mil|Location1.Y=3635.635mil|Location2.Y=3642.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4155.44mil|Location2.X=4162.595mil|Location1.Y=3635.635mil|Location2.Y=3642.79mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.725mil &lt; 5.906mil) Between Arc (3200mil,2677.008mil) on Top Overlay And Pad LED1-1(3150mil,2677.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4155.44mil|Location2.X=4162.595mil|Location1.Y=3711.226mil|Location2.Y=3718.381mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4155.44mil|Location2.X=4162.595mil|Location1.Y=3711.226mil|Location2.Y=3718.381mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.725mil &lt; 5.906mil) Between Arc (3200mil,2677.008mil) on Top Overlay And Pad LED1-1(3150mil,2677.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4238.495mil|Location2.X=4245.651mil|Location1.Y=3710.869mil|Location2.Y=3718.024mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4238.495mil|Location2.X=4245.651mil|Location1.Y=3710.869mil|Location2.Y=3718.024mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.67mil &lt; 5.906mil) Between Arc (3200mil,2677.008mil) on Top Overlay And Pad LED1-2(3250mil,2677.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4238.495mil|Location2.X=4245.651mil|Location1.Y=3635.992mil|Location2.Y=3643.147mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4238.495mil|Location2.X=4245.651mil|Location1.Y=3635.992mil|Location2.Y=3643.147mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.67mil &lt; 5.906mil) Between Arc (3200mil,2677.008mil) on Top Overlay And Pad LED1-2(3250mil,2677.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4195.44mil|Location2.X=4202.595mil|Location1.Y=1191.226mil|Location2.Y=1198.381mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4195.44mil|Location2.X=4202.595mil|Location1.Y=1191.226mil|Location2.Y=1198.381mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.725mil &lt; 5.906mil) Between Arc (3240mil,157.008mil) on Top Overlay And Pad LED4-1(3190mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4195.44mil|Location2.X=4202.595mil|Location1.Y=1115.635mil|Location2.Y=1122.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4195.44mil|Location2.X=4202.595mil|Location1.Y=1115.635mil|Location2.Y=1122.79mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.725mil &lt; 5.906mil) Between Arc (3240mil,157.008mil) on Top Overlay And Pad LED4-1(3190mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [4.725mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4278.495mil|Location2.X=4285.651mil|Location1.Y=1190.869mil|Location2.Y=1198.024mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4278.495mil|Location2.X=4285.651mil|Location1.Y=1190.869mil|Location2.Y=1198.024mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.67mil &lt; 5.906mil) Between Arc (3240mil,157.008mil) on Top Overlay And Pad LED4-2(3290mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4278.495mil|Location2.X=4285.651mil|Location1.Y=1115.992mil|Location2.Y=1123.147mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4278.495mil|Location2.X=4285.651mil|Location1.Y=1115.992mil|Location2.Y=1123.147mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.67mil &lt; 5.906mil) Between Arc (3240mil,157.008mil) on Top Overlay And Pad LED4-2(3290mil,157.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.67mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6195.512mil|Location2.X=6202.667mil|Location1.Y=1383.347mil|Location2.Y=1390.502mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6195.512mil|Location2.X=6202.667mil|Location1.Y=1383.347mil|Location2.Y=1390.502mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.494mil &lt; 5.906mil) Between Arc (5240mil,397.008mil) on Top Overlay And Pad TP9-1(5240mil,397.008mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.494mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2309.541mil|Location2.X=2316.697mil|Location1.Y=4607.429mil|Location2.Y=4614.585mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2309.541mil|Location2.X=2316.697mil|Location1.Y=4607.429mil|Location2.Y=4614.585mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.384mil &lt; 5.906mil) Between Pad D2-1(1300mil,3567.008mil) on Multi-Layer And Text "K" (1313.119mil,3654.009mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.384mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4135.005mil|Location2.X=4142.16mil|Location1.Y=3635.635mil|Location2.Y=3642.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4135.005mil|Location2.X=4142.16mil|Location1.Y=3635.635mil|Location2.Y=3642.79mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.724mil &lt; 5.906mil) Between Pad LED1-1(3150mil,2677.008mil) on Multi-Layer And Track (3138.583mil,2628.347mil)(3138.583mil,2634.488mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4135.005mil|Location2.X=4142.16mil|Location1.Y=3711.225mil|Location2.Y=3718.381mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4135.005mil|Location2.X=4142.16mil|Location1.Y=3711.225mil|Location2.Y=3718.381mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.724mil &lt; 5.906mil) Between Pad LED1-1(3150mil,2677.008mil) on Multi-Layer And Track (3138.583mil,2719.528mil)(3138.583mil,2725.669mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2995.005mil|Location2.X=3002.16mil|Location1.Y=3245.635mil|Location2.Y=3252.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2995.005mil|Location2.X=3002.16mil|Location1.Y=3245.635mil|Location2.Y=3252.79mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.724mil &lt; 5.906mil) Between Pad LED2-1(2010mil,2287.008mil) on Multi-Layer And Track (1998.583mil,2238.347mil)(1998.583mil,2244.488mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2995.005mil|Location2.X=3002.16mil|Location1.Y=3321.225mil|Location2.Y=3328.381mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2995.005mil|Location2.X=3002.16mil|Location1.Y=3321.225mil|Location2.Y=3328.381mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.724mil &lt; 5.906mil) Between Pad LED2-1(2010mil,2287.008mil) on Multi-Layer And Track (1998.583mil,2329.528mil)(1998.583mil,2335.669mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3935.005mil|Location2.X=3942.16mil|Location1.Y=1115.635mil|Location2.Y=1122.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3935.005mil|Location2.X=3942.16mil|Location1.Y=1115.635mil|Location2.Y=1122.79mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.724mil &lt; 5.906mil) Between Pad LED3-1(2950mil,157.008mil) on Multi-Layer And Track (2938.583mil,108.347mil)(2938.583mil,114.488mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3935.005mil|Location2.X=3942.16mil|Location1.Y=1191.225mil|Location2.Y=1198.381mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3935.005mil|Location2.X=3942.16mil|Location1.Y=1191.225mil|Location2.Y=1198.381mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.724mil &lt; 5.906mil) Between Pad LED3-1(2950mil,157.008mil) on Multi-Layer And Track (2938.583mil,199.528mil)(2938.583mil,205.669mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4175.005mil|Location2.X=4182.16mil|Location1.Y=1115.635mil|Location2.Y=1122.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4175.005mil|Location2.X=4182.16mil|Location1.Y=1115.635mil|Location2.Y=1122.79mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.724mil &lt; 5.906mil) Between Pad LED4-1(3190mil,157.008mil) on Multi-Layer And Track (3178.583mil,108.347mil)(3178.583mil,114.488mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4175.005mil|Location2.X=4182.16mil|Location1.Y=1191.225mil|Location2.Y=1198.381mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4175.005mil|Location2.X=4182.16mil|Location1.Y=1191.225mil|Location2.Y=1198.381mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.724mil &lt; 5.906mil) Between Pad LED4-1(3190mil,157.008mil) on Multi-Layer And Track (3178.583mil,199.528mil)(3178.583mil,205.669mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.724mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2935.936mil|Location2.X=2943.703mil|Location1.Y=3417.455mil|Location2.Y=3427.692mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2935.936mil|Location2.X=2943.703mil|Location1.Y=3417.455mil|Location2.Y=3427.692mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.207mil &lt; 5.906mil) Between Pad R23-1(1970mil,2437.008mil) on Multi-Layer And Text "LED2" (1790.994mil,2389.573mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.207mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDLW0OEGOIGHWZBPNVWYDVMIHUDMLKK0FCVXDJ54CQIENZ3K33ZFR"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=5.906mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1999.873mil|Location2.X=2004.81mil|Location1.Y=1332.181mil|Location2.Y=1337.118mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1999.873mil|Location2.X=2004.81mil|Location1.Y=1332.181mil|Location2.Y=1337.118mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 5.906mil) Between Text "J5" (1005.627mil,327.211mil) on Top Overlay And Text "OLED" (872.462mil,328.746mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDMBS3LRQOT55LGPRK5LDW3LNZDJAAERQ5FHIA2AFGMAA2OH5X500O"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Net Antennae (Tolerance=0mil) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1990.594mil|Location2.X=2016.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1990.594mil|Location2.X=2016.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (1000mil,1417.008mil)(1020mil,1397.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2010.594mil|Location2.X=2036.154mil|Location1.Y=2387.602mil|Location2.Y=2425.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2010.594mil|Location2.X=2036.154mil|Location1.Y=2387.602mil|Location2.Y=2425.053mil|Absolute=True">Net Antennae: Track (1000mil,1417.008mil)(1020mil,1397.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1990.594mil|Location2.X=2016.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1990.594mil|Location2.X=2016.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True">Net Antennae: Track (1000mil,817.008mil)(1010mil,787.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2010.594mil|Location2.X=2036.154mil|Location1.Y=2387.602mil|Location2.Y=2425.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2010.594mil|Location2.X=2036.154mil|Location1.Y=2387.602mil|Location2.Y=2425.053mil|Absolute=True">Net Antennae: Track (1020mil,1397.008mil)(1090mil,1327.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2090.595mil|Location2.X=2116.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2090.595mil|Location2.X=2116.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (1100mil,1417.008mil)(1120mil,1397.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2110.595mil|Location2.X=2136.154mil|Location1.Y=2387.602mil|Location2.Y=2425.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2110.595mil|Location2.X=2136.154mil|Location1.Y=2387.602mil|Location2.Y=2425.053mil|Absolute=True">Net Antennae: Track (1100mil,1417.008mil)(1120mil,1397.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2110.595mil|Location2.X=2136.154mil|Location1.Y=2387.602mil|Location2.Y=2425.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2110.595mil|Location2.X=2136.154mil|Location1.Y=2387.602mil|Location2.Y=2425.053mil|Absolute=True">Net Antennae: Track (1120mil,1397.008mil)(1190mil,1327.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2190.595mil|Location2.X=2216.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2190.595mil|Location2.X=2216.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (1200mil,1417.008mil)(1220mil,1447.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2190.595mil|Location2.X=2216.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2190.595mil|Location2.X=2216.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True">Net Antennae: Track (1200mil,817.008mil)(1220mil,787.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2290.595mil|Location2.X=2316.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2290.595mil|Location2.X=2316.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (1280mil,1447.008mil)(1300mil,1417.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2290.595mil|Location2.X=2316.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2290.595mil|Location2.X=2316.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True">Net Antennae: Track (1300mil,817.008mil)(1310mil,787.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1220.752mil|Location2.X=1267.738mil|Location1.Y=4247.76mil|Location2.Y=4320.989mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1220.752mil|Location2.X=1267.738mil|Location1.Y=4247.76mil|Location2.Y=4320.989mil|Absolute=True">Net Antennae: Track (240mil,3267.008mil)(290mil,3287.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1290.594mil|Location2.X=1316.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1290.594mil|Location2.X=1316.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (300mil,1417.008mil)(350mil,1367.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1390.594mil|Location2.X=1416.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1390.594mil|Location2.X=1416.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (400mil,1417.008mil)(420mil,1417.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5706.658mil|Location2.X=5740.788mil|Location1.Y=2963.665mil|Location2.Y=3015.25mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5706.658mil|Location2.X=5740.788mil|Location1.Y=2963.665mil|Location2.Y=3015.25mil|Absolute=True">Net Antennae: Track (4720mil,1977.008mil)(5000mil,1697.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5706.658mil|Location2.X=5740.788mil|Location1.Y=1863.665mil|Location2.Y=1915.25mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5706.658mil|Location2.X=5740.788mil|Location1.Y=1863.665mil|Location2.Y=1915.25mil|Absolute=True">Net Antennae: Track (4720mil,877.008mil)(5080mil,1237.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5866.658mil|Location2.X=5900.788mil|Location1.Y=1313.665mil|Location2.Y=1365.25mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5866.658mil|Location2.X=5900.788mil|Location1.Y=1313.665mil|Location2.Y=1365.25mil|Absolute=True">Net Antennae: Track (4880mil,327.008mil)(4880mil,617.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5876.658mil|Location2.X=5910.788mil|Location1.Y=2423.665mil|Location2.Y=2475.25mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5876.658mil|Location2.X=5910.788mil|Location1.Y=2423.665mil|Location2.Y=2475.25mil|Absolute=True">Net Antennae: Track (4890mil,1437.008mil)(5250mil,1437.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1490.594mil|Location2.X=1516.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1490.594mil|Location2.X=1516.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (500mil,1417.008mil)(760mil,1157.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1490.594mil|Location2.X=1516.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1490.594mil|Location2.X=1516.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True">Net Antennae: Track (500mil,817.008mil)(520mil,817.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6256.658mil|Location2.X=6290.788mil|Location1.Y=2253.665mil|Location2.Y=2305.25mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6256.658mil|Location2.X=6290.788mil|Location1.Y=2253.665mil|Location2.Y=2305.25mil|Absolute=True">Net Antennae: Track (5240mil,1237.008mil)(5270mil,1267.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6256.658mil|Location2.X=6290.788mil|Location1.Y=2653.665mil|Location2.Y=2705.25mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6256.658mil|Location2.X=6290.788mil|Location1.Y=2653.665mil|Location2.Y=2705.25mil|Absolute=True">Net Antennae: Track (5240mil,1697.008mil)(5270mil,1667.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6266.658mil|Location2.X=6300.788mil|Location1.Y=2453.665mil|Location2.Y=2505.25mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6266.658mil|Location2.X=6300.788mil|Location1.Y=2453.665mil|Location2.Y=2505.25mil|Absolute=True">Net Antennae: Track (5250mil,1437.008mil)(5280mil,1467.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6266.658mil|Location2.X=6300.788mil|Location1.Y=2053.665mil|Location2.Y=2105.25mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6266.658mil|Location2.X=6300.788mil|Location1.Y=2053.665mil|Location2.Y=2105.25mil|Absolute=True">Net Antennae: Track (5280mil,1017.008mil)(5280mil,1067.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1590.594mil|Location2.X=1616.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1590.594mil|Location2.X=1616.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (600mil,1417.008mil)(620mil,1417.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1590.594mil|Location2.X=1616.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1590.594mil|Location2.X=1616.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True">Net Antennae: Track (600mil,817.008mil)(660mil,757.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1690.594mil|Location2.X=1716.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1690.594mil|Location2.X=1716.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (700mil,1417.008mil)(720mil,1417.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1690.594mil|Location2.X=1716.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1690.594mil|Location2.X=1716.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True">Net Antennae: Track (700mil,817.008mil)(960mil,1077.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1790.594mil|Location2.X=1816.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1790.594mil|Location2.X=1816.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (800mil,1417.008mil)(830mil,1437.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1790.594mil|Location2.X=1816.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1790.594mil|Location2.X=1816.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True">Net Antennae: Track (800mil,817.008mil)(1020mil,1037.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1890.594mil|Location2.X=1916.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1890.594mil|Location2.X=1916.154mil|Location1.Y=2407.602mil|Location2.Y=2445.053mil|Absolute=True">Net Antennae: Track (900mil,1417.008mil)(930mil,1397.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1880.752mil|Location2.X=1927.738mil|Location1.Y=4547.76mil|Location2.Y=4620.989mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1880.752mil|Location2.X=1927.738mil|Location1.Y=4547.76mil|Location2.Y=4620.989mil|Absolute=True">Net Antennae: Track (900mil,3527.008mil)(900mil,3567.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1880.752mil|Location2.X=1927.738mil|Location1.Y=4697.76mil|Location2.Y=4770.989mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1880.752mil|Location2.X=1927.738mil|Location1.Y=4697.76mil|Location2.Y=4770.989mil|Absolute=True">Net Antennae: Track (900mil,3677.008mil)(900mil,3717.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1890.594mil|Location2.X=1916.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1890.594mil|Location2.X=1916.154mil|Location1.Y=1807.602mil|Location2.Y=1845.053mil|Absolute=True">Net Antennae: Track (900mil,817.008mil)(920mil,787.008mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

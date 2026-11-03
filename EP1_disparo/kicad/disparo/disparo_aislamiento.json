@@ -1,0 +1,37 @@
+{
+ "redes_aisladas": [
+  "/COM_AIS",
+  "/P1",
+  "/P2",
+  "/P3",
+  "/P4",
+  "Net-(D12-A)",
+  "Net-(D12-K)",
+  "Net-(D13-A)",
+  "Net-(D13-K)",
+  "Net-(D14-A)",
+  "Net-(D14-K)",
+  "Net-(D15-A)",
+  "Net-(D15-K)"
+ ],
+ "distancia_minima_mm": {
+  "F.Cu": 7.868,
+  "B.Cu": 9.0
+ },
+ "separacion_pads_opto_mm": {
+  "U5": 6.02,
+  "U6": 6.02,
+  "U8": 6.02,
+  "U7": 6.02
+ },
+ "ranuras": 4,
+ "criterio_mm": 7.5,
+ "cobre_mas_cercano_a_agujero_mm": {
+  "H2": 3.36,
+  "H1": 3.39,
+  "H3": 3.42,
+  "H4": 3.37
+ },
+ "criterio_agujero_mm": 3.25,
+ "cumple": true
+}

@@ -1,0 +1,22 @@
+1) Enganche y precision a 60 Hz
+   alfa   5.0:  60 ordenes, error maximo 0.0104 grados
+   alfa  30.0:  60 ordenes, error maximo 0.0084 grados
+   alfa  90.0:  60 ordenes, error maximo 0.0036 grados
+   alfa 150.0:  60 ordenes, error maximo 0.0096 grados
+   alfa 170.0:  60 ordenes, error maximo 0.0080 grados
+2) Par correcto en cada semiciclo y polaridad invertida
+   normal 40/40, invertido 40/40
+3) Desborde del contador de 16 bits (32,768 ms)
+   380 ordenes, error maximo 0.0072 grados
+4) Rango de frecuencia 54-66 Hz
+5) Ruido: pulso espurio de 1 ms en medio de la simulacion
+   rechazados 2, enganchado 1, disparos dobles 0
+6) Flanco perdido: se desengancha y vuelve a enganchar sin disparos erroneos
+   ordenes 78, en semiciclo equivocado 0, enganchado 1
+7) Perdida de sincronismo detenida por el lazo principal
+8) Limites de alfa, calibracion y pulso antes del siguiente cruce
+   alfa max efectivo 170.68 + 4.32 grados, minimo 5.00 grados
+9) Arranque suave
+
+40 verificaciones, 0 fallas
+TODAS LAS PRUEBAS PASARON

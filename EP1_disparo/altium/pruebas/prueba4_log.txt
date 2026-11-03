@@ -1,0 +1,8 @@
+inicio
+placa C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc
+a) antes de agregar: -60..-60 x -40..-40
+b) agregado sin registrar: -0,15..5,24835 x -0,15..1,04971
+c) registrado: -0,15..5,24835 x -0,15..1,04971
+d) + GraphicallyInvalidate: -0,15..5,24835 x -0,15..1,04971
+e) sin UseTTFonts, agregado: -0,15..5,24835 x -0,15..1,04971
+fin

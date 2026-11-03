@@ -1,0 +1,1 @@
+El Sketch usa 12444 bytes (40%) del espacio de almacenamiento de programa. El máximo es 30720 bytes.

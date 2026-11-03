@@ -1,0 +1,690 @@
+% Memoria tecnica del sistema de disparo EP1. Plantilla: los valores @@...@@ los rellena gen_memoria.py
+% a partir de calculos/calculos.json, de las pruebas del firmware y de los reportes de KiCad.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-separator={\,}, per-mode=symbol}
+\usepackage{graphicx,float,booktabs,longtable,array,tabularx,xcolor,pdfpages,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.misc,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\definecolor{granate}{RGB}{150,0,0}
+\definecolor{verdep}{RGB}{0,110,0}
+\definecolor{azulp}{RGB}{20,60,150}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small EP1 -- Sistema de disparo SCR}\rhead{\small Memoria técnica y manual}\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\aviso}[1]{\par\noindent\fcolorbox{granate}{granate!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par}
+\newcommand{\nota}[1]{\par\noindent\fcolorbox{azulp}{azulp!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\LARGE\bfseries\color{granate} Sistema de disparo sincronizado para el rectificador monofásico totalmente controlado del equipo Mawdsley's\par}
+\vspace{0.6cm}
+{\Large Memoria técnica, manual de operación e ideas de maqueta\par}
+\vspace{0.8cm}
+\includegraphics[width=0.8\linewidth]{C:/Users/guill/Downloads/EP1/PRACTICO/proyecto/EP1_disparo/kicad/salidas/disparo_render_iso.png}\par
+\vspace{0.8cm}
+{\large Diseño: G. Veliz\par}
+\vspace{0.3cm}
+ESPOL -- FIEC -- Electrónica de Potencia I -- Proyecto\par
+Revisión 1.1 \quad 31 de octubre de 2026\par
+\vfill
+\aviso{\textbf{Seguridad.} El rectificador del Mawdsley's trabaja con la red de \SI{120}{\volt} y con \SI{267}{\volt} en
+el puente. Esta tarjeta es un prototipo educativo, \textbf{no un equipo certificado} (no cumple IEC 61010).
+La red de \SI{120}{\volt} no entra al circuito impreso: solo llega al primario del transformador, dentro de la caja,
+con fusible, interruptor y tierra. Toda conexión se hace con el equipo desenergizado.}
+\end{titlepage}
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+%==========================================================================================
+\section{Alcance y resumen}
+El enunciado del proyecto pide diseñar, construir y validar el bloque \emph{PROYECTO}: reductor de voltaje, detector de
+cruce por cero analógico, generación digital de pulsos sincronizados, driver con aislamiento y protecciones. Ese bloque
+entrega los pulsos P1--P4 que controlan los cuatro SCR del rectificador del equipo Mawdsley's. El laboratorio aporta el
+equipo, la carga y la instrumentación.
+
+La solución entregada consiste en:
+\begin{itemize}
+\item una \textbf{tarjeta de circuito impreso} de dos capas (140 × 100~mm) con fuente, detector de
+      cruce por cero con polaridad, Arduino Nano, driver ULN2003A y cuatro salidas aisladas por PC817;
+\item el \textbf{firmware} para el Nano, con temporización por hardware (Timer1) y pruebas automáticas en PC;
+\item esta \textbf{memoria} con los cálculos, la verificación, la lista de materiales, el manual de operación, el
+      protocolo de validación y las ideas de maqueta.
+\end{itemize}
+
+\nota{\textbf{Estado de verificación.}
+\begin{itemize}[nosep]
+\item Cálculos de diseño: 28 de 28 comprobaciones correctas.
+\item Lógica de disparo, probada en PC: 40 verificaciones con 0 fallas.
+\item Firmware compilado para el Nano: 12444 bytes de programa.
+\item Esquemático: ERC con 0 errores y netlist idéntico al diseño.
+\item PCB: DRC con 0 violaciones y 0 conexiones pendientes.
+\item Archivos de fábrica, revisados sin KiCad (render propio de los Gerber contra el netlist IPC-D-356):
+      72 redes y 422 agujeros metalizados; 0 redes abiertas y 0 cortos. La autoprueba inyecta un corto y un corte, y los detecta (superada).
+\end{itemize}
+Las mediciones de banco \textbf{aún no existen}: la sección~\ref{sec:validacion} deja las tablas para registrarlas.}
+
+%==========================================================================================
+\section{Cómo dispara el equipo Mawdsley's}
+\label{sec:mawdsley}
+Según las guías de las prácticas 1 y 2 del laboratorio y la tesis de rediseño del equipo (ESPOL, 2011):
+\begin{itemize}
+\item El puente monofásico se alimenta desde \textbf{L1--N de \SI{120}{\volt}} a través del transformador T2 del equipo
+      (primario de \SI{120}{\volt}, secundarios de \SI{270}{\volt}). En la Práctica 2 se midieron \SI{267}{\volt} en
+      el puente.
+\item La tarjeta de control DC2554 dispara los tiristores (CS8-12IO2). Su panel expone los bornes \textbf{P1--P6}
+      (pulsos internos, dos bornes por pulso) y los bornes \textbf{G1--G6} (entradas de disparo de cada tiristor).
+      Cada entrada G es un grupo de tres bornes: dos grises y uno naranja en las figuras de las guías.
+\item En las prácticas, los pulsos internos se llevan a las entradas con puentes banana, al borne gris de la
+      izquierda de cada grupo: \textbf{P6→G1} en la media onda (Práctica 1, Fig.~5) y \textbf{P6→G1 más P3→G3} en
+      el puente semicontrolado (Práctica 2, Fig.~2). La referencia de esos pulsos es \textbf{COMMON}, el borne
+      central del hexágono P. CONTROL COMMON, junto a REFERENCE, es otro bus: el de los amplificadores.
+\item Cada entrada G es una compuerta NAND CD4011 con resistencia de pull-up de \SI{10}{\kilo\ohm} a
+      \SI{+15}{\volt}: es \textbf{activa en bajo}. Un flanco de bajada en G activa un monoestable CD4098 de
+      \SI{2,5}{\milli\second}, que habilita una ráfaga de un oscilador NE555 de unos \SI{6}{\kilo\hertz}. La ráfaga
+      llega a la compuerta y al cátodo del SCR mediante un transformador de impulsos 2:1.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+  b/.style={draw=granate,thick,fill=yellow!8,rounded corners=2pt,align=center,minimum height=10mm,minimum width=20mm}]
+\node[b,fill=green!6,draw=verdep] (p) {Tarjeta EP1\\(PC817, colector\\abierto)};
+\node[b,right=12mm of p] (g) {Entrada G\\CD4011\\pull-up \SI{+15}{\volt}};
+\node[b,right=8mm of g] (m) {Monoestable\\CD4098\\\SI{2,5}{\milli\second}};
+\node[b,right=8mm of m] (a) {AND con\\NE555\\$\approx$\SI{6}{\kilo\hertz}};
+\node[b,right=8mm of a] (t) {Transformador\\de impulsos 2:1};
+\node[b,below=9mm of t,minimum width=16mm] (s) {SCR\\G--K};
+\draw[->,very thick,verdep] (p) -- node[above,font=\scriptsize]{Px} node[below,font=\scriptsize]{COMMON} (g);
+\draw[->] (g) -- (m); \draw[->] (m) -- (a); \draw[->] (a) -- (t); \draw[->] (t) -- (s);
+\begin{scope}[on background layer]
+\node[draw=granate,dashed,rounded corners,fit=(g)(m)(a)(t)(s),inner sep=3mm,label={[granate]above:Equipo Mawdsley's (DC2554)}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{Ruta del pulso: la tarjeta EP1 solo jala la entrada lógica G contra COMMON. El aislamiento de potencia lo
+hace el propio equipo, y la tarjeta queda aislada de él por los PC817.}
+\end{figure}
+
+\noindent\textbf{Consecuencia de diseño.} La tarjeta EP1 entrega \textbf{salidas de colector abierto referidas a
+COMMON}, tal como dibuja el enunciado (un optoacoplador de salida a transistor). No toca las compuertas ni la
+tensión de potencia. Un pulso de \SI{200}{\micro\second} basta, porque el equipo lo ensancha a \SI{2,5}{\milli\second}.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,
+  so/.style={circle,draw=black,fill=gray!55,minimum size=3mm,inner sep=0pt},
+  sn/.style={circle,draw=black,fill=orange!75,minimum size=3mm,inner sep=0pt},
+  sp/.style={circle,draw=black,fill=gray!25,minimum size=3mm,inner sep=0pt},
+  sc/.style={circle,draw=black,fill=azulp!75,minimum size=3mm,inner sep=0pt},
+  tag/.style={draw=verdep,fill=green!8,rounded corners=1pt,inner sep=1.5pt,font=\scriptsize\bfseries}]
+\foreach \g/\x/\y/\s in {G6/0/3/1, G1/2.6/3/1, G2/5.2/3/1, G5/0/-3/-1, G4/2.6/-3/-1, G3/5.2/-3/-1} {
+  \node[so] (\g-1) at (\x-0.6,\y) {};
+  \node[so] (\g-2) at (\x,\y) {};
+  \node[sn] (\g-3) at (\x+0.6,\y) {};
+  \draw[thick] (\x-0.95,\y+0.3*\s) -- (\x-0.95,\y-0.3*\s) -- (\x+0.95,\y-0.3*\s) -- (\x+0.95,\y+0.3*\s);
+  \node[font=\scriptsize\bfseries] at (\x,\y-0.55*\s) {\g};
+}
+\draw[thick] ($(2.6,0)+(0:1.67)$) \foreach \a in {60,120,...,360} { -- ($(2.6,0)+(\a:1.67)$) };
+\foreach \p/\t in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+  \node[sp] (P\p a) at ($(2.6,0)+(\t:1.22)+(\t+90:0.38)$) {};
+  \node[sp] (P\p b) at ($(2.6,0)+(\t:1.22)+(\t-90:0.38)$) {};
+  \node[font=\scriptsize\bfseries] at ($(2.6,0)+(\t:1.95)$) {P\p};
+}
+\node[sc] (COM) at (2.6,0) {};
+\node[font=\tiny\bfseries,below=0.5pt of COM] {COMMON};
+\draw[granate,dashed,thick] (P6a) to[out=110,in=-90] (G1-1);
+\node[granate,font=\large\bfseries] at ($(P6a)!0.5!(G1-1)+(-0.12,0.05)$) {×};
+\node[granate,align=right,anchor=east] at (-1.1,1.6) {puente P6→G1 de las\\prácticas: quitarlo};
+\draw[verdep,very thick,<-] (G1-1) -- ++(0,1.0) node[tag,above] {P1};
+\draw[verdep,very thick,<-] (G6-1) -- ++(0,1.0) node[tag,above] {P4};
+\draw[verdep,very thick,<-] (G3-1) -- ++(0,-1.0) node[tag,below] {P2};
+\draw[verdep,very thick,<-] (G4-1) -- ++(0,-1.0) node[tag,below] {P3};
+\draw[verdep,very thick,<-] (COM) -- (7.2,0) node[tag,right] {COM};
+\node[verdep,align=left,anchor=west] at (6.6,2.2) {en verde: salidas J2\\de la tarjeta EP1};
+\node[anchor=west] at (6.6,-1.2) {\tikz\node[so]{}; borne gris};
+\node[anchor=west] at (6.6,-1.7) {\tikz\node[sn]{}; borne naranja (no usar)};
+\node[anchor=west] at (6.6,-2.2) {\tikz\node[sc]{}; COMMON};
+\end{tikzpicture}
+\caption{Bornes de disparo del panel del Mawdsley's, dibujados según la Fig.~5 de la guía de la Práctica~1 y la
+Fig.~2 de la Práctica~2. En verde, el cableado de la tarjeta EP1: cada salida va al borne gris de la izquierda del
+grupo G, el mismo que usan las prácticas, y COM va al borne central. En rojo, el puente P6→G1 de las prácticas, que
+hay que quitar, igual que cualquier otro puente P→G.}
+\end{figure}
+
+\aviso{\textbf{Antes de conectar}, con el equipo encendido y sin la tarjeta, mide con el multímetro cada borne G
+respecto a COMMON. Debe haber unos \SI{+15}{\volt} de corriente continua (pull-up). Si mides otra cosa, por ejemplo
+tensión alterna, \textbf{no conectes} y consulta al instructor. Mide también el borne naranja de un grupo G respecto a
+COMMON y anota qué es: las guías no lo dicen y la tarjeta no lo usa.}
+
+%==========================================================================================
+\section{Arquitectura del sistema}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+  b/.style={draw=granate,thick,fill=yellow!8,rounded corners=2pt,align=center,minimum height=12mm,minimum width=22mm}]
+\node[b,fill=red!6] (red) {Red\\\SI{120}{\volt} L1--N\\IEC + fusible};
+\node[b,right=7mm of red] (tr) {Transformador\\220/24 V\\(\SI{13}{\volt} a 120 V)};
+\node[b,right=7mm of tr] (zc) {Cruce por cero\\LM393\\con polaridad};
+\node[b,right=7mm of zc] (uc) {Arduino Nano\\Timer1\\$\alpha$ por pot.};
+\node[b,right=7mm of uc] (dr) {ULN2003A\\+ PC817 ×4};
+\node[b,below=10mm of tr] (fu) {Fuente 5 V\\7805 +\\protecciones};
+\node[b,below=10mm of dr,fill=green!6,draw=verdep] (out) {P1--P4 / COMMON\\a entradas G};
+\draw[->] (red) -- (tr); \draw[->] (tr) -- (zc); \draw[->] (zc) -- node[above,font=\scriptsize]{ZC} (uc);
+\draw[->] (uc) -- node[above,font=\scriptsize]{CMD} (dr); \draw[->] (tr) -- (fu); \draw[->,verdep,very thick] (dr) -- (out);
+\draw[->] (fu) -| (uc);
+\draw[dashed,granate] ($(dr.north)+(0,0.5)$) -- ($(out.south)+(0,-0.4)$) node[below,font=\scriptsize,granate]{barrera 5 kV};
+\end{tikzpicture}
+\caption{Diagrama de bloques del sistema entregado.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize,>=Stealth]
+\node[anchor=east] at (-0.1,0.00) {$v_s$};
+\draw[gray!60] (0,0.00) -- (7.20,0.00);
+\node[anchor=east] at (-0.1,-1.60) {ZC};
+\draw[gray!60] (0,-1.60) -- (7.20,-1.60);
+\node[anchor=east] at (-0.1,-2.70) {P1+P4};
+\draw[gray!60] (0,-2.70) -- (7.20,-2.70);
+\node[anchor=east] at (-0.1,-3.50) {P2+P3};
+\draw[gray!60] (0,-3.50) -- (7.20,-3.50);
+\node[anchor=east] at (-0.1,-4.40) {Ráfaga G};
+\draw[gray!60] (0,-4.40) -- (7.20,-4.40);
+\node[anchor=east] at (-0.1,-5.60) {$v_o$ (R)};
+\draw[gray!60] (0,-5.60) -- (7.20,-5.60);
+\draw[thick,azulp] plot coordinates {(0.000,0.000) (0.035,0.044) (0.070,0.088) (0.105,0.131) (0.140,0.174) (0.175,0.216) (0.210,0.258) (0.245,0.298) (0.280,0.337) (0.315,0.375) (0.350,0.411) (0.385,0.446) (0.420,0.479) (0.455,0.510) (0.490,0.539) (0.525,0.566) (0.560,0.591) (0.595,0.613) (0.630,0.633) (0.665,0.651) (0.700,0.666) (0.735,0.678) (0.770,0.688) (0.805,0.694) (0.840,0.699) (0.875,0.700) (0.910,0.699) (0.945,0.694) (0.980,0.688) (1.015,0.678) (1.050,0.666) (1.085,0.651) (1.120,0.633) (1.155,0.613) (1.190,0.591) (1.225,0.566) (1.260,0.539) (1.295,0.510) (1.330,0.479) (1.365,0.446) (1.400,0.411) (1.435,0.375) (1.470,0.337) (1.505,0.298) (1.540,0.258) (1.575,0.216) (1.610,0.174) (1.645,0.131) (1.680,0.088) (1.715,0.044) (1.750,0.000) (1.785,-0.044) (1.820,-0.088) (1.855,-0.131) (1.890,-0.174) (1.925,-0.216) (1.960,-0.258) (1.995,-0.298) (2.030,-0.337) (2.065,-0.375) (2.100,-0.411) (2.135,-0.446) (2.170,-0.479) (2.205,-0.510) (2.240,-0.539) (2.275,-0.566) (2.310,-0.591) (2.345,-0.613) (2.380,-0.633) (2.415,-0.651) (2.450,-0.666) (2.485,-0.678) (2.520,-0.688) (2.555,-0.694) (2.590,-0.699) (2.625,-0.700) (2.660,-0.699) (2.695,-0.694) (2.730,-0.688) (2.765,-0.678) (2.800,-0.666) (2.835,-0.651) (2.870,-0.633) (2.905,-0.613) (2.940,-0.591) (2.975,-0.566) (3.010,-0.539) (3.045,-0.510) (3.080,-0.479) (3.115,-0.446) (3.150,-0.411) (3.185,-0.375) (3.220,-0.337) (3.255,-0.298) (3.290,-0.258) (3.325,-0.216) (3.360,-0.174) (3.395,-0.131) (3.430,-0.088) (3.465,-0.044) (3.500,-0.000) (3.535,0.044) (3.570,0.088) (3.605,0.131) (3.640,0.174) (3.675,0.216) (3.710,0.258) (3.745,0.298) (3.780,0.337) (3.815,0.375) (3.850,0.411) (3.885,0.446) (3.920,0.479) (3.955,0.510) (3.990,0.539) (4.025,0.566) (4.060,0.591) (4.095,0.613) (4.130,0.633) (4.165,0.651) (4.200,0.666) (4.235,0.678) (4.270,0.688) (4.305,0.694) (4.340,0.699) (4.375,0.700) (4.410,0.699) (4.445,0.694) (4.480,0.688) (4.515,0.678) (4.550,0.666) (4.585,0.651) (4.620,0.633) (4.655,0.613) (4.690,0.591) (4.725,0.566) (4.760,0.539) (4.795,0.510) (4.830,0.479) (4.865,0.446) (4.900,0.411) (4.935,0.375) (4.970,0.337) (5.005,0.298) (5.040,0.258) (5.075,0.216) (5.110,0.174) (5.145,0.131) (5.180,0.088) (5.215,0.044) (5.250,0.000) (5.285,-0.044) (5.320,-0.088) (5.355,-0.131) (5.390,-0.174) (5.425,-0.216) (5.460,-0.258) (5.495,-0.298) (5.530,-0.337) (5.565,-0.375) (5.600,-0.411) (5.635,-0.446) (5.670,-0.479) (5.705,-0.510) (5.740,-0.539) (5.775,-0.566) (5.810,-0.591) (5.845,-0.613) (5.880,-0.633) (5.915,-0.651) (5.950,-0.666) (5.985,-0.678) (6.020,-0.688) (6.055,-0.694) (6.090,-0.699) (6.125,-0.700) (6.160,-0.699) (6.195,-0.694) (6.230,-0.688) (6.265,-0.678) (6.300,-0.666) (6.335,-0.651) (6.370,-0.633) (6.405,-0.613) (6.440,-0.591) (6.475,-0.566) (6.510,-0.539) (6.545,-0.510) (6.580,-0.479) (6.615,-0.446) (6.650,-0.411) (6.685,-0.375) (6.720,-0.337) (6.755,-0.298) (6.790,-0.258) (6.825,-0.216) (6.860,-0.174) (6.895,-0.131) (6.930,-0.088) (6.965,-0.044) (7.000,-0.000)};
+\draw[thick,verdep] (0,-1.6) -- (0,-1.1) -- (1.750,-1.1) -- (1.750,-1.6) -- (3.500,-1.6) -- (3.500,-1.1) -- (5.250,-1.1) -- (5.250,-1.6);
+\draw[thick,granate] (0.583,-2.70) rectangle (0.655,-2.25);
+\fill[orange!60] (0.583,-4.4) rectangle (1.108,-4.0);
+\draw[thick,azulp] (0.583,-5.6) -- plot coordinates {(0.583,-4.994) (0.612,-4.976) (0.642,-4.961) (0.671,-4.946) (0.700,-4.934) (0.729,-4.924) (0.758,-4.915) (0.787,-4.909) (0.817,-4.904) (0.846,-4.901) (0.875,-4.900) (0.904,-4.901) (0.933,-4.904) (0.963,-4.909) (0.992,-4.915) (1.021,-4.924) (1.050,-4.934) (1.079,-4.946) (1.108,-4.961) (1.137,-4.976) (1.167,-4.994) (1.196,-5.013) (1.225,-5.034) (1.254,-5.056) (1.283,-5.080) (1.312,-5.105) (1.342,-5.132) (1.371,-5.159) (1.400,-5.189) (1.429,-5.219) (1.458,-5.250) (1.488,-5.282) (1.517,-5.315) (1.546,-5.349) (1.575,-5.384) (1.604,-5.419) (1.633,-5.454) (1.663,-5.490) (1.692,-5.527) (1.721,-5.563) (1.750,-5.600)};
+\draw[thick,granate] (2.333,-3.50) rectangle (2.405,-3.05);
+\fill[orange!60] (2.333,-4.4) rectangle (2.858,-4.0);
+\draw[thick,azulp] (2.333,-5.6) -- plot coordinates {(2.333,-4.994) (2.362,-4.976) (2.392,-4.961) (2.421,-4.946) (2.450,-4.934) (2.479,-4.924) (2.508,-4.915) (2.537,-4.909) (2.567,-4.904) (2.596,-4.901) (2.625,-4.900) (2.654,-4.901) (2.683,-4.904) (2.712,-4.909) (2.742,-4.915) (2.771,-4.924) (2.800,-4.934) (2.829,-4.946) (2.858,-4.961) (2.887,-4.976) (2.917,-4.994) (2.946,-5.013) (2.975,-5.034) (3.004,-5.056) (3.033,-5.080) (3.062,-5.105) (3.092,-5.132) (3.121,-5.159) (3.150,-5.189) (3.179,-5.219) (3.208,-5.250) (3.238,-5.282) (3.267,-5.315) (3.296,-5.349) (3.325,-5.384) (3.354,-5.419) (3.383,-5.454) (3.413,-5.490) (3.442,-5.527) (3.471,-5.563) (3.500,-5.600)};
+\draw[thick,granate] (4.083,-2.70) rectangle (4.155,-2.25);
+\fill[orange!60] (4.083,-4.4) rectangle (4.608,-4.0);
+\draw[thick,azulp] (4.083,-5.6) -- plot coordinates {(4.083,-4.994) (4.113,-4.976) (4.142,-4.961) (4.171,-4.946) (4.200,-4.934) (4.229,-4.924) (4.258,-4.915) (4.288,-4.909) (4.317,-4.904) (4.346,-4.901) (4.375,-4.900) (4.404,-4.901) (4.433,-4.904) (4.463,-4.909) (4.492,-4.915) (4.521,-4.924) (4.550,-4.934) (4.579,-4.946) (4.608,-4.961) (4.638,-4.976) (4.667,-4.994) (4.696,-5.013) (4.725,-5.034) (4.754,-5.056) (4.783,-5.080) (4.812,-5.105) (4.842,-5.132) (4.871,-5.159) (4.900,-5.189) (4.929,-5.219) (4.958,-5.250) (4.988,-5.282) (5.017,-5.315) (5.046,-5.349) (5.075,-5.384) (5.104,-5.419) (5.133,-5.454) (5.163,-5.490) (5.192,-5.527) (5.221,-5.563) (5.250,-5.600)};
+\draw[thick,granate] (5.833,-3.50) rectangle (5.905,-3.05);
+\fill[orange!60] (5.833,-4.4) rectangle (6.358,-4.0);
+\draw[thick,azulp] (5.833,-5.6) -- plot coordinates {(5.833,-4.994) (5.862,-4.976) (5.892,-4.961) (5.921,-4.946) (5.950,-4.934) (5.979,-4.924) (6.008,-4.915) (6.037,-4.909) (6.067,-4.904) (6.096,-4.901) (6.125,-4.900) (6.154,-4.901) (6.183,-4.904) (6.213,-4.909) (6.242,-4.915) (6.271,-4.924) (6.300,-4.934) (6.329,-4.946) (6.358,-4.961) (6.388,-4.976) (6.417,-4.994) (6.446,-5.013) (6.475,-5.034) (6.504,-5.056) (6.533,-5.080) (6.562,-5.105) (6.592,-5.132) (6.621,-5.159) (6.650,-5.189) (6.679,-5.219) (6.708,-5.250) (6.737,-5.282) (6.767,-5.315) (6.796,-5.349) (6.825,-5.384) (6.854,-5.419) (6.883,-5.454) (6.913,-5.490) (6.942,-5.527) (6.971,-5.563) (7.000,-5.600)};
+\draw[<->] (0,0.95) -- node[above]{$t_\alpha = 2,78$ ms} (0.583,0.95);
+\draw[dashed] (0.583,1.0) -- (0.583,-5.8);
+\node[anchor=west] at (7.25,-4.2) {2,5 ms (Mawdsley\'s)};
+\end{tikzpicture}
+\caption{Diagrama de tiempos calculado para $\alpha = \ang{60}$: el flanco de subida del comparador inicia el
+semiciclo positivo (par P1+P4) y el de bajada el negativo (par P2+P3). El Mawdsley's ensancha cada pulso a
+\SI{2,5}{\milli\second}.}
+\end{figure}
+
+%==========================================================================================
+\section{Cálculos de diseño}
+Todos los valores de esta sección salen de \path{calculos/calculos.py}, que además verifica cada margen. El
+resultado completo está en \path{calculos/verificaciones.txt}.
+
+\subsection{Transformador y fuente de \SI{5}{\volt}}
+El transformador del enunciado (\SI{220}{\volt}/\SI{24}{\volt}, \SI{500}{\milli\ampere}) conectado a
+\SI{120}{\volt} entrega
+\[ V_s = 24 \cdot \frac{120}{220} = \SI{13,09}{\volt}\ \text{(carga nominal)} . \]
+En vacío y con la red alta (+\SI{10}{\percent}, factor de vacío de 1,25, supuesto que hay que medir) llega a
+\SI{18,0}{\volt}. Con puente de 1N4007, \SI{1000}{\micro\farad} y un consumo máximo de diseño de
+\SI{100}{\milli\ampere}:
+\[ \Delta V = \frac{I}{2 f C} = \SI{0,83}{\volt}, \qquad V_{bus,min} = \SI{13,6}{\volt} > \SI{7}{\volt},
+   \qquad V_{bus,max} = \SI{24,1}{\volt}. \]
+El 7805 disipa como máximo $P = (V_{bus}-5)\,I = \SI{1,86}{\watt}$. Con un disipador de \SI{21}{\kelvin\per\watt} y
+\SI{45}{\celsius} dentro de la caja, $T_j = \SI{95}{\celsius}$ (límite \SI{125}{\celsius}).
+
+\subsection{Protecciones}
+\begin{description}[style=nextline]
+\item[Primario (en la caja)] Entrada IEC con fusible T200 mA, interruptor y tierra a la carcasa y al núcleo del
+      transformador.
+\item[F1, PTC de \SI{0,5}{\ampere}, más D5, TVS 1.5KE30A] Si alguien conecta el primario a \SI{220}{\volt}, el bus
+      subiría a unos \SI{35,9}{\volt}. D5 conduce desde \SI{28,5}{\volt} y fija el bus en
+      \SI{33,5}{\volt} como máximo, por debajo de los \SI{35}{\volt} que admite el 7805. Desde ese
+      momento el firmware ve $V_{bus} > \SI{27}{\volt}$ y corta los pulsos. Si la corriente supera \SI{1}{\ampere},
+      F1 se abre; si el transformador no la entrega, el TVS disipa hasta fallar en corto, y entonces F1 se abre.
+      En funcionamiento normal ($V_{bus,max}=\SI{24,1}{\volt} < V_R=\SI{25,6}{\volt}$) el TVS no conduce.
+      En la revisión 1.0 era un 1.5KE33A: con su $V_{BR}$ máxima de \SI{34,7}{\volt}, más la resistencia dinámica y
+      la temperatura, el bus podía pasar de \SI{35}{\volt}.
+\item[Crowbar de \SI{5}{\volt} (TL431 + 2N3906 + MCR100)] Si el 7805 falla en corto, el TL431 detecta
+      $V > V_{ref}\,(1+12{,}7/10) + I_{ref}\,R_4 = \SI{5,69}{\volt}$ y dispara el SCR, que cortocircuita el
+      riel. En el peor caso de las hojas de datos ($V_{ref}$ de 2,470 a \SI{2,520}{\volt} más \SI{25}{\milli\volt}
+      de deriva térmica, $I_{ref}$ hasta \SI{5,2}{\micro\ampere}, resistencias de \SI{1}{\percent} y
+      \SI{100}{ppm/\celsius}) dispara entre 5,46 y 5,94~V. Queda por encima de los
+      \SI{5,25}{\volt} máximos del 7805 y por debajo de los \SI{6,0}{\volt} máximos del ATmega328P, aun sin contar la
+      caída de D7. En la revisión 1.0, R4 era de \SI{14}{\kilo\ohm} y el peor caso llegaba a \SI{6,29}{\volt}.
+\item[D7, 1N5819, hacia el pin 5V del Nano] Impide que el USB de la PC alimente la tarjeta, y que la tarjeta
+      alimente el USB. El Nano además tiene su propio Schottky en VBUS.
+\item[Interruptor ARMADO (J4)] Corta físicamente el riel de los LED de los optoacopladores. Sin él no hay pulsos,
+      diga lo que diga el firmware.
+\item[Salidas] En cada canal hay un 1N4148 (bloquea la tensión inversa), un TVS P6KE22CA bidireccional y una
+      resistencia fusible de \SI{470}{\ohm}. Si una salida se conecta por error a \SI{270}{\volt} de alterna, la
+      corriente pico sería de \SI{0,75}{\ampere}: la resistencia se abre y el aislamiento de \SI{5}{\kilo\volt}
+      del PC817 protege al Nano y a la PC.
+\end{description}
+
+\subsection{Detector de cruce por cero}
+El LM393 compara las dos terminales del secundario (AC1F y AC2), cada una atenuada por un divisor
+\SI{150}{\kilo\ohm}/\SI{10}{\kilo\ohm} ($k = 0,0625$). La medición diferencial es exacta aunque el puente
+rectificador fije cada terminal a \SI{-0,9}{\volt} respecto a GND. En ese caso la entrada del comparador queda en
+\SI{-0,056}{\volt}, dentro del límite de \SI{-0,3}{\volt}. Con \SI{120}{\volt} la entrada máxima es de
+\SI{1,59}{\volt}, dentro del modo común garantizado de 0 a $V_{CC}-\SI{2}{\volt}$
+(\SI{2,75}{\volt} con el riel en \SI{4,75}{\volt}, de 0 a \SI{70}{\celsius}). Con el primario a
+\SI{220}{\volt} llega a \SI{2,92}{\volt}: a \SI{25}{\celsius} sigue dentro (\SI{3,25}{\volt}), pero a
+\SI{70}{\celsius} puede quedar fuera, y entonces el cruce por cero no está garantizado. En esa falla no se depende del
+detector: el firmware corta los pulsos al ver el bus por encima de \SI{27}{\volt}.
+
+La histéresis la dan \SI{2,2}{\mega\ohm} de realimentación: \SI{21,2}{\milli\volt} en el nodo, que equivalen a
+\SI{0,34}{\volt} en el secundario. El filtro de \SI{1}{\nano\farad} tiene $\tau = \SI{9,4}{\micro\second}$.
+El error de fase total es de \SI{1,37}{\degree}, compensable con el trimmer RV1 ($\delta$). La salida alta indica
+el semiciclo positivo, y por eso el firmware conoce la polaridad de cada semiciclo. Esto corrige un problema del
+diseño anterior con PC817 de onda completa, que no la distinguía.
+
+\subsection{Generación de pulsos}
+El Timer1 cuenta a \SI{2}{\mega\hertz} (\SI{0,5}{\micro\second} por tick): un periodo de \SI{60}{\hertz} ocupa
+\num{33333} ticks, que caben en 16 bits, y la resolución es de \SI{0,0108}{\degree}. La captura de entrada (ICP1)
+guarda el instante exacto de cada flanco sin depender de la latencia de las interrupciones. El retardo de disparo es
+\[ t_\alpha = \frac{\alpha + \delta}{180} \cdot \frac{T}{2}, \]
+con el periodo $T$ medido y filtrado en cada ciclo, así que el disparo sigue a la red aunque la frecuencia varíe entre
+54 y \SI{66}{\hertz}. El pulso dura \SI{200}{\micro\second} (\SI{4,32}{\degree}), y el ángulo efectivo se limita
+para que el pulso termine antes del siguiente cruce: $\alpha_{\max} + \text{pulso} \le \ang{175}$.
+El rango de $\alpha$ va de \ang{5} a \ang{170}.
+
+\subsection{Driver y aislamiento}
+El ULN2003A hunde la corriente de los LED de los PC817. En el peor caso de las hojas de datos (riel en
+\SI{4,75}{\volt}, $V_F$ máxima de \SI{1,4}{\volt}, $V_{CE(sat)}$ máxima de \SI{1,1}{\volt} y resistencia de
+\SI{1}{\percent}): $I_F = (4{,}75 - 1{,}4 - 1{,}1)/(270 \cdot 1{,}01) = \SI{8,3}{\milli\ampere}$. El PC817X3NSZ9F es
+de rango~C: entrega al menos \SI{10}{\milli\ampere} con $I_F=\SI{5}{\milli\ampere}$ (CTR $\geq \SI{200}{\percent}$).
+Con la pérdida de emisión del LED que Sharp pide considerar (\SI{50}{\percent} en 5 años), el CTR queda en
+\SI{100}{\percent}, y el fototransistor puede hundir al menos \SI{5,0}{\milli\ampere}. La entrada G del Mawdsley's
+solo pide \SI{1,5}{\milli\ampere} (\SI{15}{\volt} sobre \SI{10}{\kilo\ohm}). El nivel bajo resultante, con
+$V_{CE(sat)}$ de \SI{0,2}{\volt}, \SI{0,72}{\volt} del 1N4148 y \SI{470}{\ohm} de la resistencia fusible, es de
+\SI{1,62}{\volt}, por debajo de $V_{IL}=\SI{4}{\volt}$ del CD4011B a \SI{15}{\volt}. El diseño funciona también con
+un pull-up de \SI{5}{\volt} (\SI{1,16}{\volt} < \SI{1,5}{\volt}).
+
+\subsection{Respuesta esperada del rectificador}
+Con la tensión del puente medida en la Práctica 2 ($V = \SI{267}{\volt}$):
+\[ V_{dc,R} = \frac{\sqrt 2\, V}{\pi}(1+\cos\alpha), \qquad V_{dc,L} = \frac{2\sqrt 2\, V}{\pi}\cos\alpha . \]
+Para $\alpha = \ang{18}$ el modelo da \SI{234,5}{\volt}, igual a los \SI{234,5}{\volt} que midió el equipo en esa
+práctica.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize]
+\draw[->] (0,0) -- (7.3,0) node[right]{$\alpha$ (grados)};
+\draw[->] (0,-3.9) -- (0,4.3) node[above]{$V_{dc}$ (V)};
+\draw (0.000,0.08) -- (0.000,-0.08) node[below]{0};
+\draw (1.167,0.08) -- (1.167,-0.08) node[below]{30};
+\draw (2.333,0.08) -- (2.333,-0.08) node[below]{60};
+\draw (3.500,0.08) -- (3.500,-0.08) node[below]{90};
+\draw (4.667,0.08) -- (4.667,-0.08) node[below]{120};
+\draw (5.833,0.08) -- (5.833,-0.08) node[below]{150};
+\draw (7.000,0.08) -- (7.000,-0.08) node[below]{180};
+\draw (0.08,-3.200) -- (-0.08,-3.200) node[left]{-200};
+\draw (0.08,-1.600) -- (-0.08,-1.600) node[left]{-100};
+\draw (0.08,1.600) -- (-0.08,1.600) node[left]{100};
+\draw (0.08,3.200) -- (-0.08,3.200) node[left]{200};
+\draw[very thick,azulp] plot coordinates {(0.000,3.846) (0.117,3.844) (0.233,3.836) (0.350,3.822) (0.467,3.804) (0.583,3.781) (0.700,3.752) (0.817,3.718) (0.933,3.680) (1.050,3.637) (1.167,3.589) (1.283,3.536) (1.400,3.479) (1.517,3.418) (1.633,3.352) (1.750,3.283) (1.867,3.210) (1.983,3.133) (2.100,3.053) (2.217,2.970) (2.333,2.885) (2.450,2.796) (2.567,2.705) (2.683,2.612) (2.800,2.517) (2.917,2.421) (3.033,2.323) (3.150,2.224) (3.267,2.124) (3.383,2.024) (3.500,1.923) (3.617,1.822) (3.733,1.722) (3.850,1.622) (3.967,1.523) (4.083,1.425) (4.200,1.329) (4.317,1.234) (4.433,1.141) (4.550,1.050) (4.667,0.962) (4.783,0.876) (4.900,0.793) (5.017,0.713) (5.133,0.636) (5.250,0.563) (5.367,0.494) (5.483,0.429) (5.600,0.367) (5.717,0.310) (5.833,0.258) (5.950,0.210) (6.067,0.166) (6.183,0.128) (6.300,0.094) (6.417,0.066) (6.533,0.042) (6.650,0.024) (6.767,0.011) (6.883,0.003) (7.000,0.000)};
+\draw[very thick,granate,dashed] plot coordinates {(0.000,3.846) (0.117,3.841) (0.233,3.825) (0.350,3.799) (0.467,3.762) (0.583,3.715) (0.700,3.658) (0.817,3.591) (0.933,3.514) (1.050,3.427) (1.167,3.331) (1.283,3.226) (1.400,3.112) (1.517,2.989) (1.633,2.858) (1.750,2.720) (1.867,2.574) (1.983,2.420) (2.100,2.261) (2.217,2.095) (2.333,1.923) (2.450,1.746) (2.567,1.564) (2.683,1.378) (2.800,1.189) (2.917,0.995) (3.033,0.800) (3.150,0.602) (3.267,0.402) (3.383,0.201) (3.500,0.000) (3.617,-0.201) (3.733,-0.402) (3.850,-0.602) (3.967,-0.800) (4.083,-0.995) (4.200,-1.189) (4.317,-1.378) (4.433,-1.564) (4.550,-1.746) (4.667,-1.923) (4.783,-2.095) (4.900,-2.261) (5.017,-2.420) (5.133,-2.574) (5.250,-2.720) (5.367,-2.858) (5.483,-2.989) (5.600,-3.112) (5.717,-3.226) (5.833,-3.331) (5.950,-3.427) (6.067,-3.514) (6.183,-3.591) (6.300,-3.658) (6.417,-3.715) (6.533,-3.762) (6.650,-3.799) (6.767,-3.825) (6.883,-3.841) (7.000,-3.846)};
+\fill[black] (0.700,3.752) circle (2pt) node[above right]{Práctica 2: 234,5 V a $18^\circ$};
+\node[azulp,anchor=west] at (4.3,3.2) {carga R};
+\node[granate,anchor=west] at (4.3,2.7) {carga muy inductiva};
+\end{tikzpicture}
+\caption{Tensión media esperada en función de $\alpha$ para carga resistiva y para carga muy inductiva
+(conducción continua).}
+\end{figure}
+\begin{center}\begin{tabular}{@{}rrrr@{}}\toprule
+$\alpha$ (grados) & $t_\alpha$ (ms) & $V_{dc}$ carga R (V) & $V_{dc}$ carga L (V)\\\midrule
+0 & 0,000 & 240,4 & 240,4\\
+18 & 0,833 & 234,5 & 228,6\\
+30 & 1,389 & 224,3 & 208,2\\
+45 & 2,083 & 205,2 & 170,0\\
+60 & 2,778 & 180,3 & 120,2\\
+90 & 4,167 & 120,2 & 0,0\\
+120 & 5,556 & 60,1 & -120,2\\
+150 & 6,944 & 16,1 & -208,2\\
+170 & 7,870 & 1,8 & -236,7\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{Validación contra las hojas de datos}
+\label{sec:hojas}
+Cada límite que usan los cálculos sale de la hoja de datos de la pieza que se compra: el número de parte exacto de la
+lista de LCSC, incluidos los sustitutos (P6KE22CA de Brightking, MCR100-8 de XCH). Se usa el valor del peor caso,
+no el típico. La revisión 1.1 cambió dos piezas por esta revisión: R4 (\SI{14}{\kilo\ohm} a \SI{12,7}{\kilo\ohm}) y
+D5 (1.5KE33A a 1.5KE30A). Resultado: 28 de 28 verificaciones correctas.
+{\small\begin{longtable}{@{}p{3.3cm}p{4.6cm}p{1.9cm}p{5.4cm}@{}}\toprule
+Pieza & Parámetro (peor caso) & Valor & Fuente\\\midrule\endfirsthead
+\toprule Pieza & Parámetro (peor caso) & Valor & Fuente\\\midrule\endhead
+1N4007RLG (onsemi) & VF max a 1 A, 25 C & \SI{1,100}{\volt} & 1N4001-D, Maximum Ratings/Electrical, vF 0,93 tip, 1,1 max\\
+L7805CV (ST) & VI minima con VO especificada & \SI{7,00}{\volt} & DocID2143 Rev 34, tabla 10 (VI = 7 a 18 V)\\
+50PX1000MEFC12.5X25 (Rubycon) & Rizado admisible 105 C, 120 Hz & \SI{1,060}{\ampere} & Serie PX, tabla STANDARD SIZE (50 V, 1000 uF, 12,5x25)\\
+1.5KE30A-B (Littelfuse) & VR (stand-off) & \SI{25,60}{\volt} & Serie 1.5KE (Littelfuse), tabla de caracteristicas, fila 1.5KE30A\\
+1.5KE30A-B (Littelfuse) & VBR min a 1 mA & \SI{28,50}{\volt} & Serie 1.5KE (Littelfuse), tabla de caracteristicas, fila 1.5KE30A\\
+1.5KE30A-B (Littelfuse) & VBR max a 1 mA & \SI{31,50}{\volt} & Serie 1.5KE (Littelfuse), tabla de caracteristicas, fila 1.5KE30A\\
+1.5KE30A-B (Littelfuse) & VC max a IPP 36,7 A & \SI{41,40}{\volt} & Serie 1.5KE (Littelfuse), tabla de caracteristicas, fila 1.5KE30A\\
+L7805CV (ST) & VI max absoluta (VO 5 a 18 V) & \SI{35,00}{\volt} & DocID2143 Rev 34, tabla 1\\
+RXEF050 (Littelfuse) & IHOLD a 20 C & \SI{500}{\milli\ampere} & SCD25219 rev I, tabla II (ITRIP 1,00 A; 72 V max)\\
+L7805CV (ST) & RthJC TO-220 & 5~\si{\celsius\per\watt} & DocID2143 Rev 34, tabla 2\\
+L7805CV (ST) & TJ max (L78xxC) & 125~\si{\celsius} & DocID2143 Rev 34, tabla 1 (TOP 0 a 125 C)\\
+TL431ACLPR (TI) & Vref min a 25 C & \SI{2,470}{\volt} & SLVS543O, 7.8 (TL431AC), VKA = Vref, IKA = 10 mA\\
+TL431ACLPR (TI) & Vref max a 25 C & \SI{2,520}{\volt} & SLVS543O, 7.8\\
+TL431ACLPR (TI) & VI(dev) max en 0 a 70 C & \SI{0,025}{\volt} & SLVS543O, 7.8 (dispositivos que no son SOT-23)\\
+TL431ACLPR (TI) & Iref max + II(dev) max & \SI{5,2}{\micro\ampere} & SLVS543O, 7.8 (4 uA + 1,2 uA)\\
+TL431ACLPR (TI) & Imin max (regulacion) & \SI{600}{\micro\ampere} & SLVS543O, 7.8\\
+L7805CV (ST) & VO max (5 mA a 1 A, VI 7 a 18 V, TJ 0 a 125 C) & \SI{5,25}{\volt} & DocID2143 Rev 34, tabla 10\\
+ATmega328P (Microchip) & Maximum operating voltage (maximo absoluto) & \SI{6,00}{\volt} & Datasheet 7810, 28.1 Absolute Maximum Ratings\\
+MCR100-8 (XCH) & IGT max (VD 12 V, RL 33 ohm) & \SI{200}{\micro\ampere} & Hoja XCH MCR100-8, caracteristicas electricas\\
+MCR100-8 (XCH) & VGT max & \SI{1,000}{\volt} & Hoja XCH MCR100-8, caracteristicas electricas\\
+2N3906BU (onsemi) & hFE min a IC 10 mA, VCE 1 V & 100 & 2N3906-D, ON characteristics\\
+LM393P (TI) & VICR max, rango completo (0 a 70 C) & \SI{2,750}{\volt} & Hoja LM393, VICR: 0 a VCC - 2 V\\
+LM393P (TI) & Entrada minima (maximo absoluto) & \SI{-0,300}{\volt} & Hoja LM393, Absolute Maximum Ratings, VI -0,3 a 36 V\\
+ATmega328P (Microchip) & Corriente de inyeccion max a VCC = 5 V & \SI{1}{\milli\ampere} & Datasheet 7810, 28.1 Absolute Maximum Ratings\\
+PC817X3NSZ9F (Sharp) & tr, tf max (VCE 2 V, IC 2 mA, RL 100 ohm) & \SI{18}{\micro\second} & Especificacion PC817 (2013), 3.2\\
+ULN2003AN (TI) & VCE(sat) max a IC 100 mA & \SI{1,100}{\volt} & Hoja ULN2003A, caracteristicas electricas\\
+PC817X3NSZ9F (Sharp) & VF max a IF 20 mA & \SI{1,400}{\volt} & Especificacion PC817 (2013), 3.2\\
+PC817X3NSZ9F (Sharp) & IC min rango C (IF 5 mA, VCE 5 V) & \SI{10}{\milli\ampere} & Especificacion PC817 (2013), 6.3: X3 = rango C, 10 a 20 mA\\
+PC817X3NSZ9F (Sharp) & Perdida de emision del LED a 5 anos & 50~\% & Especificacion PC817, Attachment-1, 2.1 (50 \%/5 anos)\\
+PC817X3NSZ9F (Sharp) & VCE(sat) max (IF 20 mA, IC 1 mA) & \SI{0,200}{\volt} & Especificacion PC817 (2013), 3.2\\
+1N4148 (onsemi) & VF max a 5 mA & \SI{0,720}{\volt} & 1N914-D, Forward Voltage (IF = 5 mA)\\
+P6KE22CA (Brightking) & VRWM & \SI{18,80}{\volt} & Hoja P6KE, fila P6KE22CA (VBR 20,9 a 23,1 V)\\
+CD4011B (TI), entrada G del Mawdsley's & VIL max a VDD 15 V & \SI{4,00}{\volt} & SCHS021D, Static Electrical Characteristics\\
+CD4011B (TI), entrada G del Mawdsley's & VIL max a VDD 5 V & \SI{1,500}{\volt} & SCHS021D, Static Electrical Characteristics\\
+NFR25H (Vishay) & Funde en <= 3 s con 20 W (1 ohm a 15 k) & \SI{20}{\watt} & Doc. 28737, Fusing Characteristics (lectura de la curva)\\
+PC817X3NSZ9F (Sharp) & Tension de aislamiento & 5 kVrms & Especificacion PC817 (2013), 3.1 (CA 1 min)\\
+\bottomrule\end{longtable}}
+Lo que no sale de una hoja de datos es un supuesto, y queda en la lista de mediciones de banco:
+{\small\begin{longtable}{@{}p{5.2cm}p{1.6cm}p{8.4cm}@{}}\toprule
+Supuesto & Valor & Por qué y cómo se verifica\\\midrule\endfirsthead
+\toprule Supuesto & Valor & Por qué y cómo se verifica\\\midrule\endhead
+Sobretension en vacio del transformador de 12 VA & 1,25 & Tipica de transformadores pequenos; medir el secundario en vacio\\
+Consumo maximo del riel de 5 V & 0,100 & Nano 25 mA, OLED 20 mA, LED 15 mA, optos 40 mA y LM393; medir en banco\\
+Corriente de falla del secundario con el primario a 220 V & 2,00 & Cota alta para un transformador de 12 VA; depende de su impedancia interna (medir)\\
+RthCS con pasta termica & 1,00 & Valor usual de TO-220 con pasta; no esta en la hoja\\
+RthSA del disipador & 21,00 & Especificacion de compra del disipador (<= 21 K/W)\\
+Temperatura dentro de la caja & 45,00 & Caja cerrada; medir\\
+\bottomrule\end{longtable}}
+
+%==========================================================================================
+\section{Firmware}
+\label{sec:firmware}
+La lógica está separada del hardware:
+\begin{itemize}
+\item \path{disparo_core.cpp} es aritmética entera portable: rechazo de ruido, medición del periodo, enganche y
+      cálculo del instante y del par de disparo. Se prueba en la PC con \path{test/test_core.cpp}.
+\item \path{disparo_ep1.ino} solo configura el Timer1, atiende las interrupciones, lee potenciómetros y entradas y
+      maneja la pantalla y el puerto serie.
+\end{itemize}
+Funciones de seguridad del firmware:
+\begin{itemize}
+\item Enganche tras \num{10} periodos válidos (54--\SI{66}{\hertz}). Se pierde el enganche si pasan
+      \SI{30}{\milli\second} sin flancos.
+\item Ventana de rechazo de \SI{3}{\milli\second}, y el tipo de flanco se confirma con el nivel real del pin.
+\item Arranque suave: $\alpha$ baja como máximo \SI{60}{\degree\per\second} al armar o al volver a enganchar.
+\item Perro guardián en modo interrupción: si el lazo se cuelga, apaga los pulsos sin reiniciar. Así se evita el bucle
+      de reinicio que tienen los Nano clonados con el bootloader viejo.
+\item Modo PRUEBA (puente JP\_TEST): genera una red simulada de 60,1~Hz para ver los pulsos en el osciloscopio. Si
+      detecta la red real, se bloquea y marca falla.
+\item Supervisión del bus DC (\SIrange{9}{27}{\volt}); fuera de ese rango, falla.
+\end{itemize}
+\begin{center}\begin{tabular}{@{}rl@{}}\toprule
+N.º & Caso probado en PC (test\_core.cpp)\\\midrule
+1 & Enganche y precision a 60 Hz\\
+2 & Par correcto en cada semiciclo y polaridad invertida\\
+3 & Desborde del contador de 16 bits (32,768 ms)\\
+4 & Rango de frecuencia 54-66 Hz\\
+5 & Ruido: pulso espurio de 1 ms en medio de la simulacion\\
+6 & Flanco perdido: se desengancha y vuelve a enganchar sin disparos erroneos\\
+7 & Perdida de sincronismo detenida por el lazo principal\\
+8 & Limites de alfa, calibracion y pulso antes del siguiente cruce\\
+9 & Arranque suave\\
+\midrule & \textbf{40 verificaciones, 0 fallas}\\\bottomrule\end{tabular}\end{center}
+
+%==========================================================================================
+\section{Circuito impreso}
+\begin{itemize}
+\item Dos capas, 140 × 100~mm, todo THT, fabricación estándar de 1,6~mm y 1~oz.
+\item \textbf{Barrera de aislamiento} en $x=\SI{95}{\milli\meter}$:
+  \begin{itemize}[nosep]
+  \item el lado no aislado ocupa $x<\SI{91}{\milli\meter}$ y el lado aislado $x>\SI{99}{\milli\meter}$;
+  \item la franja intermedia es un área de regla sin pistas, vías ni rellenos;
+  \item cada PC817 lleva debajo una \textbf{ranura fresada} de \SI{1,5}{\milli\meter}, que alarga la línea de fuga entre
+        sus pines.
+  \end{itemize}
+\item Plano de GND en ambas capas del lado no aislado y plano de COMMON en la capa inferior del lado aislado.
+\item Pistas de \SI{0,8}{\milli\meter} para la entrada AC y el bus, \SI{0,5}{\milli\meter} para los rieles de 5~V y
+      las salidas, y \SI{0,3}{\milli\meter} para las señales.
+\item USB del Nano contra el borde izquierdo; conectores de panel en el borde inferior; salida J2 en el borde derecho.
+\item GND tiene, además de los planos, un árbol de pistas. Así la continuidad no depende de que el relleno no quede
+      en islas.
+\item Los agujeros de montaje tienen alrededor un área sin cobre (radio nominal \SI{3,5}{\milli\meter}). La cabeza de un tornillo M3, de \SI{2,75}{\milli\meter} de radio, no toca ningún plano.
+\item \textbf{Verificación del aislamiento sobre el PCB terminado} (\texttt{verificar\_aislamiento.py}, que mide la geometría real
+      del cobre, pistas, pads y rellenos, en cada capa): distancia mínima entre el cobre no aislado y el aislado de \SI{7,87}{\milli\meter} en F.Cu y \SI{9,00}{\milli\meter} en B.Cu (criterio: al menos \SI{7,5}{\milli\meter}; el mínimo en F.Cu está en las pistas que salen de los pads de los PC817). Los únicos que cruzan son los PC817, con \SI{6,02}{\milli\meter} entre los bordes de sus pads de entrada y de salida, más la ranura. Hay 4 ranuras y el cobre más cercano a un agujero de montaje está a \SI{3,36}{\milli\meter} de su centro. Resultado: \textbf{cumple}.
+\item \textbf{Revisión 1.1.} Al revisar las piezas compradas contra las huellas, dos taladros no alcanzaban:
+  \begin{itemize}[nosep]
+  \item J1 y J2: la bornera DORABO DB128V-5.08 tiene patas de $0{,}80 \times \SI{1,00}{\milli\meter}$ (diagonal
+        \SI{1,28}{\milli\meter}) y su hoja de datos pide un agujero de \SI{1,6}{\milli\meter}; la huella traía
+        \SI{1,3}{\milli\meter}. Ahora es de \SI{1,6}{\milli\meter}, con un anillo de \SI{0,5}{\milli\meter}.
+  \item U1: la pata del L7805CV de ST mide hasta $0{,}88 \times \SI{0,70}{\milli\meter}$ (diagonal
+        \SI{1,12}{\milli\meter}); con \SI{1,1}{\milli\meter} y la tolerancia del fabricante no entraba en el peor caso.
+        Ahora es de \SI{1,2}{\milli\meter}.
+  \end{itemize}
+  Además, la serigrafía lleva una leyenda con el cableado al Mawdsley's. Comparada con la revisión 1.0, que se validó también en Altium CAMtastic, cambian solo 10 agujeros (los de J1, J2 y U1) y la serigrafía. Al dibujar las capas de cobre y de máscara a \SI{0,05}{\milli\meter} por píxel, las dos revisiones difieren en 89 píxeles: el cobre es el mismo.
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{C:/Users/guill/Downloads/EP1/PRACTICO/proyecto/EP1_disparo/kicad/salidas/disparo_render_top.png}\caption{Render de la cara superior (KiCad). A la derecha de la línea a trazos está el lado aislado.}\end{figure}\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{C:/Users/guill/Downloads/EP1/PRACTICO/proyecto/EP1_disparo/kicad/salidas/disparo_cobre.png}\caption{Cobre de las dos capas (rojo: superior; azul: inferior), zonas y ranuras de aislamiento.}\end{figure}
+
+%==========================================================================================
+\section{Lista de materiales}
+{\small\begin{longtable}{@{}p{3.2cm}p{2.4cm}p{8.4cm}r@{}}\toprule
+Referencias & Valor & Especificación & Cant.\\\midrule\endfirsthead
+\toprule Referencias & Valor & Especificación & Cant.\\\midrule\endhead
+C1 & 1000u & Electrolitico 105 C, 50 V, D12,5 mm paso 5 mm & 1\\
+C2, C4, C5, C9, C10, C11, C12, C14 & 100n & Ceramico multicapa X7R 10 \%, 50 V, paso 5 mm & 8\\
+C3, C13 & 10u 25V & Electrolitico 105 C, 25 V, D5 mm paso 2 mm & 2\\
+C6 & 10n & Ceramico multicapa X7R 10 \%, 50 V, paso 5 mm & 1\\
+C7, C8 & 1n & Ceramico C0G/NP0 5 \%, 50 V, paso 5 mm & 2\\
+C15, C16, C17, C18 & 2.2n & Ceramico multicapa X7R 10 \%, 100 V, paso 5 mm & 4\\
+D1, D2, D3, D4, D6 & 1N4007 & Diodo rectificador 1 A, 1000 V & 5\\
+D5 & 1.5KE30A & TVS 1500 W unidireccional, DO-201AE & 1\\
+D7 & 1N5819 & Diodo Schottky 1 A, 40 V & 1\\
+D8, D9, D10, D11 & BAT85 & Diodo Schottky de senal 30 V, 200 mA & 4\\
+D12, D13, D14, D15 & 1N4148 & Diodo de senal 100 V, 200 mA & 4\\
+D16, D17, D18, D19 & P6KE22CA & TVS 600 W bidireccional, DO-15 & 4\\
+F1 & RXEF050 & Fusible rearmable PTC radial 0,5 A hold / 1 A trip, >= 60 V (RXEF050 o MF-R050) & 1\\
+J1 & AC 13V & Bornera tornillo 5,08 mm DORABO DB128V-5.08 (LCSC C2915639 2P, C2927513 5P); otra marca solo con paso 5,08 y pata que entre en 1,6 mm & 1\\
+J2 & SALIDA P1-P4 & Bornera tornillo 5,08 mm DORABO DB128V-5.08 (LCSC C2915639 2P, C2927513 5P); otra marca solo con paso 5,08 y pata que entre en 1,6 mm & 1\\
+J3 & POT ALFA & Conector 2,54 mm tipo KK / KF2510 con traba, macho vertical & 1\\
+J4 & ARMADO & Conector 2,54 mm tipo KK / KF2510 con traba, macho vertical & 1\\
+J5 & OLED I2C & Conector 2,54 mm tipo KK / KF2510 con traba, macho vertical & 1\\
+J6 & JP\_POL & Tira de pines 2,54 mm + jumper & 1\\
+J7 & JP\_TEST & Tira de pines 2,54 mm + jumper & 1\\
+J8 & EXPANSION & Conector 2,54 mm tipo KK / KF2510 con traba, macho vertical & 1\\
+LED1, LED3 & VERDE & LED 3 mm difuso, 2 mA & 2\\
+LED2 & ROJO ARMADO & LED 3 mm difuso, 2 mA & 1\\
+LED4 & ROJO & LED 3 mm difuso, 2 mA & 1\\
+Q1 & MCR100-6 &  & 1\\
+Q2 & 2N3906 &  & 1\\
+R1, R6, R10, R18, R19, R20, R23 & 1k & Pelicula metalica o carbon 5 \%, 1/4 W & 7\\
+R2 & 47k & Pelicula metalica 1 \%, 1/4 W & 1\\
+R3, R12, R14 & 10k & Pelicula metalica 1 \%, 1/4 W & 3\\
+R4 & 12.7k 1\% & Pelicula metalica 1 \%, 1/4 W & 1\\
+R5 & 10k 1\% & Pelicula metalica 1 \%, 1/4 W & 1\\
+R7, R21, R22 & 4.7k & Pelicula metalica o carbon 5 \%, 1/4 W & 3\\
+R8, R16, R17, R24 & 10k & Pelicula metalica o carbon 5 \%, 1/4 W & 4\\
+R9 & 330 & Pelicula metalica o carbon 5 \%, 1/4 W & 1\\
+R11, R13 & 150k & Pelicula metalica 1 \%, 1/4 W, 250 V & 2\\
+R15 & 2.2M & Pelicula metalica 1 \%, 1/4 W & 1\\
+R25 & 100k & Pelicula metalica o carbon 5 \%, 1/4 W & 1\\
+R26, R27, R28, R29 & 270 & Pelicula metalica o carbon 5 \%, 1/4 W & 4\\
+R30, R31, R32, R33 & 470 FUS & Resistencia FUSIBLE (flameproof) 1/2 W, 5 \% (NFR25 o equivalente) & 4\\
+RV1 & 10k & Trimmer multivuelta 3296W, 25 vueltas & 1\\
+U1 & L7805 & Regulador 5 V 1,5 A TO-220, L7805CV de ST (LCSC C111887), + disipador <= 21 K/W con pasta termica & 1\\
+U2 & LM393 & Montar sobre zocalo DIP & 1\\
+U3 & Arduino Nano & Arduino Nano v3 (ATmega328P) sobre dos tiras hembra 1x15 & 1\\
+U4 & ULN2003A & Montar sobre zocalo DIP & 1\\
+U5, U6, U7, U8 & PC817 & Optoacoplador PC817 DIP-4 THT (aislamiento 5000 Vrms, CTR >= 50 \%), soldado SIN zocalo (ranura) & 4\\
+U9 & TL431A &  & 1\\
+\bottomrule\multicolumn{3}{r}{Total de componentes en la placa} & 95\\\end{longtable}}
+\noindent\textbf{Fuera de la placa (caja y cableado):}
+\begin{itemize}[nosep]
+\item Transformador de \SI{220}{\volt} a \SI{24}{\volt}, \SI{500}{\milli\ampere} (el del enunciado), con el primario a
+      \SI{120}{\volt}.
+\item Entrada IEC C14 con portafusible y fusible T200 mA de \SI{250}{\volt}, interruptor bipolar, cable de poder con
+      tierra y termocontraíble.
+\item Potenciómetro de panel de \SI{10}{\kilo\ohm} lineal con perilla; interruptor ARMADO de palanca con capuchón de
+      seguridad.
+\item Pantalla OLED de 0,96" I2C (SSD1306), opcional.
+\item Cinco bornes banana de \SI{4}{\milli\meter} (P1--P4 en rojo, COMMON en negro) y cables banana--banana hacia
+      el Mawdsley's.
+\item Separadores M3 de \SI{10}{\milli\meter} \textbf{de nylon}, con tornillos y arandelas de nylon. H2 y H4 están del lado aislado: con separadores metálicos sobre una base metálica, la barrera quedaría puenteada. Por eso, además, alrededor de cada agujero no hay cobre.
+\item Un disipador TO-220 de \SI{21}{\kelvin\per\watt} o menos.
+\item Los PC817 se sueldan directamente, sin zócalo, para que el cuerpo del zócalo no tape la ranura de aislamiento.
+\end{itemize}
+
+%==========================================================================================
+\section{Manual de operación}
+\label{sec:manual}
+\subsection{Conexiones (todo desenergizado)}
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+Borne J2 & Función & Borne del Mawdsley\textquotesingle s (gris izquierdo del grupo G)\\\midrule
+P1 & Pulso del semiciclo positivo & G1 (TH1, superior en S1)\\
+P4 & Pulso del semiciclo positivo & G6 (TH6, inferior en S0)\\
+P2 & Pulso del semiciclo negativo & G3 (TH3, superior en S0)\\
+P3 & Pulso del semiciclo negativo & G4 (TH4, inferior en S1)\\
+COM & Común aislado de las salidas & COMMON (borne central del hexágono P)\\
+\bottomrule\end{tabular}\end{center}
+\begin{enumerate}
+\item Retira todos los puentes P→G del panel (las prácticas usan P6→G1 y P3→G3): solo la tarjeta EP1 debe llegar a
+      las entradas G.
+\item Conecta el puente de tiristores como indica la guía de la práctica del rectificador totalmente controlado, con
+      la carga resistiva en su valor máximo. La tabla siguiente es la conexión coherente con las prácticas 1 y 2 y
+      con los pares de la tarjeta. Si la guía usa otros tiristores, el criterio es este: P1 y P4 van a los dos SCR
+      que conducen cuando S1 es positivo respecto a S0, y P2 y P3 a los otros dos.
+\begin{center}\begin{tabular}{@{}ll@{}}\toprule
+Borne & Se conecta a\\\midrule
+B1 (S1 de T2) & A10 (ánodo de TH1) y C4 (cátodo de TH4)\\
+B0 (S0 de T2) & A11 (ánodo de TH3) y C5 (cátodo de TH6)\\
+A4 y A5 (cátodos de TH1 y TH3) & M (positivo del bus DC)\\
+C10 y C11 (ánodos de TH4 y TH6) & N (negativo del bus DC)\\
+Carga & Entre las salidas 1 y 6, a través del breaker DC\\
+\bottomrule\end{tabular}\end{center}
+\item Cablea P1--P4 y COMMON de la tabla anterior. Verifica con el multímetro, en modo continuidad, que ningún cable
+      de salida toque los bornes de potencia.
+\end{enumerate}
+
+\subsection{Encendido y operación}
+\begin{enumerate}
+\item Interruptor \textbf{ARMADO en SEGURO} y potenciómetro al mínimo (sentido antihorario, $\alpha = \ang{170}$).
+\item Enciende la tarjeta. Se prende el LED verde de 5~V, y en uno o dos segundos el LED SYNC queda fijo (enganchado).
+      La pantalla muestra la frecuencia de la red y el estado LISTO (SEGURO).
+\item Energiza el Mawdsley's según la guía del laboratorio.
+\item Pasa a \textbf{ARMADO}: el LED rojo de armado se enciende y $\alpha$ arranca desde \ang{170}.
+\item Gira el potenciómetro en sentido horario: $\alpha$ baja a \SI{60}{\degree\per\second} como máximo y la tensión
+      en la carga sube.
+\item Para apagar: potenciómetro al mínimo, ARMADO en SEGURO, desenergiza el Mawdsley's y por último la tarjeta.
+\end{enumerate}
+
+\subsection{Calibración de fase ($\delta$)}
+Con carga resistiva, mide con un osciloscopio aislado (Fluke 192B) la tensión en la carga. Ajusta RV1 hasta que el
+comienzo de la conducción coincida con el $\alpha$ que muestra la pantalla; por ejemplo, con $\alpha=\ang{90}$ debe
+empezar en el pico de la onda. Si la conducción aparece en el semiciclo equivocado (solo hay pulsos en un
+semiciclo, o no hay salida), apaga, coloca el puente \textbf{JP\_POL} y vuelve a encender.
+
+\subsection{Solución de problemas}
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{0.34\linewidth}X@{}}\toprule
+Síntoma & Causa probable y acción\\\midrule
+El LED de 5 V está apagado & Transformador o fusible del primario; F1 disparado (desenergiza 1 minuto); TP1 = VBUS\\
+SYNC parpadea y no queda fijo & No llega la señal del secundario: revisa J1 y mide TP4; red fuera de 54--66 Hz\\
+SYNC fijo pero no hay salida & ARMADO en SEGURO; el LED rojo debe encenderse; revisa J4 y el cable del interruptor\\
+Conduce solo un semiciclo & Mapeo de P1--P4 a G equivocado o falta un cable; revisa la tabla de conexiones\\
+Conducción en el semiciclo equivocado & Polaridad del transformador invertida: coloca JP\_POL\\
+$\alpha$ medido distinto al de la pantalla & Calibra $\delta$ con RV1; recuerda que la ráfaga del equipo tiene saltos de 0,16 ms\\
+La pantalla dice FALLA BUS DC & Tensión del secundario fuera de 9--27 V: ¿primario a 220 V? Desconecta y revisa\\
+La pantalla dice RED EN PRUEBA & JP\_TEST colocado con la red conectada: quita el puente y reinicia\\
+\bottomrule\end{tabularx}\end{center}
+
+\aviso{\textbf{Osciloscopios y PC.} No conectes la pinza de tierra de un osciloscopio de banco a ningún punto del
+puente de tiristores; usa el Fluke 192B (entradas aisladas) o sondas diferenciales. La PC puede quedar conectada por
+USB para ver la telemetría (\SI{115200}{baud}), porque la tarjeta está aislada de la red por el transformador y del
+Mawdsley's por los PC817. Para mayor seguridad usa un aislador USB (ADuM3160).}
+
+%==========================================================================================
+\section{Protocolo de validación y evidencias}
+\label{sec:validacion}
+Las tablas siguientes se llenan en el banco y en el laboratorio. No hay valores medidos todavía.
+\begin{enumerate}
+\item \textbf{Banco sin red (modo PRUEBA).} Coloca JP\_TEST y alimenta la tarjeta con el transformador. Conecta un
+      pull-up de \SI{10}{\kilo\ohm} a \SI{15}{\volt} de una fuente de laboratorio en cada salida, con COMMON al
+      negativo de esa fuente. Verifica en el osciloscopio pulsos de \SI{200}{\micro\second} alternando P1+P4 y P2+P3,
+      con la separación correspondiente a $\alpha$.
+\item \textbf{Banco con red, sin el Mawdsley's.} Mide ZC (TP4) y los comandos (TP5--TP8) junto con el secundario
+      del transformador. Verifica el enganche y el retardo para $\alpha$ = 30, 90 y 150 grados.
+\item \textbf{Laboratorio.} Con carga resistiva, registra $V_{dc}$ para varios $\alpha$ y compáralo con la
+      tabla del puente.
+\end{enumerate}
+\begin{center}\begin{tabular}{@{}cccccc@{}}\toprule
+$\alpha$ pantalla & $t_\alpha$ esperado (ms) & $t_\alpha$ medido & $V_{dc}$ esperado, R (V) & $V_{dc}$ medido & Error\\\midrule
+$30^\circ$ & 1,389 & & 224,3 & & \\
+$60^\circ$ & 2,778 & & 180,3 & & \\
+$90^\circ$ & 4,167 & & 120,2 & & \\
+$120^\circ$ & 5,556 & & 60,1 & & \\
+$150^\circ$ & 6,944 & & 16,1 & & \\
+\bottomrule\end{tabular}\end{center}
+
+%==========================================================================================
+\section{Ideas de maqueta para la exposición}
+\begin{enumerate}
+\item \textbf{Caja de la tarjeta.} Una caja impresa en 3D o de acrílico cortado con láser. En el panel frontal van la
+      OLED, el potenciómetro de $\alpha$, el interruptor ARMADO con capuchón, los LED de estado y los bornes banana
+      P1--P4 y COMMON en colores. Atrás, la entrada IEC con fusible e interruptor y el acceso al USB. Con tapa
+      transparente se ven la barrera de aislamiento y las ranuras. El transformador va sujeto a la base, con su
+      primario cubierto por termocontraíble.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.6mm,y=0.6mm,font=\scriptsize]
+\draw[very thick,fill=gray!8,rounded corners=2mm] (0,0) rectangle (200,110);
+\node[anchor=north west,font=\small\bfseries] at (4,106) {EP1 -- DISPARO SCR};
+\draw[fill=black!85] (12,55) rectangle (39,74); \node[white] at (25.5,64.5) {OLED};
+\node at (25.5,50) {pantalla 27 × 19 mm};
+\draw[thick] (70,62) circle (10); \draw[fill=black] (70,62) circle (3.5); \node[align=center] at (70,43) {$\alpha$\\(pot. 10 k)};
+\draw[thick,fill=red!15] (105,62) circle (7); \draw[fill=gray] (105,62) circle (3.2); \node[align=center] at (105,45) {ARMADO\\(capuchón)};
+\foreach \x/\c/\t in {138/green/5 V,148/green!60!black/SYNC,158/red/ARM,168/orange/FALLA}
+  {\draw[fill=\c] (\x,66) circle (2.2); \node[rotate=90,anchor=east] at (\x,61) {\t};}
+\foreach \x/\t/\c in {40/P1/red,65/P2/red,90/P3/red,115/P4/red,150/COM/black}
+  {\draw[fill=\c!80,thick] (\x,22) circle (4.5); \draw[fill=white] (\x,22) circle (2); \node at (\x,12) {\t};}
+\draw[dashed,granate] (20,30) rectangle (170,6); \node[granate,anchor=west] at (22,33) {LADO AISLADO: hacia G1..G6 y COMMON del Mawdsley's};
+\draw[<->] (0,-6) -- node[below]{200 mm} (200,-6);
+\draw[<->] (-6,0) -- node[left]{110 mm} (-6,110);
+\end{tikzpicture}
+\caption{Idea de panel frontal para la caja de la tarjeta. Los bornes aislados van agrupados y separados del resto.}
+\end{figure}
+\item \textbf{Mini-Mawdsley's de baja tensión.} Un segundo módulo con un transformador de \SI{24}{\volt}, un puente de
+      cuatro SCR pequeños (BT151 o TYN612) y una lámpara de \SI{24}{\volt} como carga. Llevaría su propia etapa de
+      entradas G (pull-up, monoestable, ráfaga y transformadores de impulsos) para mostrar el sistema completo en el
+      stand sin tocar el equipo del laboratorio.
+\item \textbf{Simulador interactivo web.} Una página, como el gemelo digital del vúmetro, donde un deslizador de
+      $\alpha$ mueve las formas de onda de la red, los pulsos, la ráfaga y la tensión y corriente de salida con carga
+      R o RL, junto a la curva $V_{dc}(\alpha)$. Se puede publicar en Vercel y mostrar en el stand con un código QR.
+\item \textbf{Póster técnico.} Diagrama de bloques, fotos de la placa, oscilogramas reales y la tabla de validación.
+\end{enumerate}
+
+%==========================================================================================
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+\begin{enumerate}[label={[\arabic*]}]
+\item M. H. Rashid, \emph{Electrónica de potencia}, 4.ª ed., Pearson.
+\item N. Mohan, T. Undeland y W. Robbins, \emph{Power Electronics: Converters, Applications, and Design}, Wiley.
+\item ESPOL, \emph{Rediseño y construcción del sistema eléctrico y electrónico de control de unidades educativas tipo
+      Mawdsley's}, informe de proyecto de graduación, 2011.
+\item Laboratorio de Electrónica de Potencia I, ESPOL: guías de las prácticas 1 y 2.
+\item Hojas de datos de las piezas compradas (copias de LCSC, octubre de 2026): TI LM393, TL431 (SLVS543O), ULN2003A y
+      CD4011B (SCHS021D); ST L78 (DocID2143 Rev 34), 1N5817-19 y BAT46; onsemi 1N4001-D, 1N914-D y 2N3906-D; Sharp
+      PC817 (especificación del 27-jun-2013); XCH MCR100-8; Littelfuse 1.5KE y RXEF050 (SCD25219 rev I); Brightking
+      P6KE; Vishay NFR25/NFR25H (doc. 28737); Rubycon PX; Microchip ATmega328P (7810).
+\end{enumerate}
+
+\includepdf[pages=1,landscape=false,fitpaper=false,scale=0.95,angle=90,addtotoc={1,section,1,Anexo: esquemático,anexo}]{C:/Users/guill/Downloads/EP1/PRACTICO/proyecto/EP1_disparo/kicad/salidas/esquematicos/disparo_esquematico.pdf}
+\end{document}

@@ -1,0 +1,255 @@
+% Guia de armado del proyecto de Proteus del EP1. Plantilla: gen_guia_proteus.py rellena los @@...@@
+% con el netlist real de KiCad y con los calculos del emulador.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-separator={\,}}
+\usepackage{graphicx,float,booktabs,longtable,array,xcolor,enumitem,tabularx}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{granate}{RGB}{150,0,0}
+\definecolor{azulp}{RGB}{20,60,150}
+\setlist{itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small EP1 -- Simulación en Proteus}\rhead{\small Guía de armado}\cfoot{\thepage}
+\newcommand{\nota}[1]{\par\noindent\fcolorbox{azulp}{azulp!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par\medskip}
+\newcommand{\ojo}[1]{\par\noindent\fcolorbox{granate}{granate!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par\medskip}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{granate} Simulación en Proteus de la tarjeta de disparo EP1\par}
+\vspace{2pt}{\large con el firmware real del Arduino Nano\par}
+\vspace{4pt}{\small ESPOL -- FIEC -- Electrónica de Potencia I \quad·\quad 26 de septiembre de 2026}
+\end{center}
+
+\section*{Qué trae este kit}
+\begin{itemize}
+\item \texttt{firmware/disparo\_ep1.hex} y \texttt{disparo\_ep1.elf}: el firmware real, compilado para ATmega328P a \SI{16}{\mega\hertz} (12\,444 bytes). Es el mismo que va en el Nano; el \texttt{.elf} permite depurar viendo el código fuente.
+\item \texttt{netlist\_proteus\_etapa2.csv}: las 54 redes de la tarjeta, sacadas del netlist de KiCad y traducidas a las piezas y pines de Proteus.
+\item Esta guía, con tres etapas de simulación, de la más simple a la completa.
+\end{itemize}
+
+\ojo{\textbf{Por qué no viene el \texttt{.pdsprj} armado.} El esquema de Proteus (\texttt{ROOT.DSN}) es un formato binario propio de Labcenter, y en esta PC no hay Proteus para generarlo. Un archivo fabricado a ciegas podría abrir corrupto. Esta guía da todo lo necesario para armarlo en unos 30 a 45 minutos. Tu proyecto \texttt{AVANCE2/PYCT\_AV2.pdsprj} (Proteus 8.17) ya usa las mismas librerías: ATMEGA328P, 2N6564, MOC3021, VSINE, POT y RES. Puedes partir de una copia de ese archivo.}
+
+\section{Cargar el firmware en el ATmega328P}
+Coloca \textbf{ATMEGA328P} y edita sus propiedades (doble clic):
+\begin{itemize}
+\item \textbf{Program File}: \texttt{disparo\_ep1.elf} (o el \texttt{.hex}). Con el \texttt{.elf}, al pausar la simulación ves el código C y las variables.
+\item \textbf{Clock Frequency}: \texttt{16MHz}. Deja \textbf{CKDIV8} y \textbf{WDTON} sin programar (\textit{Unprogrammed}); el firmware maneja el perro guardián en modo interrupción.
+\item VCC, AVCC y GND son pines ocultos: Proteus los une a las redes \texttt{VCC} y \texttt{GND}. Llama \texttt{VCC} a tu riel de 5 V o asígnalo en \textit{Design > Configure Power Rails}.
+\item Pin 1 (RESET) a VCC con \SI{10}{\kilo\ohm}. Pin 21 (AREF) a GND con \SI{100}{\nano\farad} (es C10).
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Pines del Nano usados por el firmware y su pin en el ATmega328P DIP-28 de Proteus.}
+\begin{tabular}{llll}
+\toprule Función & Nano & ATmega328P & Red en la placa\\\midrule
+P1 (par A) & D3 & 5 (PD3) & CMD1 \\
+P2 (par B) & D4 & 6 (PD4) & CMD2 \\
+P3 (par B) & D5 & 11 (PD5) & CMD3 \\
+P4 (par A) & D6 & 12 (PD6) & CMD4 \\
+ARMADO (lectura) & D7 & 13 (PD7) & ARM\_S \\
+Cruce por cero (captura) & D8 & 14 (PB0/ICP1) & ZC\_OUT \\
+Copia del cruce (no se usa) & D2 & 4 (PD2) & ZC\_OUT \\
+LED SYNC / LED FALLA & D9 / D10 & 15 / 16 & LED\_SYNC / LED\_FALLA \\
+JP\_POL / JP\_TEST (a GND) & D11 / D12 & 17 / 18 & JP\_POL / JP\_TEST \\
+LED de vida & D13 & 19 (PB5) & (sin conectar en la placa) \\
+Potenciómetro $\alpha$ / trimmer $\delta$ & A0 / A1 & 23 / 24 & POT\_F / DELTA \\
+Bus DC $\div 5{,}7$ & A2 & 25 & VBUS\_S \\
+OLED SDA / SCL & A4 / A5 & 27 / 28 & SDA / SCL \\
+Telemetría serie 115200 & TX & 3 (PD1) & (al VIRTUAL TERMINAL) \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Etapa 1: solo el microcontrolador, en MODO PRUEBA}
+Sirve para ver el \texttt{.hex} real funcionando en 10 minutos, sin red ni potencia. En modo prueba el firmware genera por dentro una red de \SI{60,1}{\hertz} y dispara igual que con la red real.
+\begin{enumerate}
+\item ATMEGA328P configurado como en la sección 1.
+\item \textbf{JP\_TEST}: pin 18 a GND (un cable o un SWITCH cerrado). Se lee al arrancar.
+\item \textbf{Entrada de cruce}: pin 14 a GND con \SI{10}{\kilo\ohm}. Si le entran flancos en modo prueba, el firmware marca FALLA a propósito.
+\item \textbf{Bus DC}: el firmware exige entre 9 y \SI{27}{\volt}. Pon una fuente DC de \SI{17}{\volt} con el divisor de la placa: \SI{47}{\kilo\ohm} (R2) a pin 25 y \SI{10}{\kilo\ohm} (R3) a GND. En el pin quedan unos \SI{2,98}{\volt}.
+\item \textbf{ARMADO}: pin 13 a VCC con \SI{10}{\kilo\ohm} (o un SWITCH, para armar y desarmar).
+\item \textbf{$\alpha$}: POT-HG de \SI{10}{\kilo\ohm} entre VCC y GND, con el cursor al pin 23 (en la placa pasa por R20 de \SI{1}{\kilo\ohm} y C11 de \SI{100}{\nano\farad}). Con el cursor hacia GND, $\alpha = 170^\circ$; hacia VCC, $5^\circ$.
+\item \textbf{$\delta$}: otro POT-HG al pin 24, en el centro (50\,\%), para $\delta = 0$.
+\item \textbf{Instrumentos}: OSCILLOSCOPE con A en el pin 5 (P1), B en el 6 (P2), C en el 11 (P3) y D en el 12 (P4). VIRTUAL TERMINAL con su RXD en el pin 3, a 115200 baudios, 8N1.
+\end{enumerate}
+\textbf{Lo que debes ver}:
+\begin{itemize}
+\item En el terminal, el aviso \texttt{\# MODO PRUEBA} y luego líneas \texttt{alfa=... estado=DISPARANDO}.
+\item En el osciloscopio, pulsos de \SI{200}{\micro\second} en A y D juntos (par A), y \SI{8,32}{\milli\second} después en B y C (par B).
+\item Al abrir ARMADO los pulsos desaparecen al instante. Al cerrarlo, $\alpha$ arranca en $170^\circ$ y baja a $60^\circ$/s: el terminal lo muestra.
+\end{itemize}
+\nota{Con \SI{16}{\mega\hertz} Proteus puede ir más lento que el tiempo real; es normal. Para bajar de $170^\circ$ a $60^\circ$ la rampa necesita 1,83~s simulados, más unos \SI{0,17}{\second} de enganche (10 períodos).}
+
+\section{Etapa 2: la tarjeta completa con red simulada}
+Reproduce el circuito de la placa sin el crowbar de 5 V, que no participa en la temporización. Las redes salen del netlist de KiCad, así que coinciden con el PCB que se fabrica. Quedan fuera de la simulación, o puenteados, 21 elementos: el crowbar (Q1, Q2, U9, R4--R10, C6), el TVS D5, D6, el fusible F1 y el diodo D7 (puenteados), la OLED y los agujeros.
+
+\begin{table}[H]\centering\small
+\caption{Conectores de la placa y su reemplazo en la simulación.}
+\begin{tabular}{lp{0.8\linewidth}}\toprule Conector & En Proteus\\\midrule
+J1 & VSINE "VSYNC" (18,51 V pico, 60 Hz, fase 0): + en AC1, - en AC2 \\
+J2 & hacia el emulador del Mawdsley's (etapa 3) o hacia pull-ups de 10 k a +15 V (etapa 2) \\
+J3 & POT-HG 10 k "RV\_ALFA": extremos a +5V\_MCU y GND, cursor a R20 \\
+J4 & SWITCH "ARMADO" entre +5V y +5V\_PULSOS \\
+J6 & SWITCH "JP\_POL" entre JP\_POL y GND \\
+J7 & SWITCH "JP\_TEST" entre JP\_TEST y GND \\
+\bottomrule\end{tabular}\end{table}
+
+{\small
+\begin{longtable}{p{0.2\linewidth}p{0.22\linewidth}p{0.4\linewidth}r}
+\caption{Piezas de la etapa 2 (nombre en la librería de Proteus).}\\
+\toprule Pieza de Proteus & Valor & Referencias de KiCad & Cant.\\\midrule\endfirsthead
+\toprule Pieza de Proteus & Valor & Referencias de KiCad & Cant.\\\midrule\endhead
+1N4007 & 1N4007 & D1, D2, D3, D4 & 4 \\
+1N4148 & 1N4148 & D12, D13, D14, D15 & 4 \\
+7805 & L7805 & U1 & 1 \\
+ATMEGA328P & 16 MHz, disparo\_ep1.elf & U3 & 1 \\
+BAT85 (o 1N5711) & BAT85 & D8, D9, D10, D11 & 4 \\
+CAP & 100n & C2, C4, C5, C9, C10, C11, C12, C14 & 8 \\
+CAP & 1n & C7, C8 & 2 \\
+CAP & 2.2n & C15, C16, C17, C18 & 4 \\
+CAP-ELEC & 1000u & C1 & 1 \\
+CAP-ELEC & 10u 25V & C3, C13 & 2 \\
+LED-GREEN & VERDE & LED1, LED3 & 2 \\
+LED-RED & ROJO & LED4 & 1 \\
+LED-RED & ROJO ARMADO & LED2 & 1 \\
+LM393 & LM393 & U2 & 1 \\
+P6KE22CA (opcional) & P6KE22CA & D16, D17, D18, D19 & 4 \\
+PC817 (o 4N25) & PC817 & U5, U6, U7, U8 & 4 \\
+POT-HG & 10k & RV1 & 1 \\
+RES & 100k & R25 & 1 \\
+RES & 10k & R3, R12, R14, R16, R17, R24 & 6 \\
+RES & 150k & R11, R13 & 2 \\
+RES & 1k & R1, R18, R19, R20, R23 & 5 \\
+RES & 2.2M & R15 & 1 \\
+RES & 270 & R26, R27, R28, R29 & 4 \\
+RES & 4.7k & R21, R22 & 2 \\
+RES & 470 FUS & R30, R31, R32, R33 & 4 \\
+RES & 47k & R2 & 1 \\
+ULN2003A & ULN2003A & U4 & 1 \\
+\bottomrule
+\end{longtable}}
+\noindent Pon a cada pieza la misma referencia del esquemático de KiCad para poder comparar.
+
+{\small
+\begin{longtable}{p{0.22\linewidth}p{0.72\linewidth}}
+\caption{Redes de la tarjeta (del netlist de KiCad). \texttt{ATmega:14} es el pin 14 del ATmega328P; en diodos, A y K; en electrolíticos, + y $-$; entre corchetes, los conectores reemplazados.}\\
+\toprule Red & Conexiones\\\midrule\endfirsthead
+\toprule Red & Conexiones\\\midrule\endhead
+\texttt{+5V} & C3:+ · C4 · C9 · D11:K · D9:K · [J4] · R1 · R17 · U1:3 (OUT) · U2:8 (VCC) · (+5V\_MCU: D7 puenteado) \\ \midrule
+\texttt{+5V\_MCU} & [J3] · R16 · R21 · R22 · RV1:extremo · ATmega VCC \\ \midrule
+\texttt{+5V\_PULSOS} & C13:+ · C14 · [J4] · R23 · R24 · R26 · R27 · R28 · R29 · U4:9 (COM) \\ \midrule
+\texttt{AC1 = AC1F (F1 puenteado)} & [J1] \\ \midrule
+\texttt{AC1F} & D1:A · D3:K · R11 \\ \midrule
+\texttt{AC2} & D2:A · D4:K · [J1] · R13 \\ \midrule
+\texttt{AREF} & C10 · ATmega:21 (AREF; Nano AREF) \\ \midrule
+\texttt{ARM\_S} & R24 · R25 · ATmega:13 (PD7; Nano D7) \\ \midrule
+\texttt{CMD1} & ATmega:5 (PD3; Nano D3) · U4:1 (1B) \\ \midrule
+\texttt{CMD2} & ATmega:6 (PD4; Nano D4) · U4:2 (2B) \\ \midrule
+\texttt{CMD3} & ATmega:11 (PD5; Nano D5) · U4:3 (3B) \\ \midrule
+\texttt{CMD4} & ATmega:12 (PD6; Nano D6) · U4:4 (4B) \\ \midrule
+\texttt{COM\_AIS} & C15 · C16 · C17 · C18 · D16:K · D17:K · D18:K · D19:K · [J2] · U5:3 (E) · U6:3 (E) · U7:3 (E) · U8:3 (E) \\ \midrule
+\texttt{DELTA} & C12 · RV1:cursor · ATmega:24 (PC1/ADC1; Nano A1) \\ \midrule
+\texttt{EXP\_A3} & ATmega:26 (PC3/ADC3; Nano A3) \\ \midrule
+\texttt{JP\_POL} & [J6] · ATmega:17 (PB3; Nano D11) \\ \midrule
+\texttt{JP\_TEST} & [J7] · ATmega:18 (PB4; Nano D12) \\ \midrule
+\texttt{LED\_FALLA} & R19 · ATmega:16 (PB2; Nano D10) \\ \midrule
+\texttt{LED\_SYNC} & R18 · ATmega:15 (PB1; Nano D9) \\ \midrule
+\texttt{LK1} & U4:16 (1C) · U5:2 (K) \\ \midrule
+\texttt{LK2} & U4:15 (2C) · U6:2 (K) \\ \midrule
+\texttt{LK3} & U4:14 (3C) · U7:2 (K) \\ \midrule
+\texttt{LK4} & U4:13 (4C) · U8:2 (K) \\ \midrule
+\texttt{P1} & [J2] · R30 \\ \midrule
+\texttt{P2} & [J2] · R31 \\ \midrule
+\texttt{P3} & [J2] · R32 \\ \midrule
+\texttt{P4} & [J2] · R33 \\ \midrule
+\texttt{POT\_F} & C11 · R20 · ATmega:23 (PC0/ADC0; Nano A0) \\ \midrule
+\texttt{SCL} & R21 · ATmega:28 (PC5/SCL; Nano A5/SCL) \\ \midrule
+\texttt{SDA} & R22 · ATmega:27 (PC4/SDA; Nano A4/SDA) \\ \midrule
+\texttt{VBUS} & C1:+ · C2 · D1:K · D2:K · R2 · U1:1 (IN) \\ \midrule
+\texttt{VBUS\_S} & C5 · R2 · R3 · ATmega:25 (PC2/ADC2; Nano A2) \\ \midrule
+\texttt{ZC\_N} & C8 · D10:K · D11:A · R13 · R14 · U2:2 (IN1-) \\ \midrule
+\texttt{ZC\_OUT} & R15 · R16 · U2:1 (OUT1) · ATmega:14 (PB0/ICP1; Nano D8) · ATmega:4 (PD2; Nano D2) \\ \midrule
+\texttt{ZC\_P} & C7 · D8:K · D9:A · R11 · R12 · R15 · U2:3 (IN1+) \\ \midrule
+\texttt{GND} & C1:- · C10 · C11 · C12 · C13:- · C14 · C2 · C3:- · C4 · C5 · C7 · C8 · C9 · D10:A · D3:A · D4:A · D8:A · [J3] · [J6] · [J7] · LED1:K · LED2:K · LED3:K · LED4:K · R12 · R14 · R25 · R3 · RV1:extremo · U1:2 (GND) · U2:4 (GND) · U2:6 (IN2-) · ATmega GND · ATmega GND · U4:5 (5B) · U4:6 (6B) · U4:7 (7B) · U4:8 (GND) \\ \midrule
+\texttt{Net-(D12-A)} & C15 · D12:A · D16:A · R30 \\ \midrule
+\texttt{Net-(D12-K)} & D12:K · U5:4 (C) \\ \midrule
+\texttt{Net-(D13-A)} & C16 · D13:A · D17:A · R31 \\ \midrule
+\texttt{Net-(D13-K)} & D13:K · U6:4 (C) \\ \midrule
+\texttt{Net-(D14-A)} & C17 · D14:A · D18:A · R32 \\ \midrule
+\texttt{Net-(D14-K)} & D14:K · U7:4 (C) \\ \midrule
+\texttt{Net-(D15-A)} & C18 · D15:A · D19:A · R33 \\ \midrule
+\texttt{Net-(D15-K)} & D15:K · U8:4 (C) \\ \midrule
+\texttt{Net-(J3-Pin\_2)} & [J3] · R20 \\ \midrule
+\texttt{Net-(LED1-A)} & LED1:A · R1 \\ \midrule
+\texttt{Net-(LED2-A)} & LED2:A · R23 \\ \midrule
+\texttt{Net-(LED3-A)} & LED3:A · R18 \\ \midrule
+\texttt{Net-(LED4-A)} & LED4:A · R19 \\ \midrule
+\texttt{Net-(R26-Pad2)} & R26 · U5:1 (A) \\ \midrule
+\texttt{Net-(R27-Pad2)} & R27 · U6:1 (A) \\ \midrule
+\texttt{Net-(R28-Pad2)} & R28 · U7:1 (A) \\ \midrule
+\texttt{Net-(R29-Pad2)} & R29 · U8:1 (A) \\ \midrule
+\texttt{Net-(U2B-+)} & R17 · U2:5 (IN2+) \\ \midrule
+\bottomrule
+\end{longtable}}
+
+\noindent\textbf{Fuentes de la etapa 2}:
+\begin{itemize}
+\item \textbf{VSYNC}: VSINE de \SI{18,51}{\volt} pico (\SI{13,09}{\volt} eficaces, como el secundario del transformador a \SI{120}{\volt}) a \SI{60}{\hertz} y fase $0^\circ$, entre AC1 y AC2. Alimenta la placa por el puente D1--D4 y da el sincronismo.
+\item El 7805 entrega los \SI{5}{\volt}. Una carga de \SI{330}{\ohm} en +5V imita el consumo real.
+\item Sin el emulador de la etapa 3, pon en P1--P4 una resistencia de \SI{10}{\kilo\ohm} a una fuente de \SI{15}{\volt} referida a COM\_AIS, y une COM\_AIS a GND con \SI{10}{\mega\ohm} (SPICE necesita un camino de continua).
+\end{itemize}
+\textbf{Lo que debes ver}: ZC\_OUT es una onda cuadrada en fase con VSYNC, unos $1{,}4^\circ$ atrasada. Los pulsos CMD1--CMD4 salen $\alpha$ después de cada flanco. En P1--P4 (lado aislado) los pulsos van en bajo, de \SI{15}{\volt} a casi \SI{0}{\volt}.
+
+\section{Etapa 3: emulador de la tarjeta del Mawdsley's y puente de SCR}
+La tarjeta DC2554 del equipo ensancha cada pulso con un monoestable de \SI{2,5}{\milli\second} (CD4098) y lo modula con una ráfaga de unos \SI{6}{\kilo\hertz} (NE555), que pasa por transformadores de pulsos. Aquí se emula con piezas que tu librería ya tiene, y el MOC3021 hace de aislamiento hacia cada compuerta.
+
+\begin{table}[H]\centering\small
+\caption{Emulador (una vez por canal $k$ = 1 a 4; P1 a TH1, P2 a TH3, P3 a TH4, P4 a TH6). Todo va referido a COMMON (= COM\_AIS).}
+\begin{tabularx}{\linewidth}{lX}\toprule Bloque & Conexiones y valores\\\midrule
+Fuente & DC de \SI{15}{\volt} entre +15V\_M y COMMON. COMMON a GND con \SI{10}{\mega\ohm}.\\
+Entrada G & RES \SI{10}{\kilo\ohm} de +15V\_M a P$k$ (el pull-up del CD4011 del equipo).\\
+Monoestable & 555: pin 8 y pin 4 a +15V\_M; pin 1 a COMMON; pin 2 (TRIG) a P$k$; pines 6 y 7 a la red MK$k$, con \SI{22}{\kilo\ohm} de +15V\_M a MK$k$ y \SI{100}{\nano\farad} de MK$k$ a COMMON; pin 5 a COMMON con \SI{10}{\nano\farad}; pin 3 es la ventana M$k$. Duración: $1{,}1RC = \SI{2,42}{\milli\second}$.\\
+Ráfaga (una sola) & 555 astable: pines 8 y 4 a +15V\_M; pin 1 a COMMON; \SI{1}{\kilo\ohm} de +15V\_M al pin 7, \SI{11}{\kilo\ohm} del pin 7 a los pines 6 y 2, \SI{10}{\nano\farad} de 6 y 2 a COMMON. Salida: pin 3, red BURST. $f = 1{,}44/((R_1+2R_2)C) = \SI{6,26}{\kilo\hertz}$, ciclo útil del 52\,\%.\\
+Compuerta AND & Dos 2N2222 en serie. Desde +15V\_M, \SI{820}{\ohm} al pin 1 del MOC3021 y del pin 2 al colector de QA$k$; el emisor de QA$k$ va al colector de QB$k$ y el emisor de QB$k$ a COMMON. Base de QA$k$ a M$k$ con \SI{10}{\kilo\ohm}; base de QB$k$ a BURST con \SI{10}{\kilo\ohm}. Corriente del LED: unos \SI{16,3}{\milli\ampere}.\\
+Compuerta del SCR & MOC3021: pin 6 al ánodo del SCR con \SI{1}{\kilo\ohm}; pin 4 a la compuerta; \SI{1}{\kilo\ohm} entre compuerta y cátodo.\\\bottomrule
+\end{tabularx}\end{table}
+
+\noindent\textbf{Puente de potencia} (2N6564, como en AVANCE2):
+\begin{itemize}
+\item VRED: VSINE de \SI{377,6}{\volt} pico (los \SI{267}{\volt} eficaces medidos en el puente), \SI{60}{\hertz}, fase $0^\circ$, entre L (+) y N.
+\item TH1: ánodo L, cátodo DC+. TH3: ánodo N, cátodo DC+. TH4: ánodo DC$-$, cátodo L. TH6: ánodo DC$-$, cátodo N.
+\item Carga de \SI{1}{\kilo\ohm} entre DC+ y DC$-$ (el 2N6564 es de \SI{0,8}{\ampere}; en el equipo real el SCR es el CS8-12IO2). Puedes agregar una bobina en serie para ver la carga RL.
+\item DC$-$ a GND, como la tierra de una punta de osciloscopio. N a GND con \SI{10}{\mega\ohm}.
+\item Para ver $v_o$: divisor \SI{990}{\kilo\ohm}/\SI{10}{\kilo\ohm} de DC+ a GND, y el canal del osciloscopio en el punto medio (1:100).
+\end{itemize}
+\textbf{Lo que debes ver}: con $\alpha = 60^\circ$, $v_o$ arranca en cada semiciclo a los \SI{2,78}{\milli\second} del cruce y llega hasta el final del semiciclo. Su media es de unos \SI{178}{\volt} (\SI{1,78}{\volt} en el canal 1:100). Son las mismas formas del simulador web (figura~\ref{fig:ref}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sim_ref.png}
+\caption{Referencia del simulador web (misma lógica del firmware): red, detector, salidas G, compuertas, tensión y corriente de la carga con $\alpha = 60^\circ$ y carga de \SI{100}{\ohm}.}\label{fig:ref}
+\end{figure}
+
+\section{Pruebas que vale la pena hacer en Proteus}
+\begin{enumerate}
+\item \textbf{Polaridad}: pon la fase de VSYNC en $180^\circ$. Sin JP\_POL, con $\alpha$ pequeño el puente no conduce, y con $\alpha$ de más de unos $125^\circ$ conduce casi todo el semiciclo. Cierra JP\_POL y reinicia la simulación: vuelve a funcionar.
+\item \textbf{Pérdida de red}: pon la amplitud de VSYNC en 0 a mitad de la simulación (o ábrela con un SWITCH). A los \SI{30}{\milli\second} se cortan los pulsos y el LED SYNC se apaga.
+\item \textbf{Bus fuera de rango}: con la fuente de la etapa 1, baja VBUS de \SI{9}{\volt}. Se enciende FALLA y no hay pulsos.
+\item \textbf{Calibración $\delta$}: mueve el trimmer y mide con cursores el retardo entre ZC\_OUT y P1.
+\end{enumerate}
+
+\section{Problemas comunes}
+\begin{itemize}
+\item \textbf{LED FALLA encendido}: VBUS fuera de 9--27 V (revisa el pin 25), o flancos en la entrada de cruce estando en modo prueba.
+\item \textbf{SYNC parpadea y no hay pulsos}: no llegan flancos al pin 14. Revisa la alimentación del LM393 (pines ocultos VCC/GND) y la red ZC\_OUT.
+\item \textbf{No dispara aunque SYNC está fijo}: ARMADO abierto (pin 13 bajo) o $\alpha$ todavía en la rampa.
+\item \textbf{\textit{Singular matrix} o \textit{timestep too small}}: falta un camino de continua. Agrega \SI{10}{\mega\ohm} a GND en N, COMMON o COM\_AIS. Si persiste, en \textit{System > Set Simulation Options} sube \textit{GMIN} a \num{1e-9}.
+\item \textbf{Va muy lento}: simula por etapas. La etapa 1 sola ya prueba el firmware; la 3 es la más pesada.
+\end{itemize}
+
+\nota{Cuando lo tengas armado, guárdalo como \texttt{proteus/EP1\_disparo\_sim.pdsprj}. Puedo revisar el archivo con el mismo método que usé con AVANCE2: listar componentes, modelos y el \textit{Program File} cargado, para confirmar que coincide con esta guía.}
+\end{document}

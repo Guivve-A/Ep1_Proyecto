@@ -1,0 +1,29 @@
+{
+ "npth_kicad_excluidos": [
+  [
+   "N/C",
+   "H2"
+  ],
+  [
+   "N/C",
+   "H1"
+  ],
+  [
+   "N/C",
+   "H3"
+  ],
+  [
+   "N/C",
+   "H4"
+  ]
+ ],
+ "puntos_kicad": 422,
+ "puntos_altium": 422,
+ "redes_kicad": 72,
+ "redes_altium": 72,
+ "puntos_sin_par_kicad": 0,
+ "puntos_sin_par_altium": 0,
+ "abiertos": {},
+ "cortos": {},
+ "veredicto": "OK"
+}

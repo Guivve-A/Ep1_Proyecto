@@ -1,0 +1,598 @@
+<title>Simulador de disparo EP1</title>
+<meta name="description" content="Simulación interactiva del puente de 4 SCR del Mawdsley's con la tarjeta de disparo EP1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#EDF1F0; --panel:#F8FAF9; --panel2:#E3E9E7; --ink:#15201E; --muted:#56655F; --line:#C9D3D0; --grid:#DCE3E1;
+  --accent:#8E1B1B; --accent-soft:#F3E2E0;
+  --net:#B0701A; --sec:#6D7C77; --zc:#1C7550; --tA:#2A5DB5; --tB:#A33777; --vo:#8E1B1B; --io:#127C80;
+  --led-off:#B9C4C0; --scope:#FBFCFC;
+  --f-disp:"Saira Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1413; --panel:#151D1B; --panel2:#1C2724; --ink:#E4ECEA; --muted:#93A5A0; --line:#2C3A36; --grid:#1F2A27;
+    --accent:#E5716A; --accent-soft:#35201F;
+    --net:#F0B25A; --sec:#8FA19C; --zc:#57C99A; --tA:#86AEF7; --tB:#EB8FCB; --vo:#F07B72; --io:#4FC6C0;
+    --led-off:#34423E; --scope:#111917; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1413; --panel:#151D1B; --panel2:#1C2724; --ink:#E4ECEA; --muted:#93A5A0; --line:#2C3A36; --grid:#1F2A27;
+  --accent:#E5716A; --accent-soft:#35201F;
+  --net:#F0B25A; --sec:#8FA19C; --zc:#57C99A; --tA:#86AEF7; --tB:#EB8FCB; --vo:#F07B72; --io:#4FC6C0;
+  --led-off:#34423E; --scope:#111917; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:20px;padding-block:22px 48px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--f-disp);font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:.2px}
+h1 span{color:var(--accent)}
+.lead{margin:6px 0 0;max-width:68ch;color:var(--muted)}
+.aviso{font-size:13px;color:var(--muted);max-width:44ch;border-left:3px solid var(--accent);padding-left:10px}
+h2{font-family:var(--f-disp);font-weight:600;font-size:21px;margin:0 0 10px;color:var(--accent);text-wrap:balance}
+.lab{font-family:var(--f-disp);font-weight:600;font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.gk{text-transform:none;font-family:var(--f-body);font-weight:600}
+
+.main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.val{font-family:var(--f-mono);font-size:14px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:600 13px var(--f-body);padding:7px 4px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button:focus-visible,.btn:focus-visible,.sw:focus-visible{outline:2px solid var(--tA);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 13px var(--f-body);padding:7px 10px;border-radius:7px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.sw{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--ink);font:600 14px var(--f-body);text-align:left}
+.sw .knob{width:38px;height:22px;border-radius:11px;background:var(--led-off);position:relative;flex:none;transition:background .15s}
+.sw .knob::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked="true"] .knob{background:var(--accent)}
+.sw[aria-checked="true"] .knob::after{left:19px}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+.leds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.led{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px var(--f-disp);letter-spacing:.6px;color:var(--muted)}
+.led i{width:12px;height:12px;border-radius:50%;background:var(--led-off);display:block}
+.led.on.g i{background:#2FB36B;box-shadow:0 0 8px #2FB36B}
+.led.on.r i{background:#E03A33;box-shadow:0 0 8px #E03A33}
+.led.on.o i{background:#EF8F1F;box-shadow:0 0 8px #EF8F1F}
+.oled{background:#05080A;color:#9FD8FF;font:12px/1.45 var(--f-mono);border-radius:6px;padding:8px 10px;border:1px solid #26333a;white-space:pre;overflow:hidden}
+
+.scopebox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.m{background:var(--panel2);border-radius:7px;padding:6px 9px}
+.m b{display:block;font:600 16px var(--f-mono);font-variant-numeric:tabular-nums}
+.m small{font:600 11px var(--f-disp);letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
+.m.hot b{color:var(--accent)}
+.cursor{font:12.5px var(--f-mono);color:var(--muted);min-height:1.5em;overflow-x:auto;white-space:nowrap}
+.cv{width:100%;display:block;border-radius:6px;background:var(--scope);touch-action:pan-y}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+ol.chain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:c}
+ol.chain li{counter-increment:c;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+ol.chain li::before{content:counter(c);font:700 15px var(--f-disp);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--ink);border:2px solid var(--c,var(--line))}
+ol.chain b{font-family:var(--f-disp);font-weight:600;font-size:15.5px}
+ol.chain p{margin:2px 0 0;color:var(--muted);font-size:14px;max-width:70ch}
+ul.try{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+ul.try li{max-width:70ch}
+.foot{font-size:13px;color:var(--muted);max-width:90ch}
+@media (prefers-reduced-motion:reduce){.sw .knob,.sw .knob::after{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="lab">Electrónica de Potencia I · ESPOL · proyecto EP1</div>
+      <h1>Simulador de disparo <span>EP1</span></h1>
+      <p class="lead">Puente monofásico totalmente controlado del Mawdsley's (4 SCR, 267 V en el puente) con la tarjeta de disparo del Arduino Nano. Mueve α y mira cómo cambia cada señal, desde la red hasta la carga.</p>
+    </div>
+    <p class="aviso">Es un modelo numérico del diseño, no una medición. El único dato medido es el punto de la Práctica 2 en la curva V<sub>dc</sub>(α).</p>
+  </header>
+
+  <section class="main">
+    <div class="ctrl" aria-label="Controles">
+      <div class="grp">
+        <div class="row"><label class="lab" for="alfa">Potenciómetro <span class="gk">α</span></label><span class="val" id="alfaV">60,0°</span></div>
+        <input type="range" id="alfa" min="5" max="170" step="0.5" value="60">
+        <div class="row"><span class="hint">α aplicado por el firmware</span><span class="val" id="alfaApV">60,0°</span></div>
+        <button class="btn" id="sweep" aria-pressed="false">Barrido automático de α</button>
+      </div>
+
+      <button class="sw" id="arm" role="switch" aria-checked="true"><span class="knob"></span><span>ARMADO<br><span class="hint">Al armar, α parte de 170° y baja a 60°/s</span></span></button>
+
+      <div class="grp">
+        <span class="lab">Carga</span>
+        <div class="seg" id="carga">
+          <button data-l="0" aria-pressed="true">R lámpara</button>
+          <button data-l="300" aria-pressed="false">RL motor</button>
+          <button data-l="2000" aria-pressed="false">L grande</button>
+        </div>
+        <div class="row"><label class="hint" for="rr">Resistencia R</label><span class="val" id="rV">100 Ω</span></div>
+        <input type="range" id="rr" min="20" max="400" step="5" value="100">
+        <div class="row"><label class="hint" for="ll">Inductancia L</label><span class="val" id="lV">0 mH</span></div>
+        <input type="range" id="ll" min="0" max="2000" step="10" value="0">
+      </div>
+
+      <div class="grp">
+        <div class="row"><label class="lab" for="delta">Trimmer <span class="gk">δ</span> (calibración)</label><span class="val" id="deltaV">0,0°</span></div>
+        <input type="range" id="delta" min="-30" max="30" step="0.1" value="0">
+        <p class="hint">El detector de cruce llega 1,37° tarde. Con δ = −1,4° el disparo real coincide con α.</p>
+      </div>
+
+      <div class="grp">
+        <span class="lab">Transformador de sincronismo</span>
+        <div class="seg" id="pol">
+          <button data-v="0" aria-pressed="true">Bien conectado</button>
+          <button data-v="1" aria-pressed="false">Invertido</button>
+        </div>
+        <span class="lab" style="margin-top:6px">Puente JP_POL</span>
+        <div class="seg" id="jp">
+          <button data-v="0" aria-pressed="true">Abierto</button>
+          <button data-v="1" aria-pressed="false">Puesto</button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <span class="lab">Panel</span>
+        <div class="leds">
+          <div class="led on g" id="led5"><i></i>5 V</div>
+          <div class="led on g" id="ledS"><i></i>SYNC</div>
+          <div class="led on r" id="ledA"><i></i>ARM</div>
+          <div class="led o" id="ledF"><i></i>FALLA</div>
+        </div>
+        <div class="oled" id="oled" aria-label="Pantalla OLED"></div>
+      </div>
+    </div>
+
+    <div class="scopebox">
+      <div class="meas" id="meas"></div>
+      <div class="tools">
+        <div class="seg" id="vista" style="min-width:240px">
+          <button data-v="ciclos" aria-pressed="true">2 ciclos de red</button>
+          <button data-v="zoom" aria-pressed="false">Zoom al disparo</button>
+        </div>
+        <span class="hint">Pasa el cursor sobre las trazas para leer cada señal.</span>
+      </div>
+      <div style="overflow-x:auto"><canvas class="cv" id="scope" aria-label="Formas de onda simuladas"></canvas></div>
+      <div class="cursor" id="cur">&nbsp;</div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>Tensión media según α</h2>
+      <canvas class="cv" id="vdc" aria-label="Curva de tensión media contra alfa"></canvas>
+      <p class="hint" style="margin-top:8px">Curvas teóricas con V = 267 V: carga R, V<sub>dc</sub> = 0,45·V·(1 + cos α); carga muy inductiva, V<sub>dc</sub> = 0,9·V·cos α. El punto relleno es la simulación actual. El rombo es la medición de la Práctica 2 (α = 18°, 234,5 V).</p>
+    </div>
+    <div class="card">
+      <h2>Qué probar</h2>
+      <ul class="try">
+        <li><b>Barre α de 5° a 170°.</b> La tensión media sobre la lámpara cae de unos 240 V a casi cero. Así se regula la potencia sin resistencias que disipen.</li>
+        <li><b>Pasa a carga RL.</b> La inductancia sigue empujando corriente después del cruce y aparecen tramos negativos en v<sub>o</sub>. Con L grande la corriente no se corta y V<sub>dc</sub> se acerca a 0,9·V·cos α.</li>
+        <li><b>Invierte el transformador sin poner JP_POL.</b> Con α pequeño el puente no conduce. Con α mayor que unos 125° conduce casi el semiciclo entero, porque la ventana de 2,5 ms alcanza el cruce siguiente. Por eso se revisa la polaridad con el modo PRUEBA antes de conectar.</li>
+        <li><b>Desarma y vuelve a armar.</b> Los pulsos se cortan al instante. Al armar, α arranca en 170° y baja poco a poco (arranque suave).</li>
+        <li><b>Mueve δ.</b> Así se compensa el retardo del detector y de la tarjeta del Mawdsley's cuando se calibra con el osciloscopio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Qué hace cada bloque</h2>
+    <ol class="chain">
+      <li style="--c:var(--net)"><div><b>Red y transformador de sincronismo</b><p>El puente recibe 267 V desde T2. Nuestro transformador (220/24 V usado a 120 V) entrega unos 13 V en fase con esa misma red: alimenta la tarjeta y le dice cuándo empieza cada semiciclo. La PC y el Nano nunca tocan la red.</p></div></li>
+      <li style="--c:var(--zc)"><div><b>Detector de cruce por cero (LM393)</b><p>Convierte la senoide en un flanco limpio cada 8,33 ms. Con histéresis de 2,2 MΩ, un ruido no dispara dos veces. Llega 1,37° tarde, y δ lo corrige.</p></div></li>
+      <li style="--c:var(--accent)"><div><b>Arduino Nano (Timer1)</b><p>Captura cada flanco con 0,5 µs de resolución y mide el período. Espera el tiempo equivalente a α y decide qué par disparar. Solo dispara con la red enganchada (10 períodos válidos), con el interruptor ARMADO y sin fallas.</p></div></li>
+      <li style="--c:var(--tA)"><div><b>ULN2003 y optoacopladores PC817</b><p>Cuatro salidas de colector abierto, aisladas a 5000 V. Durante 200 µs ponen en bajo las entradas G1 y G6 (par A, semiciclo positivo) o G3 y G4 (par B, negativo). Si algo falla del lado del equipo, la PC queda protegida detrás de esta barrera.</p></div></li>
+      <li style="--c:var(--tB)"><div><b>Tarjeta de control del Mawdsley's</b><p>El flanco de bajada en G dispara un monoestable de 2,5 ms (CD4098). Ese monoestable deja pasar una ráfaga de unos 6 kHz (NE555) hacia los transformadores de pulsos, y el tren de pulsos llega a la compuerta de cada SCR.</p></div></li>
+      <li style="--c:var(--vo)"><div><b>Puente de 4 SCR</b><p>Un SCR solo conduce si recibe pulso de compuerta mientras su ánodo es positivo, y se apaga cuando su corriente llega a cero. Por eso α fija cuánto de cada semiciclo llega a la carga.</p></div></li>
+      <li style="--c:var(--io)"><div><b>Carga</b><p>Con una lámpara, la corriente sigue a la tensión. Con un motor o una bobina, la corriente se suaviza y el puente puede entregar tensión negativa por tramos.</p></div></li>
+    </ol>
+  </section>
+
+  <p class="foot">Modelo: red de 60 Hz y 267 V; SCR ideales sin inductancia de conmutación; burst de 6 kHz con 50 % de ciclo útil; paso de 5 µs, 14 ciclos simulados y los 2 últimos mostrados. Firmware replicado: pulso de 200 µs, α entre 5° y 170°, α + δ limitado a 175° menos el pulso, rampa de 60°/s al bajar α. R y L son valores de ejemplo, no los del laboratorio. Seguridad: toda conexión al Mawdsley's se hace con el equipo desenergizado.</p>
+</div>
+
+<script>
+(() => {
+  // ------------------------------------------------------------------ parametros del sistema
+  const F = 60, T = 1 / F, W = 2 * Math.PI * F;
+  const V = 267, VM = V * Math.SQRT2;          // puente (Practica 2)
+  const VSEC = 13.09, VSM = VSEC * Math.SQRT2;  // secundario del transformador de sincronismo
+  const LAG = 1.37;                             // grados de retardo del detector (calculos.py)
+  const PW = 200e-6, MONO = 2.5e-3, FB = 6000;  // pulso del Nano, monoestable, rafaga
+  const PW_DEG = PW / T * 360;
+  const DT = 5e-6, NCYC = 14;
+  const S = { alfa: 60, alfaAp: 60, armed: true, R: 100, LmH: 0, delta: 0, inv: 0, jp: 0, vista: 'ciclos', sweep: false, sweepDir: 1, hover: null };
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 1) => (Number.isFinite(x) ? x.toFixed(d).replace('.', ',').replace('-', '−') : '—');
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  // ------------------------------------------------------------------ simulacion
+  let SIM = null;
+  function alfaFirmware() { return clamp(S.alfaAp + S.delta, 5, 175 - PW_DEG); }
+
+  function simulate() {
+    const N = Math.round(NCYC * T / DT), keep = Math.round(2 * T / DT), s0 = N - keep;
+    const R = S.R, L = S.LmH / 1000, sg = S.inv ? -1 : 1;
+    const aEff = alfaFirmware(), delay = aEff / 360 * T;
+    const lagT = LAG / 360 * T, bT = 1 / FB;
+    const A = {
+      vs: new Float32Array(keep), vsec: new Float32Array(keep), q: new Uint8Array(keep),
+      pA: new Uint8Array(keep), pB: new Uint8Array(keep), gA: new Uint8Array(keep), gB: new Uint8Array(keep),
+      vo: new Float32Array(keep), io: new Float32Array(keep), cond: new Uint8Array(keep)
+    };
+    const fires = [];
+    let qPrev = (sg * Math.sin(W * (-lagT))) > 0, cond = 0, i = 0;
+    let pend = [], pAend = -1, pBend = -1, mAend = -1, mBend = -1;
+    const pairRise = S.jp ? 2 : 1, pairFall = S.jp ? 1 : 2;
+    const decay = L > 0 ? Math.exp(-DT * R / L) : 0;
+    for (let n = 0; n < N; n++) {
+      const t = n * DT;
+      const vs = VM * Math.sin(W * t);
+      const q = (sg * Math.sin(W * (t - lagT))) > 0;
+      if (S.armed) {
+        if (q && !qPrev) pend.push({ p: pairRise, at: t + delay });
+        if (!q && qPrev) pend.push({ p: pairFall, at: t + delay });
+      }
+      qPrev = q;
+      if (pend.length) {
+        const rest = [];
+        for (const e of pend) {
+          if (t >= e.at) {
+            if (e.p === 1) { pAend = t + PW; mAend = t + MONO; } else { pBend = t + PW; mBend = t + MONO; }
+            if (n >= s0) fires.push({ p: e.p, t: t - s0 * DT });
+          } else rest.push(e);
+        }
+        pend = rest;
+      }
+      const burst = (t % bT) < bT / 2;
+      const gA = t < mAend && burst, gB = t < mBend && burst;
+      if (gA && vs > 0 && cond !== 1) cond = 1;
+      if (gB && vs < 0 && cond !== 2) cond = 2;
+      let vo = cond === 1 ? vs : cond === 2 ? -vs : 0;
+      if (cond === 0) i = 0;
+      else if (L <= 0) i = vo / R;
+      else i = i * decay + (vo / R) * (1 - decay);
+      if (cond !== 0 && i <= 0) { cond = 0; i = 0; vo = 0; }
+      if (n >= s0) {
+        const k = n - s0;
+        A.vs[k] = vs; A.vsec[k] = sg * VSM * Math.sin(W * t); A.q[k] = q ? 1 : 0;
+        A.pA[k] = t < pAend ? 1 : 0; A.pB[k] = t < pBend ? 1 : 0; A.gA[k] = gA ? 1 : 0; A.gB[k] = gB ? 1 : 0;
+        A.vo[k] = vo; A.io[k] = i; A.cond[k] = cond;
+      }
+    }
+    // estadisticas sobre el ultimo ciclo
+    const half = Math.round(T / DT);
+    let sv = 0, si = 0, si2 = 0, cero = 0;
+    for (let k = keep - half; k < keep; k++) { sv += A.vo[k]; si += A.io[k]; si2 += A.io[k] * A.io[k]; if (A.cond[k] === 0) cero++; }
+    const vdc = sv / half, idc = si / half, irms = Math.sqrt(si2 / half);
+    const real = aEff + LAG;
+    SIM = { A, keep, fires, vdc, idc, irms, p: irms * irms * R, modo: cero > 2 ? 'discontinua' : 'continua', aEff, real,
+            vdcR: 0.45 * V * (1 + Math.cos(real * Math.PI / 180)), vdcL: 0.9 * V * Math.cos(real * Math.PI / 180), conduce: sv !== 0 || si !== 0 };
+  }
+
+  // ------------------------------------------------------------------ colores del tema
+  let C = {};
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    for (const k of ['bg', 'panel', 'panel2', 'ink', 'muted', 'line', 'grid', 'accent', 'net', 'sec', 'zc', 'tA', 'tB', 'vo', 'io', 'scope'])
+      C[k] = cs.getPropertyValue('--' + k).trim();
+  }
+
+  // ------------------------------------------------------------------ osciloscopio
+  const cv = $('scope'), ctx = cv.getContext('2d');
+  const LANES = [
+    { key: 'red', t: 'Red en el puente y secundario', s: 'vs ±378 V (ámbar) · vsec 13 V, otra escala (gris)', h: 100 },
+    { key: 'zc', t: 'Detector de cruce → D8', s: 'LM393, 0 / 5 V', h: 54 },
+    { key: 'p', t: 'Salidas → entradas G (activas en bajo)', s: 'azul G1·G6 par A · magenta G3·G4 par B', h: 74 },
+    { key: 'g', t: 'Compuertas: monoestable 2,5 ms × ráfaga 6 kHz', s: 'azul TH1·TH6 · magenta TH3·TH4', h: 74 },
+    { key: 'vo', t: 'Tensión en la carga vo', s: '±378 V · punteado: |vs|', h: 108 },
+    { key: 'io', t: 'Corriente en la carga io', s: '', h: 88 }
+  ];
+  const LEFT = 8, AXIS = 30, HDR = 22;
+  let geo = null;
+
+  function win() {
+    const tot = 2 * T;
+    if (S.vista === 'ciclos' || !SIM) return [0, tot];
+    const f = SIM.fires.find(e => e.p === (S.jp ? 2 : 1)) || SIM.fires[0];
+    const tf = f ? f.t : (SIM.aEff + LAG) / 360 * T;
+    const a = clamp(tf - 0.4e-3, 0, tot - 4e-3);
+    return [a, a + 4e-3];
+  }
+
+  function sizeCanvas(c, cssH) {
+    const w = c.parentElement.clientWidth || 600;
+    const dpr = window.devicePixelRatio || 1;
+    c.style.height = cssH + 'px';
+    c.width = Math.round(w * dpr); c.height = Math.round(cssH * dpr);
+    const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return w;
+  }
+
+  function drawScope() {
+    if (!SIM) return;
+    const H = LANES.reduce((s, l) => s + l.h, 0) + AXIS + 6;
+    const w = sizeCanvas(cv, H);
+    const x0 = LEFT, x1 = w - 8, [ta, tb] = win();
+    const X = t => x0 + (t - ta) / (tb - ta) * (x1 - x0);
+    geo = { x0, x1, ta, tb, lanes: [] };
+    ctx.fillStyle = C.scope; ctx.fillRect(0, 0, w, H);
+    // rejilla vertical
+    const zoom = S.vista === 'zoom';
+    const step = zoom ? 0.5e-3 : T / 4;
+    ctx.lineWidth = 1;
+    let y = 4;
+    const top = y, bottom = H - AXIS;
+    for (let t = Math.ceil(ta / step) * step; t <= tb + 1e-9; t += step) {
+      const x = Math.round(X(t)) + .5;
+      ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+      ctx.fillStyle = C.muted; ctx.font = '11px ' + getComputedStyle(document.body).getPropertyValue('--f-mono');
+      ctx.textAlign = 'center';
+      const lbl = zoom ? fmt(t * 1e3, 1) + ' ms' : Math.round(t / T * 360) + '° · ' + fmt(t * 1e3, 1) + ' ms';
+      if (x > x0 + 20 && x < x1 - 20) ctx.fillText(lbl, x, bottom + 16);
+    }
+    ctx.textAlign = 'left';
+    const A = SIM.A, n = SIM.keep, idx = t => clamp(Math.round(t / DT), 0, n - 1);
+    const k0 = idx(ta), k1 = idx(tb);
+    const cols = Math.max(2, Math.floor(x1 - x0));
+
+    function lane(l) {
+      const g = { y: y, h: l.h };
+      geo.lanes.push({ ...l, y, h: l.h });
+      ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(0, y + l.h + .5); ctx.lineTo(w, y + l.h + .5); ctx.stroke();
+      y += l.h;
+      return g;
+    }
+    // trazo analogico con min/max por columna
+    function analog(arr, g, vmax, color, fill) {
+      const mid = g.y + HDR + (g.h - HDR) / 2, amp = ((g.h - HDR) / 2 - 4) / vmax;
+      ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(x0, mid + .5); ctx.lineTo(x1, mid + .5); ctx.stroke();
+      ctx.beginPath();
+      const pts = [];
+      for (let c = 0; c <= cols; c++) {
+        const a = k0 + Math.floor((k1 - k0) * c / cols), b = Math.max(a + 1, k0 + Math.floor((k1 - k0) * (c + 1) / cols));
+        let mn = Infinity, mx = -Infinity;
+        for (let k = a; k < b && k < n; k++) { if (arr[k] < mn) mn = arr[k]; if (arr[k] > mx) mx = arr[k]; }
+        pts.push([x0 + c, mid - mx * amp, mid - mn * amp]);
+      }
+      if (fill) {
+        ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(pts[0][0], mid);
+        for (const p of pts) ctx.lineTo(p[0], Math.min(p[1], mid) === mid ? p[2] : p[1]);
+        ctx.lineTo(pts[pts.length - 1][0], mid); ctx.closePath(); ctx.fill();
+      }
+      ctx.strokeStyle = color; ctx.lineWidth = 1.8; ctx.beginPath();
+      pts.forEach((p, i) => { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0], p[2]); });
+      ctx.stroke(); ctx.lineWidth = 1;
+      return { mid, amp };
+    }
+    // trazo digital (alto/bajo) con relleno por columna
+    function digital(arr, yTop, hh, color, invert) {
+      ctx.strokeStyle = color; ctx.fillStyle = color + '33'; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      let prev = null;
+      for (let c = 0; c <= cols; c++) {
+        const a = k0 + Math.floor((k1 - k0) * c / cols), b = Math.max(a + 1, k0 + Math.floor((k1 - k0) * (c + 1) / cols));
+        let hi = 0, lo = 0;
+        for (let k = a; k < b && k < n; k++) { const v = invert ? 1 - arr[k] : arr[k]; if (v) hi = 1; else lo = 1; }
+        const x = x0 + c, yH = yTop + 3, yL = yTop + hh - 3;
+        if (hi && lo) { ctx.moveTo(x, yH); ctx.lineTo(x, yL); prev = null; continue; }
+        const yy = hi ? yH : yL;
+        if (prev === null) ctx.moveTo(x, yy); else { ctx.lineTo(x, prev); ctx.lineTo(x, yy); }
+        prev = yy;
+      }
+      ctx.stroke(); ctx.lineWidth = 1;
+    }
+    function label(g, l, color) {
+      ctx.fillStyle = C.scope; ctx.fillRect(0, g.y + 1, w, HDR - 3);
+      ctx.font = '600 12px ' + getComputedStyle(document.body).getPropertyValue('--f-disp');
+      ctx.fillStyle = color || C.ink; ctx.fillText(l.t, x0 + 4, g.y + 15);
+      if (l.s) { const tw = ctx.measureText(l.t).width; ctx.font = '11px ' + getComputedStyle(document.body).getPropertyValue('--f-mono'); ctx.fillStyle = C.muted; ctx.fillText(l.s, x0 + 16 + tw, g.y + 15); }
+    }
+
+    // 1. red
+    let g = lane(LANES[0]);
+    const vsecScaled = A.vsec.map(v => v / VSM * VM * 0.72);
+    analog(vsecScaled, g, VM, C.sec);
+    analog(A.vs, g, VM, C.net);
+    label(g, LANES[0], C.net);
+    // 2. cruce
+    g = lane(LANES[1]); digital(A.q, g.y + HDR, g.h - HDR - 2, C.zc); label(g, LANES[1], C.zc);
+    // 3. salidas P (G en bajo)
+    g = lane(LANES[2]);
+    const hh = (g.h - HDR - 2) / 2;
+    digital(A.pA, g.y + HDR, hh, C.tA, true); digital(A.pB, g.y + HDR + hh, hh, C.tB, true); label(g, LANES[2]);
+    // 4. compuertas
+    g = lane(LANES[3]);
+    digital(A.gA, g.y + HDR, hh, C.tA); digital(A.gB, g.y + HDR + hh, hh, C.tB); label(g, LANES[3]);
+    // 5. vo
+    g = lane(LANES[4]);
+    const absVs = A.vs.map(Math.abs);
+    ctx.setLineDash([3, 4]); analog(absVs, g, VM, C.grid); ctx.setLineDash([]);
+    const r = analog(A.vo, g, VM, C.vo, C.vo + '2E');
+    const yd = r.mid - SIM.vdc * r.amp;
+    ctx.strokeStyle = C.vo; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(x0, yd); ctx.lineTo(x1, yd); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = '600 11px ' + getComputedStyle(document.body).getPropertyValue('--f-mono'); ctx.fillStyle = C.vo; ctx.textAlign = 'right';
+    ctx.fillText('Vdc = ' + fmt(SIM.vdc, 1) + ' V', x1 - 4, clamp(yd - 4, g.y + HDR + 12, g.y + g.h - 4)); ctx.textAlign = 'left';
+    label(g, LANES[4], C.vo);
+    // 6. io
+    g = lane(LANES[5]);
+    let imax = 0; for (let k = 0; k < n; k++) imax = Math.max(imax, Math.abs(A.io[k]));
+    const iscale = Math.max(0.5, Math.ceil(imax * 2 + 0.01) / 2);
+    const midI = g.y + g.h - 6, ampI = (g.h - HDR - 10) / iscale;   // i_o >= 0: solo parte positiva
+    ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(x0, midI + .5); ctx.lineTo(x1, midI + .5); ctx.stroke();
+    ctx.strokeStyle = C.io; ctx.lineWidth = 1.8; ctx.beginPath();
+    for (let c = 0; c <= cols; c++) {
+      const a = k0 + Math.floor((k1 - k0) * c / cols), b = Math.max(a + 1, k0 + Math.floor((k1 - k0) * (c + 1) / cols));
+      let mn = Infinity, mx = -Infinity;
+      for (let k = a; k < b && k < n; k++) { if (A.io[k] < mn) mn = A.io[k]; if (A.io[k] > mx) mx = A.io[k]; }
+      c ? ctx.lineTo(x0 + c, midI - mx * ampI) : ctx.moveTo(x0 + c, midI - mx * ampI); ctx.lineTo(x0 + c, midI - mn * ampI);
+    }
+    ctx.stroke(); ctx.lineWidth = 1;
+    LANES[5].s = '0 a ' + fmt(iscale, 1) + ' A';
+    label(g, LANES[5], C.io);
+    geo.io = { mid: midI, amp: ampI };
+
+    // marcas de cada disparo (de arriba abajo) y rotulos encima
+    ctx.font = '600 11px ' + getComputedStyle(document.body).getPropertyValue('--f-mono');
+    for (const f of SIM.fires) {
+      const x = X(f.t); if (x < x0 || x > x1) continue;
+      ctx.strokeStyle = f.p === 1 ? C.tA : C.tB; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(x + .5, top); ctx.lineTo(x + .5, bottom); ctx.stroke(); ctx.setLineDash([]);
+    }
+    geo.lanes.forEach((l, i) => label(l, LANES[i], [C.net, C.zc, C.ink, C.ink, C.vo, C.io][i]));
+    // cursor
+    if (S.hover !== null && S.hover >= x0 && S.hover <= x1) {
+      ctx.strokeStyle = C.ink; ctx.globalAlpha = .55; ctx.beginPath(); ctx.moveTo(S.hover + .5, top); ctx.lineTo(S.hover + .5, bottom); ctx.stroke(); ctx.globalAlpha = 1;
+      const t = ta + (S.hover - x0) / (x1 - x0) * (tb - ta), k = idx(t);
+      $('cur').textContent = 't = ' + fmt(t * 1e3, 2) + ' ms (' + fmt(t / T * 360 % 360, 1) + '°)  ·  v_s = ' + fmt(A.vs[k], 0) + ' V  ·  v_sec = ' + fmt(A.vsec[k], 1) +
+        ' V  ·  D8 = ' + (A.q[k] ? 'alto' : 'bajo') + '  ·  G par A ' + (A.pA[k] ? 'BAJO' : 'alto') + ', par B ' + (A.pB[k] ? 'BAJO' : 'alto') +
+        '  ·  conduce ' + (A.cond[k] === 1 ? 'TH1+TH6' : A.cond[k] === 2 ? 'TH3+TH4' : 'ninguno') + '  ·  v_o = ' + fmt(A.vo[k], 0) + ' V  ·  i_o = ' + fmt(A.io[k], 2) + ' A';
+    }
+  }
+
+  // ------------------------------------------------------------------ curva Vdc(alfa)
+  const cv2 = $('vdc'), c2 = cv2.getContext('2d');
+  function drawVdc() {
+    if (!SIM) return;
+    const Hh = 300, w = sizeCanvas(cv2, Hh);
+    const L = 52, Rm = 14, Tp = 14, B = 34;
+    const X = a => L + a / 180 * (w - L - Rm), Y = v => Tp + (260 - v) / 520 * (Hh - Tp - B);
+    c2.fillStyle = C.scope; c2.fillRect(0, 0, w, Hh);
+    const mono = getComputedStyle(document.body).getPropertyValue('--f-mono');
+    c2.font = '11px ' + mono; c2.lineWidth = 1;
+    for (let v = -250; v <= 250; v += 50) {
+      const y = Math.round(Y(v)) + .5;
+      c2.strokeStyle = v === 0 ? C.muted : C.grid; c2.beginPath(); c2.moveTo(L, y); c2.lineTo(w - Rm, y); c2.stroke();
+      c2.fillStyle = C.muted; c2.textAlign = 'right'; c2.fillText(v, L - 6, y + 4);
+    }
+    for (let a = 0; a <= 180; a += 30) {
+      const x = Math.round(X(a)) + .5;
+      c2.strokeStyle = C.grid; c2.beginPath(); c2.moveTo(x, Tp); c2.lineTo(x, Hh - B); c2.stroke();
+      c2.fillStyle = C.muted; c2.textAlign = 'center'; c2.fillText(a + '°', x, Hh - B + 16);
+    }
+    c2.save(); c2.translate(11, (Tp + Hh - B) / 2); c2.rotate(-Math.PI / 2); c2.textAlign = 'center'; c2.fillText('Vdc (V)', 0, 0); c2.restore(); c2.textAlign = 'left';
+    c2.textAlign = 'right'; c2.fillText('α real', w - Rm, Hh - 4); c2.textAlign = 'left';
+    const curve = (fn, col, dash) => {
+      c2.strokeStyle = col; c2.lineWidth = 2; c2.setLineDash(dash || []); c2.beginPath();
+      for (let a = 0; a <= 180; a += 1) { const x = X(a), y = Y(fn(a * Math.PI / 180)); a ? c2.lineTo(x, y) : c2.moveTo(x, y); }
+      c2.stroke(); c2.setLineDash([]); c2.lineWidth = 1;
+    };
+    curve(a => 0.45 * V * (1 + Math.cos(a)), C.vo);
+    curve(a => 0.9 * V * Math.cos(a), C.io, [6, 4]);
+    c2.font = '600 11.5px ' + mono;
+    c2.fillStyle = C.vo; c2.fillText('carga R', X(118), Y(0.45 * V * (1 + Math.cos(118 * Math.PI / 180))) - 8);
+    c2.fillStyle = C.io; c2.fillText('L muy grande (continua)', X(98), Y(0.9 * V * Math.cos(98 * Math.PI / 180)) + 18);
+    // Practica 2 (medido)
+    const px = X(18), py = Y(234.5);
+    c2.fillStyle = C.scope; c2.strokeStyle = C.ink; c2.lineWidth = 2;
+    c2.beginPath(); c2.moveTo(px, py - 7); c2.lineTo(px + 7, py); c2.lineTo(px, py + 7); c2.lineTo(px - 7, py); c2.closePath(); c2.fill(); c2.stroke(); c2.lineWidth = 1;
+    c2.fillStyle = C.ink; c2.font = '11px ' + mono; c2.fillText('Práctica 2: 234,5 V', px + 11, py - 9);
+    // punto simulado
+    if (SIM.conduce || S.armed) {
+      const sx = X(clamp(SIM.real, 0, 180)), sy = Y(SIM.vdc);
+      c2.fillStyle = C.accent; c2.beginPath(); c2.arc(sx, sy, 6, 0, 2 * Math.PI); c2.fill();
+      c2.strokeStyle = C.scope; c2.lineWidth = 2; c2.stroke(); c2.lineWidth = 1;
+    }
+  }
+
+  // ------------------------------------------------------------------ lecturas y panel
+  function meas() {
+    const tA = SIM.aEff / 360 * T * 1e3;
+    const items = [
+      ['<span class="gk">α</span> aplicado', fmt(S.alfaAp, 1) + '°', false], ['Retardo t<sub class="gk">α</sub>', fmt(tA, 3) + ' ms', false],
+      ['<span class="gk">α</span> real (con detector)', S.armed ? fmt(SIM.real, 1) + '°' : '—', false],
+      ['V<sub>dc</sub> simulada', fmt(SIM.vdc, 1) + ' V', true], ['V<sub>dc</sub> teórica (R)', fmt(SIM.vdcR, 1) + ' V', false],
+      ['I<sub>dc</sub> · I<sub>rms</sub>', fmt(SIM.idc, 2) + ' · ' + fmt(SIM.irms, 2) + ' A', false], ['Potencia en R', fmt(SIM.p, 0) + ' W', false],
+      ['Conducción', SIM.conduce ? SIM.modo : 'sin conducción', false]
+    ];
+    $('meas').innerHTML = items.map(([a, b, h]) => `<div class="m${h ? ' hot' : ''}"><small>${a}</small><b>${b}</b></div>`).join('');
+    $('alfaV').textContent = fmt(S.alfa, 1) + '°';
+    $('alfaApV').textContent = fmt(S.alfaAp, 1) + '°';
+    $('ledA').classList.toggle('on', S.armed);
+    const estado = S.armed ? 'DISPARANDO' : 'LISTO (SEGURO)';
+    const vdcR = 0.45 * V * (1 + Math.cos(SIM.aEff * Math.PI / 180));
+    $('oled').textContent = 'EP1 DISPARO SCR\n' + 'a ' + fmt(S.alfaAp, 1) + ' d ' + fmt(S.delta, 1) + '\n' + 'f 60,00 Hz  Vdc~' + fmt(vdcR, 0) + ' V\n' + estado;
+  }
+
+  // ------------------------------------------------------------------ ciclo de actualizacion
+  let raf = null, last = null;
+  function refresh() { simulate(); meas(); drawScope(); drawVdc(); }
+  function tick(now) {
+    raf = null;
+    const dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now;
+    let busy = false;
+    if (S.sweep) {
+      S.alfa += S.sweepDir * 35 * dt;
+      if (S.alfa >= 170) { S.alfa = 170; S.sweepDir = -1; }
+      if (S.alfa <= 5) { S.alfa = 5; S.sweepDir = 1; }
+      $('alfa').value = S.alfa; busy = true;
+    }
+    if (S.armed && S.alfaAp > S.alfa) { S.alfaAp = Math.max(S.alfa, S.alfaAp - 60 * dt); busy = true; }
+    else if (S.alfaAp < S.alfa) S.alfaAp = S.alfa;
+    refresh();
+    if (busy) schedule(); else last = null;
+  }
+  function schedule() {
+    if (raf === null) raf = requestAnimationFrame(tick);
+    // respaldo por tiempo: si el panel esta oculto, requestAnimationFrame se congela
+    clearTimeout(schedule.to); schedule.to = setTimeout(() => { if (raf !== null) { cancelAnimationFrame(raf); raf = null; tick(performance.now()); } }, 120);
+  }
+
+  // ------------------------------------------------------------------ controles
+  function segGroup(id, fn) {
+    const box = $(id);
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      fn(b.dataset);
+    });
+  }
+  $('alfa').addEventListener('input', e => { S.alfa = +e.target.value; if (S.alfa > S.alfaAp) S.alfaAp = S.alfa; schedule(); });
+  $('delta').addEventListener('input', e => { S.delta = +e.target.value; $('deltaV').textContent = fmt(S.delta, 1) + '°'; schedule(); });
+  $('rr').addEventListener('input', e => { S.R = +e.target.value; $('rV').textContent = S.R + ' Ω'; schedule(); });
+  $('ll').addEventListener('input', e => {
+    S.LmH = +e.target.value; $('lV').textContent = S.LmH + ' mH';
+    $('carga').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === S.LmH ? 'true' : 'false'));
+    schedule();
+  });
+  segGroup('carga', d => { S.LmH = +d.l; $('ll').value = S.LmH; $('lV').textContent = S.LmH + ' mH'; schedule(); });
+  segGroup('pol', d => { S.inv = +d.v; schedule(); });
+  segGroup('jp', d => { S.jp = +d.v; schedule(); });
+  segGroup('vista', d => { S.vista = d.v; schedule(); });
+  $('arm').addEventListener('click', () => {
+    S.armed = !S.armed; $('arm').setAttribute('aria-checked', S.armed ? 'true' : 'false');
+    if (S.armed) S.alfaAp = 170;            // arranque suave: parte de alfa maximo
+    schedule();
+  });
+  $('sweep').addEventListener('click', () => {
+    S.sweep = !S.sweep; $('sweep').setAttribute('aria-pressed', S.sweep ? 'true' : 'false');
+    $('sweep').textContent = S.sweep ? 'Detener barrido' : 'Barrido automático de α'; schedule();
+  });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); S.hover = e.clientX - r.left; drawScope(); });
+  cv.addEventListener('pointerleave', () => { S.hover = null; $('cur').innerHTML = '&nbsp;'; drawScope(); });
+
+  // tema y tamano
+  const redrawAll = () => { readColors(); drawScope(); drawVdc(); };
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll); } catch (e) {}
+  new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.ResizeObserver) new ResizeObserver(() => { drawScope(); drawVdc(); }).observe(document.querySelector('.scopebox'));
+  else addEventListener('resize', () => { drawScope(); drawVdc(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawScope(); drawVdc(); });
+
+  readColors(); refresh();
+})();
+</script>

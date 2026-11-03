@@ -1,0 +1,41 @@
+CAMtastic DXP	: QuickLoad Process Report
+CAMtastic File	: CAMtastic1.Cam
+Date			: 9/10/2026
+Time			: 1:31:22 AM
+
+Information	: Layer 1	- disparo-b_cu.gbl - start loading.
+Information	: Layer 1	- disparo-b_cu.gbl - end loading.
+Information	: Layer 2	- disparo-b_mask.gbs - start loading.
+Information	: Layer 2	- disparo-b_mask.gbs - end loading.
+Information	: Layer 3	- disparo-b_silkscreen.gbo - start loading.
+Information	: Layer 3	- disparo-b_silkscreen.gbo - end loading.
+Information	: Layer 4	- disparo-edge_cuts.gm1 - start loading.
+Information	: Layer 4	- disparo-edge_cuts.gm1 - end loading.
+Information	: Layer 5	- disparo-f_cu.gtl - start loading.
+Information	: Layer 5	- disparo-f_cu.gtl - end loading.
+Information	: Layer 6	- disparo-f_mask.gts - start loading.
+Information	: Layer 6	- disparo-f_mask.gts - end loading.
+Information	: Layer 7	- disparo-f_silkscreen.gto - start loading.
+Information	: Layer 7	- disparo-f_silkscreen.gto - end loading.
+Information	: Layer 8	- disparo-npth.drl - start loading.
+Information	: Layer 8	- disparo-npth.drl - end loading.
+Information	: Layer 9	- disparo-pth.drl - start loading.
+Warning: Tool #1 has already been defined, substitute with tool # 2.
+Warning: Tool #2 has already been defined, substitute with tool # 3.
+Warning: Tool #3 has already been defined, substitute with tool # 4.
+Warning: Tool #4 has already been defined, substitute with tool # 5.
+Warning: Tool #5 has already been defined, substitute with tool # 6.
+Warning: Tool #6 has already been defined, substitute with tool # 7.
+Warning: Tool #7 has already been defined, substitute with tool # 8.
+Warning: Tool #8 has already been defined, substitute with tool # 9.
+Warning: Tool #9 has already been defined, substitute with tool # 10.
+Warning: Tool #10 has already been defined, substitute with tool # 11.
+Information	: Layer 9	- disparo-pth.drl - end loading.
+
+Statistics  :
+
+Errors      :   0
+
+Warnings    :  10
+
+Information :  18

@@ -1,0 +1,21 @@
+{
+ "agujeros_sin_cobre_en_alguna_capa": [],
+ "puntos_fuera_del_cobre": [],
+ "redes_abiertas": {},
+ "cortos_entre_redes": [],
+ "redes": 72,
+ "agujeros_metalizados_drill": 422,
+ "puntos_ipc356_pasantes": 422,
+ "puntos_ipc356_smd": 0,
+ "resolucion_mm": 0.05,
+ "autoprueba": {
+  "corto_inyectado_entre": [
+   "/AREF",
+   "/EXP_A6"
+  ],
+  "corto_detectado": true,
+  "abierto_inyectado": "franja de 0,5 mm en x = 145 mm, ambas capas",
+  "redes_abiertas_detectadas": 20
+ },
+ "veredicto": "OK (autoprueba superada)"
+}

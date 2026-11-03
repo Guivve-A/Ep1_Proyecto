@@ -1,0 +1,507 @@
+{
+ "resultados": {
+  "Vs_nom": 13.090909090909092,
+  "Vs_min": 11.781818181818183,
+  "Vs_max": 18.0,
+  "Vbus_pk_min": 14.462007062141197,
+  "dV_rizado": 0.8333333333333334,
+  "Vbus_valle_min": 13.628673728807863,
+  "Vbus_max": 24.055844122715715,
+  "Vbus_220": 35.935238046649715,
+  "Vbus_fijado_220": 33.45700953678474,
+  "I_sec_rms": 0.22000000000000003,
+  "I_C_rms": 0.19595917942265428,
+  "P_7805_max": 1.8639177456049048,
+  "P_7805_tip": 0.8814205414308247,
+  "Tj_7805": 95.32577913133242,
+  "V_trip": 5.689050000000001,
+  "V_trip_min": 5.46138770330212,
+  "V_trip_max": 5.939259046260781,
+  "RT": 12700.0,
+  "RB": 10000.0,
+  "IG_SCR_mA": 11.761780919097333,
+  "IB_Q2_mA": 0.40157185176640847,
+  "IKA_mA": 3.3179595550685286,
+  "k_div": 0.0625,
+  "R_nodo": 9375.0,
+  "tau_us": 9.375,
+  "histeresis_mV": 21.216407355021218,
+  "histeresis_sec_V": 0.33946251768033947,
+  "fase_his_deg": 1.1673932960930158,
+  "fase_rc_deg": 0.2025,
+  "Vnodo_max": 1.5909902576697321,
+  "Vnodo_220": 2.9168154723945086,
+  "VICR_70C": 2.75,
+  "VICR_25C": 3.25,
+  "I_A2_mA": 0.24414893617021283,
+  "res_deg": 0.010799999999999999,
+  "ticks_periodo": 33333.333333333336,
+  "pw_deg": 4.32,
+  "ALFA_MIN": 5.0,
+  "ALFA_MAX": 170.0,
+  "IF_LED_mA": 8.250825082508252,
+  "IC_min_mA": 5.0,
+  "CTR_MIN": 1.0,
+  "salida": {
+   "15.0": {
+    "IG_mA": 1.5,
+    "VOL": 1.625
+   },
+   "5.0": {
+    "IG_mA": 0.5,
+    "VOL": 1.155
+   }
+  },
+  "I_falla": 0.7507184294483737,
+  "P_falla": 264.88173534731345,
+  "tabla_puente": [
+   {
+    "alfa": 0,
+    "t_ms": 0.0,
+    "Vdc_R": 240.38445641394736,
+    "Vdc_L": 240.38445641394736
+   },
+   {
+    "alfa": 18,
+    "t_ms": 0.8333333333333334,
+    "Vdc_R": 234.50183005125018,
+    "Vdc_L": 228.61920368855294
+   },
+   {
+    "alfa": 30,
+    "t_ms": 1.3888888888888886,
+    "Vdc_R": 224.28175117166947,
+    "Vdc_L": 208.17904592939158
+   },
+   {
+    "alfa": 45,
+    "t_ms": 2.0833333333333335,
+    "Vdc_R": 205.1809678180458,
+    "Vdc_L": 169.97747922214427
+   },
+   {
+    "alfa": 60,
+    "t_ms": 2.7777777777777772,
+    "Vdc_R": 180.2883423104605,
+    "Vdc_L": 120.19222820697371
+   },
+   {
+    "alfa": 90,
+    "t_ms": 4.166666666666667,
+    "Vdc_R": 120.19222820697368,
+    "Vdc_L": 1.4719302755605854e-14
+   },
+   {
+    "alfa": 120,
+    "t_ms": 5.5555555555555545,
+    "Vdc_R": 60.09611410348687,
+    "Vdc_L": -120.19222820697362
+   },
+   {
+    "alfa": 150,
+    "t_ms": 6.944444444444445,
+    "Vdc_R": 16.102705242277896,
+    "Vdc_L": -208.17904592939158
+   },
+   {
+    "alfa": 170,
+    "t_ms": 7.870370370370369,
+    "Vdc_R": 1.825990016933402,
+    "Vdc_L": -236.73247638008056
+   }
+  ],
+  "burst_deg": 54.0
+ },
+ "verificaciones": [
+  {
+   "d": "7805: entrada minima >= 7,0 V (condicion de la tabla 10 de ST)",
+   "ok": true,
+   "det": "13.63 V"
+  },
+  {
+   "d": "Condensador del bus de 50 V > Vbus maximo (con 20 % de margen)",
+   "ok": true,
+   "det": "24.1 V"
+  },
+  {
+   "d": "TVS de bus no conduce en operacion normal (Vbus_max < VR)",
+   "ok": true,
+   "det": "24.1 < 25.6 V"
+  },
+  {
+   "d": "Con el primario a 220 V el TVS conduce (bus sin fijar > VBR max)",
+   "ok": true,
+   "det": "Vbus(220 V) = 35.9 V > 31.5 V"
+  },
+  {
+   "d": "Con el primario a 220 V el bus fijado queda bajo los 35 V maximos del 7805",
+   "ok": true,
+   "det": "33.5 V < 35 V"
+  },
+  {
+   "d": "PTC: corriente eficaz del secundario < 75 % de IHOLD (20 C)",
+   "ok": true,
+   "det": "220 mA eficaces (la reduccion de IHOLD con la temperatura hay que leerla en el catalogo RXEF)"
+  },
+  {
+   "d": "Condensador del bus: rizado eficaz < rizado admisible",
+   "ok": true,
+   "det": "0.20 A < 1.06 A"
+  },
+  {
+   "d": "7805: Tj < 125 C con disipador de 21 K/W en el peor caso",
+   "ok": true,
+   "det": "Tj = 95 C (P = 1.86 W)"
+  },
+  {
+   "d": "Crowbar no dispara con la VO maxima del 7805 (margen >= 0,2 V)",
+   "ok": true,
+   "det": "dispara entre 5.46 y 5.94 V; VO max 5.25 V"
+  },
+  {
+   "d": "Crowbar actua por debajo de 6,0 V aun sin la caida de D7 (ATmega328P)",
+   "ok": true,
+   "det": "5.94 V <= 6.0 V"
+  },
+  {
+   "d": "Corriente de compuerta del SCR >= IGT max con el umbral minimo",
+   "ok": true,
+   "det": "11.8 mA > 0.2 mA"
+  },
+  {
+   "d": "Q2 satura (IB > IC / hFE min)",
+   "ok": true,
+   "det": "IB 0.40 mA > 0.13 mA"
+  },
+  {
+   "d": "TL431 conduce mas que Imin al disparar",
+   "ok": true,
+   "det": "3.3 mA > 0.6 mA"
+  },
+  {
+   "d": "LM393: entrada dentro del modo comun con 120 V (VCC 4,75 V, 0 a 70 C)",
+   "ok": true,
+   "det": "1.59 V < 2.75 V"
+  },
+  {
+   "d": "Con el primario a 220 V el firmware corta los pulsos (bus fijado por el TVS > 27 V)",
+   "ok": true,
+   "det": "bus >= 28.5 V > 27 V"
+  },
+  {
+   "d": "Entrada A2 con el bus en VC del TVS (41.4 V): corriente inyectada < 1 mA",
+   "ok": true,
+   "det": "0.24 mA"
+  },
+  {
+   "d": "Error de fase del detector < 2 grados",
+   "ok": true,
+   "det": "1.17 + 0.20 grados"
+  },
+  {
+   "d": "Entrada del LM393 > -0,3 V (terminal AC a -0,9 V por el puente)",
+   "ok": true,
+   "det": "-0.056 V"
+  },
+  {
+   "d": "Periodo de 60 Hz cabe en el contador de 16 bits",
+   "ok": true,
+   "det": "33333 ticks"
+  },
+  {
+   "d": "El pulso termina antes del siguiente cruce con alfa maximo",
+   "ok": true,
+   "det": "alfa + pw = 174.3 grados"
+  },
+  {
+   "d": "El PC817 conmuta en mucho menos que el pulso de 200 us",
+   "ok": true,
+   "det": "5 x 18 us < 200 us"
+  },
+  {
+   "d": "Nivel bajo en la entrada G con pull-up de 15 V < VIL (4.0 V)",
+   "ok": true,
+   "det": "VOL = 1.62 V"
+  },
+  {
+   "d": "El optoacoplador satura con pull-up de 15 V (IC min > 2 x IG)",
+   "ok": true,
+   "det": "IC >= 5.0 mA (CTR 100 % tras 5 anos), IG = 1.50 mA"
+  },
+  {
+   "d": "Nivel bajo en la entrada G con pull-up de 5 V < VIL (1.5 V)",
+   "ok": true,
+   "det": "VOL = 1.16 V"
+  },
+  {
+   "d": "El optoacoplador satura con pull-up de 5 V (IC min > 2 x IG)",
+   "ok": true,
+   "det": "IC >= 5.0 mA (CTR 100 % tras 5 anos), IG = 0.50 mA"
+  },
+  {
+   "d": "TVS de salida no conduce con el pull-up de 15 V del Mawdsley's",
+   "ok": true,
+   "det": "15 V < VRWM 18.8 V"
+  },
+  {
+   "d": "Falla (salida a 270 VAC): la resistencia fusible abre (P > 20 W de la curva)",
+   "ok": true,
+   "det": "0.75 A pico, 132 W eficaces"
+  },
+  {
+   "d": "Modelo del puente vs Practica 2 (alfa 18: 234,5 V medidos)",
+   "ok": true,
+   "det": "234.5 V calculados"
+  }
+ ],
+ "hojas_de_datos": [
+  {
+   "pieza": "1N4007RLG (onsemi)",
+   "parametro": "VF max a 1 A, 25 C",
+   "valor": 1.1,
+   "fuente": "1N4001-D, Maximum Ratings/Electrical, vF 0,93 tip, 1,1 max"
+  },
+  {
+   "pieza": "L7805CV (ST)",
+   "parametro": "VI minima con VO especificada",
+   "valor": 7.0,
+   "fuente": "DocID2143 Rev 34, tabla 10 (VI = 7 a 18 V)"
+  },
+  {
+   "pieza": "50PX1000MEFC12.5X25 (Rubycon)",
+   "parametro": "Rizado admisible 105 C, 120 Hz",
+   "valor": 1.06,
+   "fuente": "Serie PX, tabla STANDARD SIZE (50 V, 1000 uF, 12,5x25)"
+  },
+  {
+   "pieza": "1.5KE30A-B (Littelfuse)",
+   "parametro": "VR (stand-off)",
+   "valor": 25.6,
+   "fuente": "Serie 1.5KE (Littelfuse), tabla de caracteristicas, fila 1.5KE30A"
+  },
+  {
+   "pieza": "1.5KE30A-B (Littelfuse)",
+   "parametro": "VBR min a 1 mA",
+   "valor": 28.5,
+   "fuente": "Serie 1.5KE (Littelfuse), tabla de caracteristicas, fila 1.5KE30A"
+  },
+  {
+   "pieza": "1.5KE30A-B (Littelfuse)",
+   "parametro": "VBR max a 1 mA",
+   "valor": 31.5,
+   "fuente": "Serie 1.5KE (Littelfuse), tabla de caracteristicas, fila 1.5KE30A"
+  },
+  {
+   "pieza": "1.5KE30A-B (Littelfuse)",
+   "parametro": "VC max a IPP 36,7 A",
+   "valor": 41.4,
+   "fuente": "Serie 1.5KE (Littelfuse), tabla de caracteristicas, fila 1.5KE30A"
+  },
+  {
+   "pieza": "L7805CV (ST)",
+   "parametro": "VI max absoluta (VO 5 a 18 V)",
+   "valor": 35.0,
+   "fuente": "DocID2143 Rev 34, tabla 1"
+  },
+  {
+   "pieza": "RXEF050 (Littelfuse)",
+   "parametro": "IHOLD a 20 C",
+   "valor": 0.5,
+   "fuente": "SCD25219 rev I, tabla II (ITRIP 1,00 A; 72 V max)"
+  },
+  {
+   "pieza": "L7805CV (ST)",
+   "parametro": "RthJC TO-220",
+   "valor": 5.0,
+   "fuente": "DocID2143 Rev 34, tabla 2"
+  },
+  {
+   "pieza": "L7805CV (ST)",
+   "parametro": "TJ max (L78xxC)",
+   "valor": 125.0,
+   "fuente": "DocID2143 Rev 34, tabla 1 (TOP 0 a 125 C)"
+  },
+  {
+   "pieza": "TL431ACLPR (TI)",
+   "parametro": "Vref min a 25 C",
+   "valor": 2.47,
+   "fuente": "SLVS543O, 7.8 (TL431AC), VKA = Vref, IKA = 10 mA"
+  },
+  {
+   "pieza": "TL431ACLPR (TI)",
+   "parametro": "Vref max a 25 C",
+   "valor": 2.52,
+   "fuente": "SLVS543O, 7.8"
+  },
+  {
+   "pieza": "TL431ACLPR (TI)",
+   "parametro": "VI(dev) max en 0 a 70 C",
+   "valor": 0.025,
+   "fuente": "SLVS543O, 7.8 (dispositivos que no son SOT-23)"
+  },
+  {
+   "pieza": "TL431ACLPR (TI)",
+   "parametro": "Iref max + II(dev) max",
+   "valor": 5.199999999999999e-06,
+   "fuente": "SLVS543O, 7.8 (4 uA + 1,2 uA)"
+  },
+  {
+   "pieza": "TL431ACLPR (TI)",
+   "parametro": "Imin max (regulacion)",
+   "valor": 0.0006,
+   "fuente": "SLVS543O, 7.8"
+  },
+  {
+   "pieza": "L7805CV (ST)",
+   "parametro": "VO max (5 mA a 1 A, VI 7 a 18 V, TJ 0 a 125 C)",
+   "valor": 5.25,
+   "fuente": "DocID2143 Rev 34, tabla 10"
+  },
+  {
+   "pieza": "ATmega328P (Microchip)",
+   "parametro": "Maximum operating voltage (maximo absoluto)",
+   "valor": 6.0,
+   "fuente": "Datasheet 7810, 28.1 Absolute Maximum Ratings"
+  },
+  {
+   "pieza": "MCR100-8 (XCH)",
+   "parametro": "IGT max (VD 12 V, RL 33 ohm)",
+   "valor": 0.0002,
+   "fuente": "Hoja XCH MCR100-8, caracteristicas electricas"
+  },
+  {
+   "pieza": "MCR100-8 (XCH)",
+   "parametro": "VGT max",
+   "valor": 1.0,
+   "fuente": "Hoja XCH MCR100-8, caracteristicas electricas"
+  },
+  {
+   "pieza": "2N3906BU (onsemi)",
+   "parametro": "hFE min a IC 10 mA, VCE 1 V",
+   "valor": 100,
+   "fuente": "2N3906-D, ON characteristics"
+  },
+  {
+   "pieza": "LM393P (TI)",
+   "parametro": "VICR max, rango completo (0 a 70 C)",
+   "valor": 2.75,
+   "fuente": "Hoja LM393, VICR: 0 a VCC - 2 V"
+  },
+  {
+   "pieza": "LM393P (TI)",
+   "parametro": "Entrada minima (maximo absoluto)",
+   "valor": -0.3,
+   "fuente": "Hoja LM393, Absolute Maximum Ratings, VI -0,3 a 36 V"
+  },
+  {
+   "pieza": "ATmega328P (Microchip)",
+   "parametro": "Corriente de inyeccion max a VCC = 5 V",
+   "valor": 0.001,
+   "fuente": "Datasheet 7810, 28.1 Absolute Maximum Ratings"
+  },
+  {
+   "pieza": "PC817X3NSZ9F (Sharp)",
+   "parametro": "tr, tf max (VCE 2 V, IC 2 mA, RL 100 ohm)",
+   "valor": 1.8e-05,
+   "fuente": "Especificacion PC817 (2013), 3.2"
+  },
+  {
+   "pieza": "ULN2003AN (TI)",
+   "parametro": "VCE(sat) max a IC 100 mA",
+   "valor": 1.1,
+   "fuente": "Hoja ULN2003A, caracteristicas electricas"
+  },
+  {
+   "pieza": "PC817X3NSZ9F (Sharp)",
+   "parametro": "VF max a IF 20 mA",
+   "valor": 1.4,
+   "fuente": "Especificacion PC817 (2013), 3.2"
+  },
+  {
+   "pieza": "PC817X3NSZ9F (Sharp)",
+   "parametro": "IC min rango C (IF 5 mA, VCE 5 V)",
+   "valor": 0.01,
+   "fuente": "Especificacion PC817 (2013), 6.3: X3 = rango C, 10 a 20 mA"
+  },
+  {
+   "pieza": "PC817X3NSZ9F (Sharp)",
+   "parametro": "Perdida de emision del LED a 5 anos",
+   "valor": 0.5,
+   "fuente": "Especificacion PC817, Attachment-1, 2.1 (50 %/5 anos)"
+  },
+  {
+   "pieza": "PC817X3NSZ9F (Sharp)",
+   "parametro": "VCE(sat) max (IF 20 mA, IC 1 mA)",
+   "valor": 0.2,
+   "fuente": "Especificacion PC817 (2013), 3.2"
+  },
+  {
+   "pieza": "1N4148 (onsemi)",
+   "parametro": "VF max a 5 mA",
+   "valor": 0.72,
+   "fuente": "1N914-D, Forward Voltage (IF = 5 mA)"
+  },
+  {
+   "pieza": "P6KE22CA (Brightking)",
+   "parametro": "VRWM",
+   "valor": 18.8,
+   "fuente": "Hoja P6KE, fila P6KE22CA (VBR 20,9 a 23,1 V)"
+  },
+  {
+   "pieza": "CD4011B (TI), entrada G del Mawdsley's",
+   "parametro": "VIL max a VDD 15 V",
+   "valor": 4.0,
+   "fuente": "SCHS021D, Static Electrical Characteristics"
+  },
+  {
+   "pieza": "CD4011B (TI), entrada G del Mawdsley's",
+   "parametro": "VIL max a VDD 5 V",
+   "valor": 1.5,
+   "fuente": "SCHS021D, Static Electrical Characteristics"
+  },
+  {
+   "pieza": "NFR25H (Vishay)",
+   "parametro": "Funde en <= 3 s con 20 W (1 ohm a 15 k)",
+   "valor": 20.0,
+   "fuente": "Doc. 28737, Fusing Characteristics (lectura de la curva)"
+  },
+  {
+   "pieza": "PC817X3NSZ9F (Sharp)",
+   "parametro": "Tension de aislamiento",
+   "valor": "5 kVrms",
+   "fuente": "Especificacion PC817 (2013), 3.1 (CA 1 min)"
+  }
+ ],
+ "supuestos": [
+  {
+   "parametro": "Sobretension en vacio del transformador de 12 VA",
+   "valor": 1.25,
+   "motivo": "Tipica de transformadores pequenos; medir el secundario en vacio"
+  },
+  {
+   "parametro": "Consumo maximo del riel de 5 V",
+   "valor": 0.1,
+   "motivo": "Nano 25 mA, OLED 20 mA, LED 15 mA, optos 40 mA y LM393; medir en banco"
+  },
+  {
+   "parametro": "Corriente de falla del secundario con el primario a 220 V",
+   "valor": 2.0,
+   "motivo": "Cota alta para un transformador de 12 VA; depende de su impedancia interna (medir)"
+  },
+  {
+   "parametro": "RthCS con pasta termica",
+   "valor": 1.0,
+   "motivo": "Valor usual de TO-220 con pasta; no esta en la hoja"
+  },
+  {
+   "parametro": "RthSA del disipador",
+   "valor": 21.0,
+   "motivo": "Especificacion de compra del disipador (<= 21 K/W)"
+  },
+  {
+   "parametro": "Temperatura dentro de la caja",
+   "valor": 45.0,
+   "motivo": "Caja cerrada; medir"
+  }
+ ]
+}

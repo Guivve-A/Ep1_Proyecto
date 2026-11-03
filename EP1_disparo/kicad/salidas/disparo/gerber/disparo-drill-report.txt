@@ -1,0 +1,33 @@
+Drill report for disparo.kicad_pcb
+Created on 2026-10-31T19:00:07
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  B.Cu                      back
+
+
+Drill file 'disparo-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.400mm  0.0157"  (154 holes))
+    T2  0.710mm  0.0280"  (2 holes))
+    T3  0.750mm  0.0295"  (9 holes))
+    T4  0.800mm  0.0315"  (159 holes))
+    T5  0.900mm  0.0354"  (8 holes))
+    T6  1.000mm  0.0394"  (43 holes))
+    T7  1.100mm  0.0433"  (12 holes))
+    T8  1.190mm  0.0469"  (13 holes))
+    T9  1.200mm  0.0472"  (13 holes))
+    T10  1.300mm  0.0512"  (2 holes))
+    T11  1.600mm  0.0630"  (7 holes))
+
+    Total plated holes count 422
+
+
+Drill file 'disparo-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  3.200mm  0.1260"  (4 holes))
+
+    Total unplated holes count 4

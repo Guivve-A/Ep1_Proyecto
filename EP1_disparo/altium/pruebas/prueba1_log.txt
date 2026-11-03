@@ -1,0 +1,26 @@
+inicio
+board: C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\pruebas\prueba1.PcbDoc origen=0,0
+contorno inicial: 25,4 25,4 177,8 127
+red creada: N1
+componente antes de rotar: x=50 y=50 rot=0
+  pad 1 x=50 y=50 rot=0
+  pad 2 x=60 y=50 rot=0
+componente despues de Rotation:=90: x=50 y=50 rot=90
+  pad 1 x=50 y=50 rot=90
+  pad 2 x=50 y=60 rot=90
+via: d=0,8 agujero=0,4 red=N1
+poligono: puntos=4 area=62000127968256
+recorte: kind=1 area region=4354424062160 area poligono=62000127968256
+recorte de placa: kind=3 capa=74
+contorno nuevo: 25,4 25,4 177,8 127 puntos=8
+  seg 0 kind=0 v=22,20
+  seg 1 kind=1 v=118,20
+  seg 2 kind=0 v=120,22
+  seg 3 kind=1 v=120,78
+  seg 4 kind=0 v=118,80
+  seg 5 kind=1 v=22,80
+  seg 6 kind=0 v=20,78
+  seg 7 kind=1 v=20,22
+texto bbox: 29,85 69,85 43,14581 71,14967 x1..x2=29,85..43,14581
+guardado: -1
+fin

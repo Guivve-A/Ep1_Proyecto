@@ -1,0 +1,24 @@
+{
+ "puntos_kicad": 426,
+ "puntos_altium": 386,
+ "redes_kicad": 73,
+ "redes_altium": 75,
+ "puntos_sin_par_kicad": 40,
+ "puntos_sin_par_altium": 0,
+ "abiertos": {
+  "/ZC_N": [
+   "$Net48",
+   "$Net5"
+  ],
+  "/+5V_MCU": [
+   "$Net24",
+   "$Net52"
+  ],
+  "/ZC_P": [
+   "$Net16",
+   "$Net45"
+  ]
+ },
+ "cortos": {},
+ "veredicto": "FALLA"
+}

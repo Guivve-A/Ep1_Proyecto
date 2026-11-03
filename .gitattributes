@@ -1,0 +1,3 @@
+# Sin conversion de fin de linea: los archivos de KiCad, Altium (.RUL con 0xB6 y CRLF, .PrjPcb, .PrjScr),
+# Gerber y Excellon se guardan byte por byte, tal como los generan las herramientas.
+* -text

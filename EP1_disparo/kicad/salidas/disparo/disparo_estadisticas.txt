@@ -1,0 +1,65 @@
+Informe de estadísticas de la placa
+=============================
+- Fecha: 31/10/2026 19:00:23
+- Proyecto: disparo
+- Nombre de placa: disparo
+
+Placa
+-----
+- Ancho: 140,0000 mm
+- Alto: 100,0000 mm
+- Área: 13996,55 mm²
+- Área de cobre frontal: 7745,956 mm²
+- Área de cobre posterior: 12024,374 mm²
+- Margen mínimo de pista: 0,3480 mm
+- Ancho mínimo de pista: 0,3000 mm
+- Diámetro mínimo de taladro: 0,4000 mm
+- Grosor del apilado de la placa: 1,6000 mm
+
+- Área de huellas frontal: 5209,652 mm²
+- Área de huellas posterior: 1023,049 mm²
+- Densidad de componentes frontal: 37,22 %
+- Densidad de componentes posterior: 7,31 %
+Pads
+----
+- Agujero pasante: 268
+- SMD: 0
+- Conector: 0
+- NPTH: 4
+- Castellado: 0
+- Press-fit: 0
+
+Vías
+----
+- Vías pasantes: 154
+- Vías ciegas: 0
+- Vías enterradas: 0
+- Microvías: 0
+
+Componentes
+----------
+
+|                  | Lado frontal | Lado trasero | Total |
+|------------------|--------------|--------------|-------|
+|THT:              |           95 |            0 |    95 |
+|SMD:              |            0 |            0 |     0 |
+|No especificado:  |           13 |            0 |    13 |
+|Total:            |          108 |            0 |   108 |
+
+Agujeros de taladros
+-----------
+
+| Cantidad |   Forma |  Tamaño X |  Tamaño Y | Revestido | Vía/Pad | Capa inicial | Capa final |
+|----------|---------|-----------|-----------|-----------|---------|--------------|------------|
+|      159 | Redondo | 0,8000 mm | 0,8000 mm |       PTH |     Pad |         F.Cu |       B.Cu |
+|      154 | Redondo | 0,4000 mm | 0,4000 mm |       PTH |     Vía |         F.Cu |       B.Cu |
+|       43 | Redondo | 1,0000 mm | 1,0000 mm |       PTH |     Pad |         F.Cu |       B.Cu |
+|       13 | Redondo | 1,1900 mm | 1,1900 mm |       PTH |     Pad |         F.Cu |       B.Cu |
+|       13 | Redondo | 1,2000 mm | 1,2000 mm |       PTH |     Pad |         F.Cu |       B.Cu |
+|       12 | Redondo | 1,1000 mm | 1,1000 mm |       PTH |     Pad |         F.Cu |       B.Cu |
+|        9 | Redondo | 0,7500 mm | 0,7500 mm |       PTH |     Pad |         F.Cu |       B.Cu |
+|        8 | Redondo | 0,9000 mm | 0,9000 mm |       PTH |     Pad |         F.Cu |       B.Cu |
+|        7 | Redondo | 1,6000 mm | 1,6000 mm |       PTH |     Pad |         F.Cu |       B.Cu |
+|        4 | Redondo | 3,2000 mm | 3,2000 mm |      NPTH |     Pad |         F.Cu |       B.Cu |
+|        2 | Redondo | 1,3000 mm | 1,3000 mm |       PTH |     Pad |         F.Cu |       B.Cu |
+|        2 | Redondo | 0,7100 mm | 0,7100 mm |       PTH |     Pad |         F.Cu |       B.Cu |

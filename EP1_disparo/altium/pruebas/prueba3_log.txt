@@ -1,0 +1,43 @@
+inicio
+placa: C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\pruebas\prueba3.PcbDoc
+regla kind=62 nombre=UnpouredPolygon prioridad=1 | Modified Polygon (Allow modified: No), (Allow shelved: No) | All | All
+regla kind=56 nombre=NetAntennae prioridad=1 | Net Antennae (Tolerance=0mil) (All) | All | All
+regla kind=59 nombre=SilkToBoardRegionClearance prioridad=1 | Silk primitive without silk layer | All | All
+regla kind=55 nombre=SilkToSilkClearance prioridad=1 | Silk to Silk (Clearance=10mil) (All),(All) | All | All
+regla kind=54 nombre=SilkToSolderMaskClearance prioridad=1 | Silk To Solder Mask (Clearance=10mil) (IsPad),(All) | IsPad | All
+regla kind=53 nombre=MinimumSolderMaskSliver prioridad=1 | Minimum Solder Mask Sliver (Gap=10mil) (All),(All) | All | All
+regla kind=52 nombre=HoleToHoleClearance prioridad=1 | Hole To Hole Clearance (Gap=10mil) (All),(All) | All | All
+regla kind=51 nombre=DiffPairsRouting prioridad=1 | Differential Pairs Uncoupled Length using the Gap Constraints (Min=10mil) (Max=10mil) (Prefered=10mil)  and Width Constraints (Min=15mil) (Max=15mil) (Prefered=15mil) (All) | All | All
+regla kind=49 nombre=Fanout_BGA prioridad=1 | Fanout Control Rule ( (IsBGA) ) | IsBGA | All
+regla kind=49 nombre=Fanout_LCC prioridad=2 | Fanout Control Rule ( (IsLCC) ) | IsLCC | All
+regla kind=49 nombre=Fanout_SOIC prioridad=3 | Fanout Control Rule ( (IsSOIC) ) | IsSOIC | All
+regla kind=49 nombre=Fanout_Small prioridad=4 | Fanout Control Rule ( ((CompPinCount < 5)) ) | (CompPinCount < 5) | All
+regla kind=49 nombre=Fanout_Default prioridad=5 | Fanout Control Rule ( (All) ) | All | All
+regla kind=42 nombre=HoleSize prioridad=1 | Hole Size Constraint (Min=1mil) (Max=100mil) (All) | All | All
+regla kind=48 nombre=LayerPairs prioridad=1 | Pads and Vias to follow the Drill pairs settings | All | All
+regla kind=50 nombre=Height prioridad=1 | Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All) | All | All
+regla kind=24 nombre=ComponentClearance prioridad=1 | Component Clearance Constraint ( Horizontal Gap = 10mil, Vertical Gap = 10mil ) (All),(All)  | All | All
+regla kind=57 nombre=AssemblyTestpoint prioridad=1 | Assembly Testpoint Style (Under Component=Yes) (All) | All | All
+regla kind=58 nombre=AssemblyTestPointUsage prioridad=1 | Assembly Testpoint Usage (Valid =One Required, Allow multiple per net=No) (All) | All | All
+regla kind=43 nombre=FabricationTestpoint prioridad=1 | Fabrication Testpoint Style (Under Component=Yes) (All) | All | All
+regla kind=44 nombre=FabricationTestPointUsage prioridad=1 | Fabrication Testpoint Usage (Valid =One Required, Allow multiple per net=No) (All) | All | All
+regla kind=7 nombre=RoutingTopology prioridad=1 | Routing Topology Rule(Topology=Shortest) (All) | All | All
+regla kind=13 nombre=SolderMaskExpansion prioridad=1 | Solder Mask Expansion (Expansion =0mil) (All) | All | All
+regla kind=14 nombre=PasteMaskExpansion prioridad=1 | Paste Mask Expansion (Expansion =0mil) (All) | All | All
+regla kind=11 nombre=RoutingVias prioridad=1 | Routing Via (MinHoleWidth=28mil) (MaxHoleWidth=28mil) (PreferredHoleWidth=28mil) (MinWidth=50mil) (MaxWidth=50mil) (PreferedWidth=50mil) (All) | All | All
+regla kind=10 nombre=RoutingCorners prioridad=1 | Routing Corners (Style=45-Degree) (Min Setback=100mil) (Max Setback=100mil) (All) | All | All
+regla kind=9 nombre=RoutingLayers prioridad=1 | Routing Layers(All) | All | All
+regla kind=8 nombre=RoutingPriority prioridad=1 | TRoutingPriorityRule(Priority=0) (All) | All | All
+regla kind=2 nombre=Width prioridad=1 | Width Constraint (Min=10mil) (Max=10mil) (Preferred=10mil) (All) | All | All
+regla kind=20 nombre=PolygonConnect prioridad=1 | Polygon Connect Rule(Relief Connect )(Conductor Width=10mil) (Relief Angle=90 Angle) (Entries=4) (Air Gap Width=10mil) (All),(All) | All | All
+regla kind=12 nombre=PlaneClearance prioridad=1 | Power Plane Clearance (Clearance =20mil) (All) | All | All
+regla kind=6 nombre=PlaneConnect prioridad=1 | Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All) | All | All
+regla kind=0 nombre=Clearance prioridad=1 | Clearance Constraint (Gap=10mil) (All),(All) | All | All
+regla kind=16 nombre=UnRoutedNet prioridad=1 | Un-Routed Net Constraint ( (All) ) | All | All
+regla kind=15 nombre=ShortCircuit prioridad=1 | Short-Circuit Constraint (Allowed=No) (All),(All) | All | All
+clase creada: POWER miembros GND=-1
+pads en la placa=2
+  region vertida: area mm2=365514,35494029 huecos=5
+poligono: regiones=1 Poured=-1
+texto centrado bbox: 29,85 69,85 37,81419 71,14967 loc=30,70
+fin

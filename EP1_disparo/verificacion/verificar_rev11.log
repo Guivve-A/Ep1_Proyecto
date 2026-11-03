@@ -1,0 +1,52 @@
+== DRC 18:58:45
+violations: 0 {}
+unconnected_items: 0 {}
+schematic_parity: 0 {}
+drc_json nuevo: 2026-10-31_18:59:55
+== aislamiento 18:59:56
+{'F.Cu': 7.868, 'B.Cu': 9.0} {'U5': 6.02, 'U6': 6.02, 'U8': 6.02, 'U7': 6.02} {'H2': 3.36, 'H1': 3.39, 'H3': 3.42, 'H4': 3.37} cumple True
+== fabricar 19:00:03
+== gerber contra netlist 19:30:05
+ },
+ "veredicto": "OK (autoprueba superada)"
+}
+== antenas 19:33:57
+  extremos: {'pad/via': 1027, 'pista': 511, 'relleno': 0, 'fuera': 0}
+  extremos: {'pad/via': 210, 'pista': 186, 'relleno': 0, 'fuera': 0}
+total: 0 | sin contacto (cuerda 0): 0 | cuerda minima: nan mm
+== comparaciones 19:34:12
+rev1.0_vs_rev1.1
+   disparo-B_Cu.gbl {'mismo_origen': True, 'pixeles_viejo': 4753682, 'agregados': 70, 'quitados': 19}
+   disparo-B_Mask.gbs igual
+   disparo-B_Silkscreen.gbo igual
+   disparo-Edge_Cuts.gm1 igual
+   disparo-F_Cu.gtl {'mismo_origen': True, 'pixeles_viejo': 2963073, 'agregados': 46, 'quitados': 27}
+   disparo-F_Mask.gts igual
+   disparo-F_Silkscreen.gto {'mismo_origen': True, 'pixeles_viejo': 517788, 'agregados': 10945, 'quitados': 108}
+   disparo-NPTH.drl agujeros 4 -> 4 cambios 0
+   disparo-PTH.drl agujeros 422 -> 422 cambios 10
+   disparo-job.gbrjob None
+rev1.1_antes_vs_despues_centrado
+   disparo-B_Cu.gbl {'mismo_origen': True, 'pixeles_viejo': 4753683, 'agregados': 69, 'quitados': 19}
+   disparo-B_Mask.gbs igual
+   disparo-B_Silkscreen.gbo igual
+   disparo-Edge_Cuts.gm1 igual
+   disparo-F_Cu.gtl {'mismo_origen': True, 'pixeles_viejo': 2963073, 'agregados': 46, 'quitados': 27}
+   disparo-F_Mask.gts igual
+   disparo-F_Silkscreen.gto igual
+   disparo-NPTH.drl agujeros 4 -> 4 cambios 0
+   disparo-PTH.drl agujeros 422 -> 422 cambios 0
+   disparo-job.gbrjob None
+== calculos 19:48:22
+Vs_nom 13.09 V | Vs_max 18.00 V | Vbus_max 24.1 V | P7805 1.86 W | crowbar 5.46-5.94 V | histeresis 0.34 V sec | fase 1.37 grados
+28 verificaciones, 0 fallas; 36 parametros de hoja de datos; 6 supuestos
+== compras 19:48:23
+ok 44 filas LCSC, 5 locales
+ok C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\compras\Lista_de_compras_EP1.xlsx
+== renders 19:48:38
+disparo ['disparo_3D.step', 'disparo_BOM.csv', 'disparo_BOM_accesorios.csv', 'disparo_capa_inferior.pdf', 'disparo_capa_superior.pdf', 'disparo_ensamble_superior.pdf', 'disparo_esquematico.pdf', 'disparo_estadisticas.txt', 'disparo_fabricacion_gerber_drill.zip', 'disparo_netlist_IPC-D-356.ipc', 'disparo_posiciones_CPL.csv', 'disparo_render_bottom.png', 'disparo_render_iso.png', 'disparo_render_top.png', 'gerber']
+AVISO quedo un bloqueo de KiCad (kicad-cli cortado): borrarlo
+== memoria 20:02:55
+errores LaTeX: []
+componentes en BOM: 95 | ERC 0 | DRC 0 | sin conectar 0
+== fin 20:03:17

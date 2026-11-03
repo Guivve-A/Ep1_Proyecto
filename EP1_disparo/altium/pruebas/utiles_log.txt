@@ -1,0 +1,4 @@
+inicio cerrar
+cerrado C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc
+no estaba abierto C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbLib
+fin

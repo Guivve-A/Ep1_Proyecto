@@ -1,0 +1,55 @@
+﻿Red,Conexiones (pieza:pin)
++5V,C3:+ | C4 | C9 | D11:K | D9:K | [J4] | R1 | R17 | U1:3 (OUT) | U2:8 (VCC) | (+5V_MCU: D7 puenteado)
++5V_MCU,[J3] | R16 | R21 | R22 | RV1:extremo | ATmega VCC
++5V_PULSOS,C13:+ | C14 | [J4] | R23 | R24 | R26 | R27 | R28 | R29 | U4:9 (COM)
+AC1 = AC1F (F1 puenteado),[J1]
+AC1F,D1:A | D3:K | R11
+AC2,D2:A | D4:K | [J1] | R13
+AREF,C10 | ATmega:21 (AREF; Nano AREF)
+ARM_S,R24 | R25 | ATmega:13 (PD7; Nano D7)
+CMD1,ATmega:5 (PD3; Nano D3) | U4:1 (1B)
+CMD2,ATmega:6 (PD4; Nano D4) | U4:2 (2B)
+CMD3,ATmega:11 (PD5; Nano D5) | U4:3 (3B)
+CMD4,ATmega:12 (PD6; Nano D6) | U4:4 (4B)
+COM_AIS,C15 | C16 | C17 | C18 | D16:K | D17:K | D18:K | D19:K | [J2] | U5:3 (E) | U6:3 (E) | U7:3 (E) | U8:3 (E)
+DELTA,C12 | RV1:cursor | ATmega:24 (PC1/ADC1; Nano A1)
+EXP_A3,ATmega:26 (PC3/ADC3; Nano A3)
+JP_POL,[J6] | ATmega:17 (PB3; Nano D11)
+JP_TEST,[J7] | ATmega:18 (PB4; Nano D12)
+LED_FALLA,R19 | ATmega:16 (PB2; Nano D10)
+LED_SYNC,R18 | ATmega:15 (PB1; Nano D9)
+LK1,U4:16 (1C) | U5:2 (K)
+LK2,U4:15 (2C) | U6:2 (K)
+LK3,U4:14 (3C) | U7:2 (K)
+LK4,U4:13 (4C) | U8:2 (K)
+P1,[J2] | R30
+P2,[J2] | R31
+P3,[J2] | R32
+P4,[J2] | R33
+POT_F,C11 | R20 | ATmega:23 (PC0/ADC0; Nano A0)
+SCL,R21 | ATmega:28 (PC5/SCL; Nano A5/SCL)
+SDA,R22 | ATmega:27 (PC4/SDA; Nano A4/SDA)
+VBUS,C1:+ | C2 | D1:K | D2:K | R2 | U1:1 (IN)
+VBUS_S,C5 | R2 | R3 | ATmega:25 (PC2/ADC2; Nano A2)
+ZC_N,C8 | D10:K | D11:A | R13 | R14 | U2:2 (IN1-)
+ZC_OUT,R15 | R16 | U2:1 (OUT1) | ATmega:14 (PB0/ICP1; Nano D8) | ATmega:4 (PD2; Nano D2)
+ZC_P,C7 | D8:K | D9:A | R11 | R12 | R15 | U2:3 (IN1+)
+GND,C1:- | C10 | C11 | C12 | C13:- | C14 | C2 | C3:- | C4 | C5 | C7 | C8 | C9 | D10:A | D3:A | D4:A | D8:A | [J3] | [J6] | [J7] | LED1:K | LED2:K | LED3:K | LED4:K | R12 | R14 | R25 | R3 | RV1:extremo | U1:2 (GND) | U2:4 (GND) | U2:6 (IN2-) | ATmega GND | ATmega GND | U4:5 (5B) | U4:6 (6B) | U4:7 (7B) | U4:8 (GND)
+Net-(D12-A),C15 | D12:A | D16:A | R30
+Net-(D12-K),D12:K | U5:4 (C)
+Net-(D13-A),C16 | D13:A | D17:A | R31
+Net-(D13-K),D13:K | U6:4 (C)
+Net-(D14-A),C17 | D14:A | D18:A | R32
+Net-(D14-K),D14:K | U7:4 (C)
+Net-(D15-A),C18 | D15:A | D19:A | R33
+Net-(D15-K),D15:K | U8:4 (C)
+Net-(J3-Pin_2),[J3] | R20
+Net-(LED1-A),LED1:A | R1
+Net-(LED2-A),LED2:A | R23
+Net-(LED3-A),LED3:A | R18
+Net-(LED4-A),LED4:A | R19
+Net-(R26-Pad2),R26 | U5:1 (A)
+Net-(R27-Pad2),R27 | U6:1 (A)
+Net-(R28-Pad2),R28 | U7:1 (A)
+Net-(R29-Pad2),R29 | U8:1 (A)
+Net-(U2B-+),R17 | U2:5 (IN2+)

@@ -1,0 +1,18 @@
+﻿Cantidad,Articulo,Especificacion,Uso
+1,Transformador 220 V / 24 V 500 mA,"Chasis, con primario a 120 V entrega ~13 VAC",Reductor (enunciado)
+1,Entrada IEC C14 con portafusible,Con fusible T200 mA 250 V 5x20,Red 120 V en la caja
+1,Interruptor bipolar 250 V 3 A,Balancin o palanca,Encendido general
+1,Cable de poder con tierra,3 x 18 AWG,Red
+1,Potenciometro 10 k lineal,"Panel, eje 6 mm, con perilla",Angulo alfa (J3)
+1,Interruptor de palanca con capuchon,"1 polo, 2 A",ARMADO (J4)
+1,"Pantalla OLED 0,96 in I2C SSD1306","128 x 64, 4 pines GND VCC SCL SDA",Opcional (J5)
+4,Borne banana 4 mm rojo,Panel,Salidas P1-P4
+1,Borne banana 4 mm negro,Panel,COMMON
+5,Cable banana-banana 4 mm,50 cm,Hacia las entradas G y COMMON del Mawdsley's
+1,Disipador TO-220 <= 21 K/W,Con tornillo M3 y pasta termica,U1 7805
+4,Separador M3 x 10 mm + tornillos + arandelas,De NYLON (no metalicos): H2 y H4 estan del lado aislado,Montaje de la placa
+2,"Tira hembra 1 x 15, 2,54 mm",Para el Arduino Nano,U3
+1,Zocalo DIP-16,"7,62 mm",U4 ULN2003A
+1,Zocalo DIP-8,"7,62 mm",U2 LM393
+4,"Carcasa KK 2,54 mm (2, 3 y 4 pines) + terminales",Lado cable,"J3, J4, J5, J8"
+2,"Jumper 2,54 mm",Para JP_POL y JP_TEST,"J6, J7"

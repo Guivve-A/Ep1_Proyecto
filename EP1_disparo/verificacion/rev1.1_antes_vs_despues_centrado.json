@@ -1,0 +1,55 @@
+{
+ "solo_en_viejo": [],
+ "solo_en_nuevo": [],
+ "resolucion_mm": 0.05,
+ "archivos": {
+  "disparo-B_Cu.gbl": {
+   "igual_sin_cabecera": false,
+   "render": {
+    "mismo_origen": true,
+    "pixeles_viejo": 4753683,
+    "agregados": 69,
+    "quitados": 19
+   }
+  },
+  "disparo-B_Mask.gbs": {
+   "igual_sin_cabecera": true
+  },
+  "disparo-B_Silkscreen.gbo": {
+   "igual_sin_cabecera": true
+  },
+  "disparo-Edge_Cuts.gm1": {
+   "igual_sin_cabecera": true
+  },
+  "disparo-F_Cu.gtl": {
+   "igual_sin_cabecera": false,
+   "render": {
+    "mismo_origen": true,
+    "pixeles_viejo": 2963073,
+    "agregados": 46,
+    "quitados": 27
+   }
+  },
+  "disparo-F_Mask.gts": {
+   "igual_sin_cabecera": true
+  },
+  "disparo-F_Silkscreen.gto": {
+   "igual_sin_cabecera": true
+  },
+  "disparo-NPTH.drl": {
+   "agujeros_viejo": 4,
+   "agujeros_nuevo": 4,
+   "ruteos_iguales": true,
+   "cambios": []
+  },
+  "disparo-PTH.drl": {
+   "agujeros_viejo": 422,
+   "agujeros_nuevo": 422,
+   "ruteos_iguales": true,
+   "cambios": []
+  },
+  "disparo-job.gbrjob": {
+   "igual_sin_cabecera": false
+  }
+ }
+}

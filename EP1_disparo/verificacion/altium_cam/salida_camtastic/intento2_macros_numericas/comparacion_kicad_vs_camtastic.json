@@ -1,0 +1,117 @@
+{
+ "puntos_kicad": 426,
+ "puntos_altium": 422,
+ "redes_kicad": 73,
+ "redes_altium": 111,
+ "puntos_sin_par_kicad": 4,
+ "puntos_sin_par_altium": 0,
+ "abiertos": {
+  "/ZC_N": [
+   "$Net5",
+   "$Net51",
+   "$Net53"
+  ],
+  "GND": [
+   "$Net0",
+   "$Net108",
+   "$Net90",
+   "$Net91"
+  ],
+  "/ZC_OUT": [
+   "$Net13",
+   "$Net47"
+  ],
+  "/+5V_MCU": [
+   "$Net106",
+   "$Net107",
+   "$Net24",
+   "$Net59"
+  ],
+  "/ZC_P": [
+   "$Net16",
+   "$Net45",
+   "$Net49"
+  ],
+  "/COM_AIS": [
+   "$Net112",
+   "$Net113",
+   "$Net114",
+   "$Net115",
+   "$Net118",
+   "$Net37"
+  ],
+  "/VBUS": [
+   "$Net103",
+   "$Net104",
+   "$Net105",
+   "$Net111",
+   "$Net117",
+   "$Net22"
+  ],
+  "/CMD1": [
+   "$Net58",
+   "$Net95"
+  ],
+  "/AC2": [
+   "$Net102",
+   "$Net2"
+  ],
+  "/EXP_A3": [
+   "$Net109",
+   "$Net4"
+  ],
+  "/AC1F": [
+   "$Net1",
+   "$Net101"
+  ],
+  "NET-(D15-K)": [
+   "$Net77",
+   "$Net81"
+  ],
+  "+5V": [
+   "$Net110",
+   "$Net40",
+   "$Net50",
+   "$Net52",
+   "$Net57"
+  ],
+  "/+5V_PULSOS": [
+   "$Net54",
+   "$Net64"
+  ],
+  "NET-(R28-PAD2)": [
+   "$Net68",
+   "$Net72"
+  ],
+  "NET-(R29-PAD2)": [
+   "$Net69",
+   "$Net73"
+  ],
+  "NET-(R26-PAD2)": [
+   "$Net66",
+   "$Net70"
+  ],
+  "NET-(D12-K)": [
+   "$Net74",
+   "$Net78"
+  ],
+  "NET-(D14-K)": [
+   "$Net76",
+   "$Net80"
+  ],
+  "NET-(R27-PAD2)": [
+   "$Net67",
+   "$Net71"
+  ],
+  "NET-(D13-K)": [
+   "$Net75",
+   "$Net79"
+  ],
+  "/AC1": [
+   "$Net116",
+   "$Net38"
+  ]
+ },
+ "cortos": {},
+ "veredicto": "FALLA"
+}

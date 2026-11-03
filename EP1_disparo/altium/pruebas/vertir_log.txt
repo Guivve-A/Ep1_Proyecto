@@ -1,0 +1,48 @@
+inicio 19:43:38
+placa C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\EP1_disparo.PcbDoc
+regla SilkToBoardRegionClearance | All | All
+regla Height | All | All
+regla ComponentClearance | All | All
+regla NetAntennae | All | All
+regla SilkToSilkClearance | All | All
+regla SilkToSolderMaskClearance | IsPad | All
+regla MinimumSolderMaskSliver | All | All
+regla HoleToHoleClearance | All | All
+regla LayerPairs | All | All
+regla HoleSize | All | All
+regla AssemblyTestPointUsage | All | All
+regla AssemblyTestpoint | All | All
+regla FabricationTestPointUsage | All | All
+regla FabricationTestpoint | All | All
+regla PolygonConnect_PC817 | (InComponent('U5') Or InComponent('U6') Or InComponent('U7') Or InComponent('U8')) | All
+regla PolygonConnect_vias | IsVia | All
+regla PolygonConnect | All | All
+regla PlaneClearance | All | All
+regla PlaneConnect | All | All
+regla PasteMaskExpansion | All | All
+regla SolderMaskExpansion | All | All
+regla DiffPairsRouting | All | All
+regla Fanout_Default | All | All
+regla Fanout_Small | (CompPinCount < 5) | All
+regla Fanout_SOIC | IsSOIC | All
+regla Fanout_LCC | IsLCC | All
+regla Fanout_BGA | IsBGA | All
+regla RoutingVias | All | All
+regla RoutingCorners | All | All
+regla RoutingLayers | All | All
+regla RoutingPriority | All | All
+regla RoutingTopology | All | All
+regla Width | All | All
+regla UnpouredPolygon | All | All
+regla UnRoutedNet | All | All
+regla ShortCircuit | All | All
+regla Clearance_POWER | InNetClass('POWER') | All | gap 0,25 mm
+regla Clearance_poligonos | InPolygon | All | gap 0,3 mm
+regla Aislamiento_barrera | InNetClass('ISO') | (Not InNetClass('ISO')) And (Not (InComponent('U5') Or InComponent('U6') Or InComponent('U7') Or InComponent('U8'))) | gap 7,5 mm
+regla Clearance | All | All | gap 0,2 mm
+reglas: 40
+poligonos: 3
+poligono GND capa Top Layer: 28 regiones 19:43:43
+poligono /COM_AIS capa Bottom Layer: 1 regiones 19:43:45
+poligono GND capa Bottom Layer: 1 regiones 19:43:48
+fin 19:50:45

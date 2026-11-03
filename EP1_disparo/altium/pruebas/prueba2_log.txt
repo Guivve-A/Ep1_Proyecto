@@ -1,0 +1,9 @@
+inicio
+placa: C:\Users\guill\Downloads\EP1\PRACTICO\proyecto\EP1_disparo\altium\pruebas\prueba1.PcbDoc
+pads=0 componentes=1 poligonos=1 regiones=3 pistas=1 vias=1
+PostProcess ok
+poligono: Poured=-1 red=N1
+poligono tras Rebuild: Poured=-1 primitivas=0
+FullUpdate ok
+SaveObject ejecutado; existe=-1
+fin

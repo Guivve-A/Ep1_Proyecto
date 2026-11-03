@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "EP1")(type "KiCad")(uri "${KIPRJMOD}/../lib/EP1.pretty")(options "")(descr "Huellas propias de EP1 (taladros ajustados a las piezas compradas)"))
+)
